@@ -1,0 +1,790 @@
+// Extract per-function canonicalized C, [base + offset] accesses, call bindings, and clues for TypePatch.
+//@category TypePatch
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
+import ghidra.app.decompiler.DecompInterface;
+import ghidra.app.decompiler.DecompileOptions;
+import ghidra.app.decompiler.DecompileResults;
+import ghidra.app.decompiler.DecompiledFunction;
+import ghidra.app.script.GhidraScript;
+import ghidra.program.model.address.Address;
+import ghidra.program.model.address.AddressSpace;
+import ghidra.program.model.data.DataType;
+import ghidra.program.model.listing.Data;
+import ghidra.program.model.listing.Function;
+import ghidra.program.model.listing.FunctionIterator;
+import ghidra.program.model.listing.FunctionManager;
+import ghidra.program.model.listing.Instruction;
+import ghidra.program.model.listing.InstructionIterator;
+import ghidra.program.model.pcode.HighFunction;
+import ghidra.program.model.pcode.HighSymbol;
+import ghidra.program.model.pcode.HighVariable;
+import ghidra.program.model.pcode.LocalSymbolMap;
+import ghidra.program.model.pcode.PcodeOp;
+import ghidra.program.model.pcode.PcodeOpAST;
+import ghidra.program.model.pcode.Varnode;
+import ghidra.program.model.symbol.Reference;
+
+import java.io.FileWriter;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class TypePatchExtract extends GhidraScript {
+
+    private static final Set<String> CRT_SKIP_EXACT = Set.of(
+        "_start", "_init", "_fini", "_DT_INIT", "_DT_FINI", "_INIT_0", "_FINI_0",
+        "entry", "deregister_tm_clones", "register_tm_clones", "frame_dummy",
+        "_dl_relocate_static_pie", "__do_global_dtors_aux", "__do_global_ctors_aux",
+        "__libc_csu_init", "__libc_csu_fini", "__stack_chk_fail_local", "atexit"
+    );
+
+    private static final Pattern DEREF_OFFSET_RE = Pattern.compile(
+        "\\*\\(\\s*([A-Za-z_][A-Za-z0-9_\\s\\*]*)\\*\\s*\\)\\(\\s*(?:\\([A-Za-z_][A-Za-z0-9_\\s\\*]*\\)\\s*)?(p\\d+|v\\d+)\\s*(?:([+-])\\s*(0x[0-9a-fA-F]+|\\d+))?\\s*\\)"
+    );
+
+    private static final Pattern TOKEN_OR_STR_RE = Pattern.compile(
+        "\"(?:\\\\.|[^\"\\\\])*\"|//[^\\n]*|/\\*.*?\\*/|\\b([A-Za-z_][A-Za-z0-9_]*)\\b",
+        Pattern.DOTALL
+    );
+
+    private static final class AccessAgg {
+        final String base;
+        final long offset;
+        int size;
+        String rawType;
+        boolean read;
+        boolean write;
+
+        AccessAgg(String base, long offset, int size, String rawType) {
+            this.base = base;
+            this.offset = offset;
+            this.size = size;
+            this.rawType = rawType;
+        }
+
+        String mode() {
+            if (read && write) {
+                return "RW";
+            }
+            return write ? "W" : "R";
+        }
+    }
+
+    private static final class BaseOffset {
+        final String base;
+        final long offset;
+
+        BaseOffset(String base, long offset) {
+            this.base = base;
+            this.offset = offset;
+        }
+    }
+
+    @Override
+    protected void run() throws Exception {
+        String[] args = getScriptArgs();
+        if (args.length < 1) {
+            throw new IllegalArgumentException(
+                "Usage: TypePatchExtract <output_json_path> [--max-functions N] [--include-all]"
+            );
+        }
+
+        String outPath = args[0];
+        int maxFunctions = Integer.MAX_VALUE;
+        boolean includeAll = false;
+        for (int i = 1; i < args.length; i++) {
+            if ("--include-all".equals(args[i])) {
+                includeAll = true;
+            } else if ("--max-functions".equals(args[i]) && i + 1 < args.length) {
+                maxFunctions = Integer.parseInt(args[++i]);
+            }
+        }
+
+        String arch = detectArch();
+        String abi = detectAbi();
+        int bitness = currentProgram.getDefaultPointerSize() * 8;
+
+        DecompInterface decomp = new DecompInterface();
+        DecompileOptions opts = new DecompileOptions();
+        decomp.setOptions(opts);
+        decomp.toggleCCode(true);
+        decomp.toggleSyntaxTree(true);
+        decomp.setSimplificationStyle("decompile");
+        if (!decomp.openProgram(currentProgram)) {
+            throw new RuntimeException("Failed to open program in DecompInterface: " + decomp.getLastMessage());
+        }
+
+        JsonArray funcsArray = new JsonArray();
+        try {
+            FunctionManager funcMgr = currentProgram.getFunctionManager();
+            List<Function> targets = new ArrayList<>();
+            FunctionIterator it = funcMgr.getFunctions(true);
+            while (it.hasNext()) {
+                Function f = it.next();
+                if (f.isExternal() || f.isThunk()) {
+                    continue;
+                }
+                if (!includeAll && isCrtBoilerplate(f)) {
+                    continue;
+                }
+                targets.add(f);
+            }
+
+            // First pass collects internal function addresses so caller_bindings stay scoped to extracted functions.
+            Set<String> candidateAddrs = new HashSet<>();
+            for (int i = 0; i < targets.size() && i < maxFunctions; i++) {
+                candidateAddrs.add(hexAddr(targets.get(i).getEntryPoint()));
+            }
+
+            int count = 0;
+            for (Function func : targets) {
+                if (monitor.isCancelled() || count >= maxFunctions) {
+                    break;
+                }
+                DecompileResults res = decomp.decompileFunction(func, 30, monitor);
+                if (res == null || !res.decompileCompleted()) {
+                    continue;
+                }
+                HighFunction hf = res.getHighFunction();
+                DecompiledFunction df = res.getDecompiledFunction();
+                if (hf == null || df == null) {
+                    continue;
+                }
+
+                JsonObject fnObj = extractFunction(func, hf, df, arch, abi, bitness, candidateAddrs);
+                if (fnObj != null) {
+                    funcsArray.add(fnObj);
+                    count++;
+                }
+            }
+        } finally {
+            decomp.dispose();
+        }
+
+        JsonObject root = new JsonObject();
+        root.addProperty("arch", arch);
+        root.addProperty("abi", abi);
+        root.addProperty("bitness", bitness);
+        root.add("functions", funcsArray);
+
+        Gson gson = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+        try (FileWriter fw = new FileWriter(outPath, StandardCharsets.UTF_8)) {
+            gson.toJson(root, fw);
+        }
+        println("TypePatchExtract wrote " + funcsArray.size() + " functions to " + outPath);
+    }
+
+    private String detectArch() {
+        String proc = currentProgram.getLanguage().getProcessor().toString().toLowerCase();
+        int ptrBytes = currentProgram.getDefaultPointerSize();
+        if (proc.contains("aarch64") || proc.contains("arm64")) {
+            return "arm64";
+        }
+        if (proc.contains("arm")) {
+            return ptrBytes == 8 ? "arm64" : "arm32";
+        }
+        if (proc.contains("x86")) {
+            return ptrBytes == 8 ? "x64" : "x86";
+        }
+        return proc;
+    }
+
+    private String detectAbi() {
+        String fmt = currentProgram.getExecutableFormat();
+        if (fmt != null && fmt.toLowerCase().contains("pe")) {
+            return "msvc";
+        }
+        String arch = detectArch();
+        if ("arm64".equals(arch)) {
+            return "aapcs64";
+        }
+        return "sysv";
+    }
+
+    private static String hexAddr(Address addr) {
+        return "0x" + Long.toHexString(addr.getOffset());
+    }
+
+    private static boolean isCrtBoilerplate(Function f) {
+        String name = f.getName();
+        if (CRT_SKIP_EXACT.contains(name)) {
+            return true;
+        }
+        if (name.startsWith("__libc_") || name.startsWith("__do_global_") || name.startsWith("__security_")
+            || name.startsWith("__scrt_") || name.startsWith("_RTC_")) {
+            return true;
+        }
+        // Skip tiny compiler stubs with no instructions/body.
+        return f.getBody().getNumAddresses() < 4;
+    }
+
+    private JsonObject extractFunction(
+        Function func,
+        HighFunction hf,
+        DecompiledFunction df,
+        String arch,
+        String abi,
+        int bitness,
+        Set<String> candidateAddrs
+    ) {
+        String fnAddr = hexAddr(func.getEntryPoint());
+        String beforeC = df.getC();
+        String rawSig = df.getSignature() != null ? df.getSignature() : "";
+        LocalSymbolMap symMap = hf.getLocalSymbolMap();
+
+        List<String> params = new ArrayList<>();
+        List<String> locals = new ArrayList<>();
+        Map<String, String> varMap = new LinkedHashMap<>();
+        Map<String, String> origToCanon = new HashMap<>();
+
+        int numParams = symMap.getNumParams();
+        for (int i = 0; i < numParams; i++) {
+            HighSymbol psym = symMap.getParamSymbol(i);
+            if (psym == null || psym.getName() == null || psym.getName().isEmpty()) {
+                continue;
+            }
+            String canon = "p" + i;
+            String orig = psym.getName();
+            params.add(canon);
+            varMap.put(canon, orig);
+            origToCanon.put(orig, canon);
+        }
+
+        List<HighSymbol> localSyms = new ArrayList<>();
+        Iterator<HighSymbol> symIt = symMap.getSymbols();
+        while (symIt.hasNext()) {
+            HighSymbol hs = symIt.next();
+            if (hs == null || hs.isParameter() || hs.isGlobal()) {
+                continue;
+            }
+            String name = hs.getName();
+            if (name == null || name.isEmpty() || origToCanon.containsKey(name)) {
+                continue;
+            }
+            localSyms.add(hs);
+        }
+        localSyms.sort(Comparator.comparing(HighSymbol::getName));
+
+        int localIdx = 0;
+        for (HighSymbol hs : localSyms) {
+            String canon = "v" + localIdx++;
+            String orig = hs.getName();
+            locals.add(canon);
+            varMap.put(canon, orig);
+            origToCanon.put(orig, canon);
+        }
+
+        // Canonicalize identifiers and common Ghidra primitive names in C text.
+        String canonCode = canonicalizeC(beforeC, origToCanon);
+        canonCode = canonCode.replaceFirst(
+            Pattern.quote(func.getName()),
+            Matcher.quoteReplacement("fn_" + Long.toHexString(func.getEntryPoint().getOffset()))
+        );
+
+        // Extract [base + offset] accesses via P-code AST and supplement with canonicalized C patterns.
+        Map<String, AccessAgg> accessMap = new TreeMap<>();
+        Set<String> flags = new LinkedHashSet<>();
+
+        List<JsonObject> callerBindings = new ArrayList<>();
+        Set<String> seenBindings = new HashSet<>();
+        Set<String> stringClues = new LinkedHashSet<>();
+
+        Iterator<PcodeOpAST> opIt = hf.getPcodeOps();
+        while (opIt.hasNext()) {
+            PcodeOpAST op = opIt.next();
+            int opcode = op.getOpcode();
+
+            if (opcode == PcodeOp.LOAD && op.getNumInputs() >= 2 && op.getOutput() != null) {
+                BaseOffset bo = resolveBaseOffset(op.getInput(1), origToCanon, new HashSet<>());
+                if (bo != null && bo.offset >= 0) {
+                    int sz = Math.max(1, op.getOutput().getSize());
+                    String rtype = normalizeDataTypeName(
+                        op.getOutput().getHigh() != null ? op.getOutput().getHigh().getDataType() : null,
+                        sz
+                    );
+                    recordAccess(accessMap, bo.base, bo.offset, sz, rtype, true, false);
+                }
+            } else if (opcode == PcodeOp.STORE && op.getNumInputs() >= 3) {
+                BaseOffset bo = resolveBaseOffset(op.getInput(1), origToCanon, new HashSet<>());
+                if (bo != null && bo.offset >= 0) {
+                    Varnode val = op.getInput(2);
+                    int sz = Math.max(1, val.getSize());
+                    String rtype = normalizeDataTypeName(
+                        val.getHigh() != null ? val.getHigh().getDataType() : null,
+                        sz
+                    );
+                    recordAccess(accessMap, bo.base, bo.offset, sz, rtype, false, true);
+                }
+            } else if (opcode == PcodeOp.CALL && op.getNumInputs() >= 1) {
+                Address targetAddr = op.getInput(0).getAddress();
+                if (targetAddr != null) {
+                    Function callee = currentProgram.getFunctionManager().getFunctionAt(targetAddr);
+                    if (callee != null) {
+                        if (callee.isThunk()) {
+                            Function thunked = callee.getThunkedFunction(true);
+                            if (thunked != null) {
+                                callee = thunked;
+                            }
+                        }
+                        if (!callee.isExternal()) {
+                            String calleeHex = hexAddr(callee.getEntryPoint());
+                            if (candidateAddrs.contains(calleeHex)) {
+                                for (int arg = 1; arg < op.getNumInputs(); arg++) {
+                                    String srcVar = resolveExactVar(op.getInput(arg), origToCanon, new HashSet<>());
+                                    if (srcVar != null) {
+                                        String dstParam = "p" + (arg - 1);
+                                        String bkey = fnAddr + "|" + calleeHex + "|" + srcVar + "|" + dstParam;
+                                        if (seenBindings.add(bkey)) {
+                                            JsonObject bObj = new JsonObject();
+                                            bObj.addProperty("caller", fnAddr);
+                                            bObj.addProperty("callee", calleeHex);
+                                            bObj.addProperty("src_var", srcVar);
+                                            bObj.addProperty("dst_param", dstParam);
+                                            callerBindings.add(bObj);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if (opcode == PcodeOp.CALLIND && op.getNumInputs() >= 1) {
+                if (isVtableDispatchTarget(op.getInput(0), new HashSet<>())) {
+                    flags.add("vtable_slot_call");
+                }
+            }
+
+            // Collect constant address string references inside P-code ops.
+            for (int i = 0; i < op.getNumInputs(); i++) {
+                Varnode in = op.getInput(i);
+                if (in != null && in.isConstant() && in.getOffset() > 0x1000L) {
+                    maybeAddStringAtOffset(in.getOffset(), stringClues);
+                }
+            }
+        }
+
+        // Supplement with regex derefs in canonicalized C in case decompiler folded pointer arithmetic.
+        Matcher dm = DEREF_OFFSET_RE.matcher(canonCode);
+        while (dm.find()) {
+            String rawTy = normalizeCStyleType(dm.group(1));
+            String base = dm.group(2);
+            String sign = dm.group(3);
+            String offStr = dm.group(4);
+            long off = 0L;
+            if (offStr != null) {
+                off = offStr.toLowerCase().startsWith("0x")
+                    ? Long.parseLong(offStr.substring(2), 16)
+                    : Long.parseLong(offStr, 10);
+                if ("-".equals(sign)) {
+                    off = -off;
+                }
+            }
+            if (off >= 0 && (params.contains(base) || locals.contains(base))) {
+                int sz = inferSizeFromCanonicalType(rawTy, bitness / 8);
+                String key = base + "|" + String.format("%016x", off);
+                if (!accessMap.containsKey(key)) {
+                    recordAccess(accessMap, base, off, sz, rawTy, true, false);
+                }
+            }
+        }
+
+        if (canonCode.contains("while (") || canonCode.contains("for (") || canonCode.contains("do {")) {
+            flags.add("has_loop");
+        }
+        if (canonCode.contains("f32") || canonCode.contains("f64")) {
+            flags.add("uses_float");
+        }
+
+        // Collect instruction-level string references in function body.
+        InstructionIterator instIt = currentProgram.getListing().getInstructions(func.getBody(), true);
+        while (instIt.hasNext()) {
+            Instruction ins = instIt.next();
+            for (Reference ref : ins.getReferencesFrom()) {
+                maybeAddStringAtAddress(ref.getToAddress(), stringClues);
+            }
+        }
+
+        // Collect caller / callee display summaries.
+        Set<String> callers = new LinkedHashSet<>();
+        for (Function cf : func.getCallingFunctions(monitor)) {
+            if (!cf.isExternal() && !cf.isThunk()) {
+                callers.add(cf.getName() + "(" + hexAddr(cf.getEntryPoint()) + ")");
+            }
+        }
+        Set<String> callees = new LinkedHashSet<>();
+        for (Function cf : func.getCalledFunctions(monitor)) {
+            Function resolved = cf.isThunk() ? cf.getThunkedFunction(true) : cf;
+            if (resolved == null) {
+                resolved = cf;
+            }
+            callees.add(resolved.getName());
+        }
+
+        JsonArray accessesArr = new JsonArray();
+        for (AccessAgg agg : accessMap.values()) {
+            JsonObject ao = new JsonObject();
+            ao.addProperty("base", agg.base);
+            ao.addProperty("offset", agg.offset);
+            ao.addProperty("size", agg.size);
+            ao.addProperty("raw_type", agg.rawType);
+            ao.addProperty("mode", agg.mode());
+            accessesArr.add(ao);
+        }
+
+        JsonObject graphObj = new JsonObject();
+        graphObj.add("callers", toJsonArray(callers));
+        graphObj.add("callees", toJsonArray(callees));
+        graphObj.add("strings", toJsonArray(stringClues));
+        JsonArray bindArr = new JsonArray();
+        for (JsonObject bo : callerBindings) {
+            bindArr.add(bo);
+        }
+        graphObj.add("caller_bindings", bindArr);
+
+        JsonObject varMapObj = new JsonObject();
+        for (Map.Entry<String, String> e : varMap.entrySet()) {
+            varMapObj.addProperty(e.getKey(), e.getValue());
+        }
+
+        JsonObject fnObj = new JsonObject();
+        fnObj.addProperty("addr", fnAddr);
+        fnObj.addProperty("name", func.getName());
+        fnObj.addProperty("arch", arch);
+        fnObj.addProperty("abi", abi);
+        fnObj.addProperty("bitness", bitness);
+        fnObj.addProperty("raw_signature", rawSig);
+        fnObj.addProperty("before_c", beforeC);
+        fnObj.addProperty("code", canonCode);
+        fnObj.add("params", toJsonArray(params));
+        fnObj.add("locals", toJsonArray(locals));
+        fnObj.add("accesses", accessesArr);
+        fnObj.add("flags", toJsonArray(flags));
+        fnObj.add("graph", graphObj);
+        fnObj.add("var_map", varMapObj);
+        return fnObj;
+    }
+
+    private void recordAccess(
+        Map<String, AccessAgg> accessMap,
+        String base,
+        long offset,
+        int size,
+        String rawType,
+        boolean isRead,
+        boolean isWrite
+    ) {
+        String key = base + "|" + String.format("%016x", offset);
+        AccessAgg agg = accessMap.get(key);
+        if (agg == null) {
+            agg = new AccessAgg(base, offset, size, rawType);
+            accessMap.put(key, agg);
+        } else if (size > agg.size) {
+            agg.size = size;
+            agg.rawType = rawType;
+        }
+        if (isRead) {
+            agg.read = true;
+        }
+        if (isWrite) {
+            agg.write = true;
+        }
+    }
+
+    private BaseOffset resolveBaseOffset(Varnode vn, Map<String, String> origToCanon, Set<Varnode> seen) {
+        if (vn == null || !seen.add(vn)) {
+            return null;
+        }
+        String direct = varnodeToCanon(vn, origToCanon);
+        if (direct != null && vn.getDef() == null) {
+            return new BaseOffset(direct, 0L);
+        }
+
+        PcodeOp def = vn.getDef();
+        if (def == null) {
+            return direct != null ? new BaseOffset(direct, 0L) : null;
+        }
+
+        int op = def.getOpcode();
+        if (op == PcodeOp.COPY || op == PcodeOp.CAST) {
+            BaseOffset inner = resolveBaseOffset(def.getInput(0), origToCanon, seen);
+            if (inner != null) {
+                return inner;
+            }
+        } else if (op == PcodeOp.INT_ADD && def.getNumInputs() >= 2) {
+            Varnode a = def.getInput(0);
+            Varnode b = def.getInput(1);
+            if (b.isConstant()) {
+                BaseOffset inner = resolveBaseOffset(a, origToCanon, seen);
+                if (inner != null) {
+                    return new BaseOffset(inner.base, inner.offset + b.getOffset());
+                }
+            } else if (a.isConstant()) {
+                BaseOffset inner = resolveBaseOffset(b, origToCanon, seen);
+                if (inner != null) {
+                    return new BaseOffset(inner.base, inner.offset + a.getOffset());
+                }
+            }
+        } else if (op == PcodeOp.PTRSUB && def.getNumInputs() >= 2 && def.getInput(1).isConstant()) {
+            // Avoid treating stack spacebase pointer arithmetic as struct accesses.
+            Varnode baseVn = def.getInput(0);
+            if (baseVn.isRegister() && varnodeToCanon(baseVn, origToCanon) == null) {
+                return null;
+            }
+            BaseOffset inner = resolveBaseOffset(baseVn, origToCanon, seen);
+            if (inner != null) {
+                return new BaseOffset(inner.base, inner.offset + def.getInput(1).getOffset());
+            }
+        } else if (op == PcodeOp.PTRADD && def.getNumInputs() >= 3) {
+            Varnode idx = def.getInput(1);
+            Varnode elemSz = def.getInput(2);
+            if (idx.isConstant() && elemSz.isConstant()) {
+                BaseOffset inner = resolveBaseOffset(def.getInput(0), origToCanon, seen);
+                if (inner != null) {
+                    return new BaseOffset(
+                        inner.base,
+                        inner.offset + idx.getOffset() * elemSz.getOffset()
+                    );
+                }
+            }
+        }
+
+        if (direct != null) {
+            return new BaseOffset(direct, 0L);
+        }
+        return null;
+    }
+
+    private String resolveExactVar(Varnode vn, Map<String, String> origToCanon, Set<Varnode> seen) {
+        if (vn == null || !seen.add(vn)) {
+            return null;
+        }
+        String direct = varnodeToCanon(vn, origToCanon);
+        if (direct != null) {
+            return direct;
+        }
+        PcodeOp def = vn.getDef();
+        if (def == null) {
+            return null;
+        }
+        int op = def.getOpcode();
+        if (op == PcodeOp.COPY || op == PcodeOp.CAST) {
+            return resolveExactVar(def.getInput(0), origToCanon, seen);
+        }
+        if ((op == PcodeOp.INT_ADD || op == PcodeOp.PTRSUB)
+            && def.getNumInputs() >= 2
+            && def.getInput(1).isConstant()
+            && def.getInput(1).getOffset() == 0L) {
+            return resolveExactVar(def.getInput(0), origToCanon, seen);
+        }
+        return null;
+    }
+
+    private static String varnodeToCanon(Varnode vn, Map<String, String> origToCanon) {
+        HighVariable hv = vn.getHigh();
+        if (hv == null) {
+            return null;
+        }
+        if (hv.getSymbol() != null && hv.getSymbol().getName() != null) {
+            String hit = origToCanon.get(hv.getSymbol().getName());
+            if (hit != null) {
+                return hit;
+            }
+        }
+        if (hv.getName() != null) {
+            return origToCanon.get(hv.getName());
+        }
+        return null;
+    }
+
+    private boolean isVtableDispatchTarget(Varnode targetVn, Set<Varnode> seen) {
+        if (targetVn == null || !seen.add(targetVn)) {
+            return false;
+        }
+        PcodeOp def = targetVn.getDef();
+        if (def == null) {
+            return false;
+        }
+        int op = def.getOpcode();
+        if (op == PcodeOp.COPY || op == PcodeOp.CAST) {
+            return isVtableDispatchTarget(def.getInput(0), seen);
+        }
+        if (op == PcodeOp.LOAD && def.getNumInputs() >= 2) {
+            Varnode vtableSlotAddr = def.getInput(1);
+            // Strip optional offset (+ slot) to see if vtable base itself came from LOAD(*(obj + 0)).
+            Varnode vtablePtr = unwrapZeroOrSmallAdd(vtableSlotAddr);
+            PcodeOp vptrLoad = vtablePtr != null ? vtablePtr.getDef() : null;
+            while (vptrLoad != null && (vptrLoad.getOpcode() == PcodeOp.COPY || vptrLoad.getOpcode() == PcodeOp.CAST)) {
+                vptrLoad = vptrLoad.getInput(0).getDef();
+            }
+            if (vptrLoad != null && vptrLoad.getOpcode() == PcodeOp.LOAD) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static Varnode unwrapZeroOrSmallAdd(Varnode vn) {
+        PcodeOp def = vn != null ? vn.getDef() : null;
+        if (def == null) {
+            return vn;
+        }
+        int op = def.getOpcode();
+        if (op == PcodeOp.COPY || op == PcodeOp.CAST) {
+            return unwrapZeroOrSmallAdd(def.getInput(0));
+        }
+        if ((op == PcodeOp.INT_ADD || op == PcodeOp.PTRSUB || op == PcodeOp.PTRADD) && def.getNumInputs() >= 2) {
+            return def.getInput(0);
+        }
+        return vn;
+    }
+
+    private void maybeAddStringAtOffset(long offset, Set<String> out) {
+        AddressSpace space = currentProgram.getAddressFactory().getDefaultAddressSpace();
+        try {
+            Address addr = space.getAddress(offset);
+            maybeAddStringAtAddress(addr, out);
+        } catch (Exception ignored) {
+            // Invalid offset for address space.
+        }
+    }
+
+    private void maybeAddStringAtAddress(Address addr, Set<String> out) {
+        if (addr == null) {
+            return;
+        }
+        Data d = currentProgram.getListing().getDataAt(addr);
+        if (d == null) {
+            d = currentProgram.getListing().getDataContaining(addr);
+        }
+        if (d != null && d.hasStringValue()) {
+            Object val = d.getValue();
+            if (val != null) {
+                String s = val.toString().trim();
+                if (!s.isEmpty() && s.length() <= 120) {
+                    out.add(s);
+                }
+            }
+        }
+    }
+
+    private static String canonicalizeC(String code, Map<String, String> origToCanon) {
+        Map<String, String> typeNorm = Map.ofEntries(
+            Map.entry("undefined8", "u64"),
+            Map.entry("ulonglong", "u64"),
+            Map.entry("ulong", "u64"),
+            Map.entry("undefined4", "u32"),
+            Map.entry("uint", "u32"),
+            Map.entry("undefined2", "u16"),
+            Map.entry("ushort", "u16"),
+            Map.entry("undefined1", "u8"),
+            Map.entry("undefined", "u8"),
+            Map.entry("byte", "u8"),
+            Map.entry("float", "f32"),
+            Map.entry("double", "f64")
+        );
+
+        StringBuffer sb = new StringBuffer();
+        Matcher m = TOKEN_OR_STR_RE.matcher(code);
+        while (m.find()) {
+            String ident = m.group(1);
+            if (ident == null) {
+                m.appendReplacement(sb, Matcher.quoteReplacement(m.group(0)));
+            } else if (origToCanon.containsKey(ident)) {
+                m.appendReplacement(sb, Matcher.quoteReplacement(origToCanon.get(ident)));
+            } else if (typeNorm.containsKey(ident)) {
+                m.appendReplacement(sb, Matcher.quoteReplacement(typeNorm.get(ident)));
+            } else {
+                m.appendReplacement(sb, Matcher.quoteReplacement(ident));
+            }
+        }
+        m.appendTail(sb);
+        return sb.toString().trim();
+    }
+
+    private static String normalizeDataTypeName(DataType dt, int size) {
+        if (dt != null) {
+            String low = dt.getName().toLowerCase();
+            if (low.contains("float")) {
+                return "f32";
+            }
+            if (low.contains("double")) {
+                return "f64";
+            }
+            if (low.contains("bool")) {
+                return "bool";
+            }
+            if (low.contains("*")) {
+                return "ptr";
+            }
+        }
+        return switch (size) {
+            case 1 -> "u8";
+            case 2 -> "u16";
+            case 4 -> "u32";
+            case 8 -> "u64";
+            default -> "u8";
+        };
+    }
+
+    private static String normalizeCStyleType(String raw) {
+        String s = raw.trim().replaceAll("\\s+", " ");
+        if (s.equals("f32") || s.equals("float")) {
+            return "f32";
+        }
+        if (s.equals("f64") || s.equals("double")) {
+            return "f64";
+        }
+        if (s.contains("*")) {
+            return "ptr";
+        }
+        if (s.equals("u8") || s.equals("char") || s.equals("bool")) {
+            return "u8";
+        }
+        if (s.equals("u16") || s.equals("short")) {
+            return "u16";
+        }
+        if (s.equals("u32") || s.equals("int")) {
+            return "u32";
+        }
+        if (s.equals("u64") || s.equals("long")) {
+            return "u64";
+        }
+        return s;
+    }
+
+    private static int inferSizeFromCanonicalType(String ty, int ptrBytes) {
+        return switch (ty) {
+            case "u8", "bool", "char" -> 1;
+            case "u16" -> 2;
+            case "u32", "f32" -> 4;
+            case "u64", "f64" -> 8;
+            case "ptr" -> ptrBytes;
+            default -> 4;
+        };
+    }
+
+    private static JsonArray toJsonArray(Iterable<String> items) {
+        JsonArray arr = new JsonArray();
+        for (String item : items) {
+            arr.add(item);
+        }
+        return arr;
+    }
+}

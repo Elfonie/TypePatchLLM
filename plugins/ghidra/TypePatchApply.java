@@ -1,0 +1,563 @@
+// Non-destructively apply stitched TypePatch structs, parameter/local types, and names in Ghidra.
+//@category TypePatch
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import ghidra.app.decompiler.DecompInterface;
+import ghidra.app.decompiler.DecompileOptions;
+import ghidra.app.decompiler.DecompileResults;
+import ghidra.app.decompiler.DecompiledFunction;
+import ghidra.app.script.GhidraScript;
+import ghidra.program.model.address.Address;
+import ghidra.program.model.data.ArrayDataType;
+import ghidra.program.model.data.BooleanDataType;
+import ghidra.program.model.data.ByteDataType;
+import ghidra.program.model.data.CategoryPath;
+import ghidra.program.model.data.CharDataType;
+import ghidra.program.model.data.DataType;
+import ghidra.program.model.data.DataTypeConflictHandler;
+import ghidra.program.model.data.DataTypeManager;
+import ghidra.program.model.data.DoubleDataType;
+import ghidra.program.model.data.FloatDataType;
+import ghidra.program.model.data.IntegerDataType;
+import ghidra.program.model.data.LongLongDataType;
+import ghidra.program.model.data.PointerDataType;
+import ghidra.program.model.data.ShortDataType;
+import ghidra.program.model.data.SignedByteDataType;
+import ghidra.program.model.data.Structure;
+import ghidra.program.model.data.StructureDataType;
+import ghidra.program.model.data.UnsignedIntegerDataType;
+import ghidra.program.model.data.UnsignedLongLongDataType;
+import ghidra.program.model.data.UnsignedShortDataType;
+import ghidra.program.model.data.VoidDataType;
+import ghidra.program.model.listing.Function;
+import ghidra.program.model.pcode.HighFunction;
+import ghidra.program.model.pcode.HighFunctionDBUtil;
+import ghidra.program.model.pcode.HighSymbol;
+import ghidra.program.model.pcode.LocalSymbolMap;
+import ghidra.program.model.symbol.SourceType;
+
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class TypePatchApply extends GhidraScript {
+
+    private static final CategoryPath TYPEPATCH_CAT = new CategoryPath("/TypePatch");
+
+    @Override
+    protected void run() throws Exception {
+        String[] args = getScriptArgs();
+        if (args.length < 1) {
+            throw new IllegalArgumentException(
+                "Usage: TypePatchApply <plan_json_path> [after_json_path] [--min-confidence <float>]"
+            );
+        }
+
+        String planPath = args[0];
+        String afterPath = null;
+        double minConfidence = 0.0;
+
+        for (int i = 1; i < args.length; i++) {
+            if ("--min-confidence".equals(args[i]) && i + 1 < args.length) {
+                minConfidence = Double.parseDouble(args[++i]);
+            } else if (!args[i].startsWith("--") && afterPath == null) {
+                afterPath = args[i];
+            }
+        }
+
+        JsonObject plan;
+        try (FileReader fr = new FileReader(planPath, StandardCharsets.UTF_8)) {
+            plan = JsonParser.parseReader(fr).getAsJsonObject();
+        }
+
+        DataTypeManager dtm = currentProgram.getDataTypeManager();
+        int ptrSize = currentProgram.getDefaultPointerSize();
+
+        int appliedStructs = 0;
+        int appliedFunctions = 0;
+        int appliedVars = 0;
+        List<String> errors = new ArrayList<>();
+
+        JsonArray structsArr = plan.has("structs") ? plan.getAsJsonArray("structs") : new JsonArray();
+
+        // Pass 1: Forward-declare all stitched structs in /TypePatch.
+        int txId = currentProgram.startTransaction("TypePatch Apply");
+        boolean committed = false;
+        try {
+            for (JsonElement el : structsArr) {
+                JsonObject stObj = el.getAsJsonObject();
+                String stName = stObj.get("name").getAsString();
+                int stSize = Math.max(1, stObj.has("size") ? stObj.get("size").getAsInt() : ptrSize);
+                StructureDataType sdt = new StructureDataType(TYPEPATCH_CAT, stName, stSize, dtm);
+                dtm.addDataType(sdt, DataTypeConflictHandler.REPLACE_HANDLER);
+            }
+
+            // Pass 2: Populate struct fields now that all structs exist for mutual/recursive pointers.
+            for (JsonElement el : structsArr) {
+                JsonObject stObj = el.getAsJsonObject();
+                String stName = stObj.get("name").getAsString();
+                DataType existing = dtm.getDataType(TYPEPATCH_CAT, stName);
+                if (!(existing instanceof Structure struct)) {
+                    errors.add("Could not resolve forward-declared struct: " + stName);
+                    continue;
+                }
+
+                JsonArray fieldsArr = stObj.has("fields") ? stObj.getAsJsonArray("fields") : new JsonArray();
+                for (JsonElement fel : fieldsArr) {
+                    JsonObject fObj = fel.getAsJsonObject();
+                    String offHex = fObj.get("off").getAsString();
+                    int off = Integer.decode(offHex);
+                    int sz = Math.max(1, fObj.get("sz").getAsInt());
+                    String kind = fObj.has("kind") ? fObj.get("kind").getAsString() : "data";
+                    String ty = fObj.get("ty").getAsString();
+                    String ptrTo = (fObj.has("ptr_to") && !fObj.get("ptr_to").isJsonNull())
+                        ? fObj.get("ptr_to").getAsString()
+                        : null;
+                    int arr = fObj.has("arr") ? Math.max(1, fObj.get("arr").getAsInt()) : 1;
+
+                    DataType elemDt = resolveFieldDataType(dtm, kind, ty, ptrTo, sz, ptrSize);
+                    DataType fieldDt = arr > 1
+                        ? new ArrayDataType(elemDt, arr, elemDt.getLength(), dtm)
+                        : elemDt;
+
+                    int neededLen = off + Math.max(1, fieldDt.getLength());
+                    if (neededLen > struct.getLength()) {
+                        struct.growStructure(neededLen - struct.getLength());
+                    }
+
+                    String fieldName = "field_" + offHex;
+                    try {
+                        struct.replaceAtOffset(off, fieldDt, fieldDt.getLength(), fieldName, "TypePatch");
+                    } catch (Exception ex) {
+                        errors.add(stName + "+" + offHex + ": " + ex.getMessage());
+                    }
+                }
+                appliedStructs++;
+            }
+
+            // Pass 3: Apply parameter/local types and conservative names per function.
+            JsonObject funcsObj = plan.has("functions") ? plan.getAsJsonObject("functions") : new JsonObject();
+            List<Function> patchedFuncs = new ArrayList<>();
+
+            DecompInterface decomp = new DecompInterface();
+            setupDecompiler(decomp);
+            try {
+                for (Map.Entry<String, JsonElement> entry : funcsObj.entrySet()) {
+                    if (monitor.isCancelled()) {
+                        break;
+                    }
+                    String addrStr = entry.getKey();
+                    JsonObject rec = entry.getValue().getAsJsonObject();
+                    double conf = rec.has("confidence") ? rec.get("confidence").getAsDouble() : 1.0;
+                    if (conf < minConfidence) {
+                        continue;
+                    }
+
+                    Address addr;
+                    try {
+                        addr = toAddr(addrStr);
+                    } catch (Exception ex) {
+                        errors.add("Invalid address " + addrStr);
+                        continue;
+                    }
+                    Function func = currentProgram.getFunctionManager().getFunctionAt(addr);
+                    if (func == null) {
+                        errors.add("Function not found at " + addrStr);
+                        continue;
+                    }
+
+                    JsonObject patch = rec.getAsJsonObject("patch");
+                    Map<String, String> varMap = new HashMap<>();
+                    if (rec.has("var_map") && rec.get("var_map").isJsonObject()) {
+                        for (Map.Entry<String, JsonElement> ve : rec.getAsJsonObject("var_map").entrySet()) {
+                            varMap.put(ve.getKey(), ve.getValue().getAsString());
+                        }
+                    }
+
+                    // Build name lookup: canonical id -> conservative semantic name (skip "unknown").
+                    Map<String, String> nameOverrides = new HashMap<>();
+                    Map<String, String> fieldNames = new HashMap<>();
+                    if (patch.has("names") && patch.get("names").isJsonArray()) {
+                        for (JsonElement ne : patch.getAsJsonArray("names")) {
+                            JsonObject no = ne.getAsJsonObject();
+                            String nid = no.get("id").getAsString();
+                            String nname = no.get("name").getAsString().trim();
+                            if (!isConservativeSkipName(nname)) {
+                                if (nid.startsWith("0x")) {
+                                    fieldNames.put(nid, nname);
+                                } else {
+                                    nameOverrides.put(nid, nname);
+                                }
+                            }
+                        }
+                    }
+
+                    // Apply semantic field names onto matching structs if available.
+                    if (!fieldNames.isEmpty() && patch.has("structs") && patch.get("structs").isJsonArray()) {
+                        for (JsonElement se : patch.getAsJsonArray("structs")) {
+                            String stName = se.getAsJsonObject().get("name").getAsString();
+                            DataType stDt = dtm.getDataType(TYPEPATCH_CAT, stName);
+                            if (stDt instanceof Structure struct) {
+                                for (Map.Entry<String, String> fne : fieldNames.entrySet()) {
+                                    try {
+                                        int off = Integer.decode(fne.getKey());
+                                        var comp = struct.getComponentAt(off);
+                                        if (comp != null && comp.getOffset() == off) {
+                                            String cur = comp.getFieldName();
+                                            if (cur == null || cur.startsWith("field_")) {
+                                                comp.setFieldName(fne.getValue());
+                                            }
+                                        }
+                                    } catch (Exception ignored) {
+                                        // Ignore field rename collision/offset mismatch.
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    DecompileResults dr = decomp.decompileFunction(func, 30, monitor);
+                    if (dr == null || !dr.decompileCompleted() || dr.getHighFunction() == null) {
+                        errors.add("Decompile failed before patch at " + addrStr);
+                        continue;
+                    }
+                    HighFunction hf = dr.getHighFunction();
+                    LocalSymbolMap lsm = hf.getLocalSymbolMap();
+                    Map<String, HighSymbol> origSymByName = new HashMap<>();
+                    Iterator<HighSymbol> sit = lsm.getSymbols();
+                    while (sit.hasNext()) {
+                        HighSymbol hs = sit.next();
+                        if (hs != null && hs.getName() != null) {
+                            origSymByName.put(hs.getName(), hs);
+                        }
+                    }
+
+                    // Ensure DB parameters exist before updating parameter types.
+                    if (func.getParameterCount() < lsm.getNumParams()) {
+                        try {
+                            HighFunctionDBUtil.commitParamsToDatabase(
+                                hf,
+                                false,
+                                HighFunctionDBUtil.ReturnCommitOption.NO_COMMIT,
+                                SourceType.ANALYSIS
+                            );
+                        } catch (Exception ex) {
+                            errors.add("commitParams failed at " + addrStr + ": " + ex.getMessage());
+                        }
+                    }
+
+                    JsonObject sig = patch.getAsJsonObject("sig");
+                    boolean funcTouched = false;
+                    if (sig != null && sig.has("params") && sig.get("params").isJsonArray()) {
+                        for (JsonElement pe : sig.getAsJsonArray("params")) {
+                            JsonObject po = pe.getAsJsonObject();
+                            String cid = po.get("id").getAsString();
+                            String cty = po.get("ty").getAsString();
+                            HighSymbol hs = findHighSymbol(cid, varMap, lsm, origSymByName);
+                            if (hs == null) {
+                                continue;
+                            }
+                            DataType dt = resolveCType(dtm, cty, ptrSize);
+                            String newName = nameOverrides.get(cid);
+                            if (applyHighSymbolUpdate(hs, newName, dt, addrStr, cid, errors)) {
+                                appliedVars++;
+                                funcTouched = true;
+                            }
+                        }
+                    }
+
+                    if (patch.has("locals") && patch.get("locals").isJsonArray()) {
+                        for (JsonElement le : patch.getAsJsonArray("locals")) {
+                            JsonObject lo = le.getAsJsonObject();
+                            String cid = lo.get("id").getAsString();
+                            String cty = lo.get("ty").getAsString();
+                            HighSymbol hs = findHighSymbol(cid, varMap, lsm, origSymByName);
+                            if (hs == null) {
+                                continue;
+                            }
+                            DataType dt = resolveCType(dtm, cty, ptrSize);
+                            String newName = nameOverrides.get(cid);
+                            if (applyHighSymbolUpdate(hs, newName, dt, addrStr, cid, errors)) {
+                                appliedVars++;
+                                funcTouched = true;
+                            }
+                        }
+                    }
+
+                    boolean hasStructs = patch.has("structs") && patch.get("structs").isJsonArray()
+                        && patch.getAsJsonArray("structs").size() > 0;
+                    if (sig != null && sig.has("ret")) {
+                        DataType retDt = resolveCType(dtm, sig.get("ret").getAsString(), ptrSize);
+                        boolean bothVoid = (retDt instanceof VoidDataType)
+                            && (func.getReturnType() instanceof VoidDataType);
+                        boolean isNonVoid = retDt != null && !(retDt instanceof VoidDataType);
+                        if (retDt != null && !bothVoid && (funcTouched || hasStructs || isNonVoid)) {
+                            try {
+                                func.setReturnType(retDt, SourceType.USER_DEFINED);
+                            } catch (Exception ignored) {
+                                // Some auto/void signatures reject explicit updates cleanly.
+                            }
+                        }
+                    }
+
+                    String fnNewName = nameOverrides.get("fn");
+                    if (fnNewName != null && isDefaultFunctionName(func.getName())) {
+                        try {
+                            func.setName(fnNewName, SourceType.USER_DEFINED);
+                            funcTouched = true;
+                        } catch (Exception ex) {
+                            errors.add("Rename fn at " + addrStr + ": " + ex.getMessage());
+                        }
+                    }
+
+                    if (funcTouched) {
+                        appliedFunctions++;
+                    }
+                    patchedFuncs.add(func);
+                }
+            } finally {
+                decomp.dispose();
+            }
+
+            committed = true;
+
+            // Pass 4: Re-decompile with a fresh DecompInterface so updated structs/types materialize in C output.
+            if (afterPath != null) {
+                JsonObject afterC = new JsonObject();
+                DecompInterface freshDecomp = new DecompInterface();
+                setupDecompiler(freshDecomp);
+                try {
+                    for (Function func : patchedFuncs) {
+                        if (monitor.isCancelled()) {
+                            break;
+                        }
+                        DecompileResults dr = freshDecomp.decompileFunction(func, 30, monitor);
+                        if (dr != null && dr.decompileCompleted() && dr.getDecompiledFunction() != null) {
+                            afterC.addProperty(hexAddr(func.getEntryPoint()), dr.getDecompiledFunction().getC().trim());
+                        }
+                    }
+                } finally {
+                    freshDecomp.dispose();
+                }
+
+                JsonObject stats = new JsonObject();
+                stats.addProperty("applied_structs", appliedStructs);
+                stats.addProperty("applied_functions", appliedFunctions);
+                stats.addProperty("applied_vars", appliedVars);
+                JsonArray errArr = new JsonArray();
+                for (String err : errors) {
+                    errArr.add(err);
+                }
+                stats.add("errors", errArr);
+
+                JsonObject afterRoot = new JsonObject();
+                afterRoot.add("stats", stats);
+                afterRoot.add("after_c", afterC);
+
+                Gson gson = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+                try (FileWriter fw = new FileWriter(afterPath, StandardCharsets.UTF_8)) {
+                    gson.toJson(afterRoot, fw);
+                }
+            }
+        } finally {
+            currentProgram.endTransaction(txId, committed);
+        }
+
+        println(
+            "TypePatchApply complete: structs=" + appliedStructs
+            + ", functions=" + appliedFunctions
+            + ", vars=" + appliedVars
+            + ", errors=" + errors.size()
+        );
+    }
+
+    private void setupDecompiler(DecompInterface decomp) {
+        DecompileOptions opts = new DecompileOptions();
+        decomp.setOptions(opts);
+        decomp.toggleCCode(true);
+        decomp.toggleSyntaxTree(true);
+        decomp.setSimplificationStyle("decompile");
+        if (!decomp.openProgram(currentProgram)) {
+            throw new RuntimeException("Failed to open program in DecompInterface: " + decomp.getLastMessage());
+        }
+    }
+
+    private static HighSymbol findHighSymbol(
+        String canonId,
+        Map<String, String> varMap,
+        LocalSymbolMap lsm,
+        Map<String, HighSymbol> origSymByName
+    ) {
+        String orig = varMap.get(canonId);
+        if (orig != null && origSymByName.containsKey(orig)) {
+            return origSymByName.get(orig);
+        }
+        if (canonId.startsWith("p")) {
+            try {
+                int slot = Integer.parseInt(canonId.substring(1));
+                if (slot >= 0 && slot < lsm.getNumParams()) {
+                    return lsm.getParamSymbol(slot);
+                }
+            } catch (NumberFormatException ignored) {
+                // Fall through.
+            }
+        }
+        return null;
+    }
+
+    private static boolean applyHighSymbolUpdate(
+        HighSymbol hs,
+        String newName,
+        DataType dt,
+        String addrStr,
+        String cid,
+        List<String> errors
+    ) {
+        try {
+            HighFunctionDBUtil.updateDBVariable(hs, newName, dt, SourceType.USER_DEFINED);
+            return true;
+        } catch (Exception ex) {
+            if (newName != null && dt != null) {
+                // Retry type-only update if rename caused a DuplicateNameException.
+                try {
+                    HighFunctionDBUtil.updateDBVariable(hs, null, dt, SourceType.USER_DEFINED);
+                    return true;
+                } catch (Exception ex2) {
+                    errors.add(addrStr + ":" + cid + ": " + ex2.getMessage());
+                    return false;
+                }
+            }
+            errors.add(addrStr + ":" + cid + ": " + ex.getMessage());
+            return false;
+        }
+    }
+
+    private static DataType resolveFieldDataType(
+        DataTypeManager dtm,
+        String kind,
+        String ty,
+        String ptrTo,
+        int size,
+        int ptrSize
+    ) {
+        if ("vtbl".equals(kind)) {
+            DataType voidPtr = new PointerDataType(VoidDataType.dataType, ptrSize, dtm);
+            return new PointerDataType(voidPtr, ptrSize, dtm);
+        }
+        if ("ptr".equals(kind) && ptrTo != null && !ptrTo.isEmpty()) {
+            DataType target = dtm.getDataType(TYPEPATCH_CAT, ptrTo);
+            if (target != null) {
+                return new PointerDataType(target, ptrSize, dtm);
+            }
+            return new PointerDataType(VoidDataType.dataType, ptrSize, dtm);
+        }
+        DataType dt = resolveCType(dtm, ty, ptrSize);
+        if (dt == null || dt instanceof VoidDataType || dt.getLength() <= 0) {
+            return defaultScalarForSize(size, dtm);
+        }
+        return dt;
+    }
+
+    private static DataType resolveCType(DataTypeManager dtm, String rawType, int ptrSize) {
+        if (rawType == null) {
+            return null;
+        }
+        String s = rawType.trim();
+        if (s.isEmpty()) {
+            return null;
+        }
+
+        int ptrDepth = 0;
+        while (s.endsWith("*")) {
+            ptrDepth++;
+            s = s.substring(0, s.length() - 1).trim();
+        }
+        if (s.startsWith("const ")) {
+            s = s.substring(6).trim();
+        }
+        if (s.startsWith("struct ")) {
+            s = s.substring(7).trim();
+        }
+
+        DataType base = null;
+        DataType stitched = dtm.getDataType(TYPEPATCH_CAT, s);
+        if (stitched != null) {
+            base = stitched;
+        } else {
+            base = mapPrimitiveType(s);
+        }
+
+        if (base == null && ptrDepth > 0) {
+            base = VoidDataType.dataType;
+        }
+        if (base == null) {
+            return null;
+        }
+        DataType cur = base.clone(dtm);
+        for (int i = 0; i < ptrDepth; i++) {
+            cur = new PointerDataType(cur, ptrSize, dtm);
+        }
+        return cur;
+    }
+
+    private static DataType mapPrimitiveType(String s) {
+        String low = s.toLowerCase();
+        return switch (low) {
+            case "void" -> VoidDataType.dataType;
+            case "bool", "_bool" -> BooleanDataType.dataType;
+            case "char" -> CharDataType.dataType;
+            case "float", "f32" -> FloatDataType.dataType;
+            case "double", "f64" -> DoubleDataType.dataType;
+            case "int8_t", "i8", "signed char" -> SignedByteDataType.dataType;
+            case "uint8_t", "u8", "unsigned char", "byte" -> ByteDataType.dataType;
+            case "int16_t", "i16", "short" -> ShortDataType.dataType;
+            case "uint16_t", "u16", "unsigned short", "ushort" -> UnsignedShortDataType.dataType;
+            case "int32_t", "i32", "int" -> IntegerDataType.dataType;
+            case "uint32_t", "u32", "unsigned int", "uint" -> UnsignedIntegerDataType.dataType;
+            case "int64_t", "i64", "long", "long long" -> LongLongDataType.dataType;
+            case "uint64_t", "u64", "size_t", "unsigned long", "unsigned long long", "ulong" ->
+                UnsignedLongLongDataType.dataType;
+            default -> null;
+        };
+    }
+
+    private static DataType defaultScalarForSize(int size, DataTypeManager dtm) {
+        DataType dt = switch (size) {
+            case 1 -> ByteDataType.dataType;
+            case 2 -> UnsignedShortDataType.dataType;
+            case 4 -> UnsignedIntegerDataType.dataType;
+            case 8 -> UnsignedLongLongDataType.dataType;
+            default -> ByteDataType.dataType;
+        };
+        return dt.clone(dtm);
+    }
+
+    private static boolean isConservativeSkipName(String name) {
+        if (name.isEmpty()) {
+            return true;
+        }
+        String low = name.toLowerCase();
+        return low.equals("unknown") || low.equals("none") || low.equals("null")
+            || low.startsWith("autostruct_") || low.startsWith("fun_") || low.startsWith("fn_");
+    }
+
+    private static boolean isDefaultFunctionName(String cur) {
+        return cur.startsWith("FUN_") || cur.startsWith("fn_") || cur.startsWith("sub_");
+    }
+
+    private static String hexAddr(Address addr) {
+        return "0x" + Long.toHexString(addr.getOffset());
+    }
+}
