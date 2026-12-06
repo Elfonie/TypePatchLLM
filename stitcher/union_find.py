@@ -169,8 +169,14 @@ def stitch_binary(
     abi: str,
     bitness: int,
     confidence_threshold: float = 0.0,
+    merge_by_name: bool = False,
 ) -> BinaryPatchPlan:
-    """Stitch per-function struct patches into global consistent binary structs."""
+    """Stitch per-function struct patches into global consistent binary structs.
+
+    Merges strictly via structural `caller_bindings` and transitive `LinkDref` edges by default
+    (`merge_by_name=False`) to prevent unrelated structs with colliding or leaked names from
+    fusing into conflicting layouts.
+    """
     ptr_bytes = bitness // 8
     uf = UnionFind()
 
@@ -243,26 +249,31 @@ def stitch_binary(
                 if merged:
                     cross_function_merges += 1
 
-    # 2. Name-anchored soft merge (same non-generic struct name & compatible offsets).
+    # 2. Track named struct observations; only bind unambiguous singleton names to `_type_node`
+    #    unless explicit `merge_by_name=True` is requested.
     obs_by_name: dict[str, list[_StructObs]] = defaultdict(list)
     for obs in all_struct_obs:
         if not _is_generic_name(obs.name):
             obs_by_name[obs.name].append(obs)
 
+    unique_type_names: set[str] = set()
     for sname, group in obs_by_name.items():
         if len(group) == 1:
+            unique_type_names.add(sname)
             uf.union(_var_node(group[0].fn_addr, group[0].base), _type_node(sname))
             continue
-        anchor = group[0]
-        uf.union(_var_node(anchor.fn_addr, anchor.base), _type_node(sname))
-        for other in group[1:]:
-            if _layouts_compatible(anchor.fields, other.fields):
-                _, merged = uf.union(
-                    _var_node(anchor.fn_addr, anchor.base),
-                    _var_node(other.fn_addr, other.base),
-                )
-                if merged:
-                    cross_function_merges += 1
+        if merge_by_name:
+            unique_type_names.add(sname)
+            anchor = group[0]
+            uf.union(_var_node(anchor.fn_addr, anchor.base), _type_node(sname))
+            for other in group[1:]:
+                if _layouts_compatible(anchor.fields, other.fields):
+                    _, merged = uf.union(
+                        _var_node(anchor.fn_addr, anchor.base),
+                        _var_node(other.fn_addr, other.base),
+                    )
+                    if merged:
+                        cross_function_merges += 1
 
     # 3. Record pointer edges (LinkDref) per struct observation.
     # ptr_edges[var_node][off_int] -> target_node
@@ -283,11 +294,21 @@ def stitch_binary(
                 if cand in obs_by_var_node or cand in uf.parent:
                     target_node = cand
             t_name = _normalize_target_name(fld.ptr_to) or _normalize_target_name(fld.ty)
-            if target_node is None and t_name and not _is_generic_name(t_name):
+            if (
+                target_node is None
+                and t_name
+                and not _is_generic_name(t_name)
+                and (merge_by_name or t_name in unique_type_names)
+            ):
                 target_node = _type_node(t_name)
                 uf.add(target_node)
-            elif target_node is not None and t_name and not _is_generic_name(t_name):
-                # Link the local dereferenced var and its target type if compatible
+            elif (
+                target_node is not None
+                and t_name
+                and not _is_generic_name(t_name)
+                and (merge_by_name or t_name in unique_type_names)
+            ):
+                # Link the local dereferenced var and its unambiguous target type
                 t_node = _type_node(t_name)
                 uf.add(t_node)
                 uf.union(target_node, t_node)
