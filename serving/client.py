@@ -15,6 +15,8 @@ from pydantic import BaseModel, Field
 from requests.adapters import HTTPAdapter
 
 from serving.schema import (
+    ONE_SHOT_ASSISTANT,
+    ONE_SHOT_USER,
     SYSTEM_PROMPT,
     AccessEntry,
     FunctionInput,
@@ -176,6 +178,8 @@ class LlamaServerBackend:
             "model": self.model,
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": ONE_SHOT_USER},
+                {"role": "assistant", "content": ONE_SHOT_ASSISTANT},
                 {"role": "user", "content": format_function_prompt(fn)},
             ],
             "chat_template_kwargs": {"enable_thinking": False},
