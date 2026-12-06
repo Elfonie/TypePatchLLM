@@ -130,3 +130,7 @@ add_bashrc "export LLAMA_CPP_DIR=\"${LLAMA_CPP_DIR}\""
 add_bashrc "export XWIN_DIR=\"${XWIN_DIR}\""
 add_bashrc "export VIRTUAL_ENV=\"${VENV_DIR}\""
 add_bashrc "export PATH=\"${VENV_DIR}/bin:${BIN_DIR}:${GHIDRA_HOME}/support:\$PATH\""
+
+if [[ -f "${REPO_DIR}/pyproject.toml" ]]; then
+  uv pip install --quiet --python "${VENV_DIR}/bin/python" --no-deps -e "${REPO_DIR}"
+fi
