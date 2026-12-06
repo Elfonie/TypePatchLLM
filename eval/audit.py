@@ -144,10 +144,16 @@ def generate_audit_report(
         lines.append(before)
         lines.append("```")
         lines.append("")
-        lines.append("**After (TypePatch Applied):**")
-        lines.append("```c")
-        lines.append(after)
-        lines.append("```")
+        if after_data is not None:
+            lines.append("**After (TypePatch Applied):**")
+            lines.append("```c")
+            lines.append(after)
+            lines.append("```")
+        elif rec is not None:
+            lines.append("**Predicted Patch JSON (No Local Ghidra Apply):**")
+            lines.append("```json")
+            lines.append(rec.patch.model_dump_json(indent=2))
+            lines.append("```")
         lines.append("")
 
     lines.extend(["## 4. Failure-Mode Checklist (Phase 3 Training Signal)", ""])

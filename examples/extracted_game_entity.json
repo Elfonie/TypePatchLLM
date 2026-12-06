@@ -1,0 +1,491 @@
+{
+  "arch": "x64",
+  "abi": "sysv",
+  "bitness": 64,
+  "functions": [
+    {
+      "addr": "0x101200",
+      "name": "FUN_00101200",
+      "arch": "x64",
+      "abi": "sysv",
+      "bitness": 64,
+      "raw_signature": "void FUN_00101200(void);",
+      "before_c": "\n/* WARNING: Removing unreachable block (ram,0x00101213) */\n/* WARNING: Removing unreachable block (ram,0x0010121f) */\n\nvoid FUN_00101200(void)\n\n{\n  return;\n}\n\n",
+      "code": "/* WARNING: Removing unreachable block (ram,0x00101213) */\n/* WARNING: Removing unreachable block (ram,0x0010121f) */\n\nvoid fn_101200(void)\n\n{\n  return;\n}",
+      "params": [],
+      "locals": [],
+      "accesses": [],
+      "flags": [],
+      "graph": {
+        "callers": [
+          "_FINI_0(0x101270)"
+        ],
+        "callees": [
+          "_ITM_deregisterTMCloneTable"
+        ],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {}
+    },
+    {
+      "addr": "0x101230",
+      "name": "FUN_00101230",
+      "arch": "x64",
+      "abi": "sysv",
+      "bitness": 64,
+      "raw_signature": "void FUN_00101230(void);",
+      "before_c": "\n/* WARNING: Removing unreachable block (ram,0x00101254) */\n/* WARNING: Removing unreachable block (ram,0x00101260) */\n\nvoid FUN_00101230(void)\n\n{\n  return;\n}\n\n",
+      "code": "/* WARNING: Removing unreachable block (ram,0x00101254) */\n/* WARNING: Removing unreachable block (ram,0x00101260) */\n\nvoid fn_101230(void)\n\n{\n  return;\n}",
+      "params": [],
+      "locals": [],
+      "accesses": [],
+      "flags": [],
+      "graph": {
+        "callers": [],
+        "callees": [
+          "_ITM_registerTMCloneTable"
+        ],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {}
+    },
+    {
+      "addr": "0x1012c0",
+      "name": "FUN_001012c0",
+      "arch": "x64",
+      "abi": "sysv",
+      "bitness": 64,
+      "raw_signature": "void FUN_001012c0(undefined8 param_1);",
+      "before_c": "\nvoid FUN_001012c0(undefined8 param_1)\n\n{\n  __printf_chk(2,\"[sfx] %s\\n\",param_1);\n  return;\n}\n\n",
+      "code": "void fn_1012c0(u64 p0)\n\n{\n  __printf_chk(2,\"[sfx] %s\\n\",p0);\n  return;\n}",
+      "params": [
+        "p0"
+      ],
+      "locals": [],
+      "accesses": [],
+      "flags": [],
+      "graph": {
+        "callers": [
+          "FUN_001012e0(0x1012e0)",
+          "FUN_00101340(0x101340)"
+        ],
+        "callees": [
+          "__printf_chk"
+        ],
+        "strings": [
+          "[sfx] %s"
+        ],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1"
+      }
+    },
+    {
+      "addr": "0x1012e0",
+      "name": "FUN_001012e0",
+      "arch": "x64",
+      "abi": "sysv",
+      "bitness": 64,
+      "raw_signature": "void FUN_001012e0(float param_1,long param_2);",
+      "before_c": "\nvoid FUN_001012e0(float param_1,long param_2)\n\n{\n  param_1 = *(float *)(param_2 + 0x14) - param_1;\n  *(float *)(param_2 + 0x14) = param_1;\n  if (0.0 < param_1) {\n    return;\n  }\n  *(undefined1 *)(param_2 + 0x1c) = 1;\n  FUN_001012c0(\"player_death_sfx\");\n  return;\n}\n\n",
+      "code": "void fn_1012e0(f32 p0,long p1)\n\n{\n  p0 = *(f32 *)(p1 + 0x14) - p0;\n  *(f32 *)(p1 + 0x14) = p0;\n  if (0.0 < p0) {\n    return;\n  }\n  *(u8 *)(p1 + 0x1c) = 1;\n  FUN_001012c0(\"player_death_sfx\");\n  return;\n}",
+      "params": [
+        "p0",
+        "p1"
+      ],
+      "locals": [],
+      "accesses": [
+        {
+          "base": "p1",
+          "offset": 20,
+          "size": 4,
+          "raw_type": "f32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 28,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "W"
+        }
+      ],
+      "flags": [
+        "uses_float"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_001013f0(0x1013f0)"
+        ],
+        "callees": [
+          "FUN_001012c0"
+        ],
+        "strings": [
+          "player_death_sfx"
+        ],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2"
+      }
+    },
+    {
+      "addr": "0x101310",
+      "name": "FUN_00101310",
+      "arch": "x64",
+      "abi": "sysv",
+      "bitness": 64,
+      "raw_signature": "void FUN_00101310(float param_1,long param_2);",
+      "before_c": "\nvoid FUN_00101310(float param_1,long param_2)\n\n{\n  float fVar1;\n  \n  param_1 = param_1 + *(float *)(param_2 + 0x14);\n  fVar1 = *(float *)(param_2 + 0x18);\n  if (param_1 <= *(float *)(param_2 + 0x18)) {\n    fVar1 = param_1;\n  }\n  *(float *)(param_2 + 0x14) = fVar1;\n  if (0.0 < fVar1) {\n    *(undefined1 *)(param_2 + 0x1c) = 0;\n  }\n  return;\n}\n\n",
+      "code": "void fn_101310(f32 p0,long p1)\n\n{\n  f32 v0;\n  \n  p0 = p0 + *(f32 *)(p1 + 0x14);\n  v0 = *(f32 *)(p1 + 0x18);\n  if (p0 <= *(f32 *)(p1 + 0x18)) {\n    v0 = p0;\n  }\n  *(f32 *)(p1 + 0x14) = v0;\n  if (0.0 < v0) {\n    *(u8 *)(p1 + 0x1c) = 0;\n  }\n  return;\n}",
+      "params": [
+        "p0",
+        "p1"
+      ],
+      "locals": [
+        "v0"
+      ],
+      "accesses": [
+        {
+          "base": "p1",
+          "offset": 20,
+          "size": 4,
+          "raw_type": "f32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 24,
+          "size": 4,
+          "raw_type": "f32",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 28,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "W"
+        }
+      ],
+      "flags": [
+        "uses_float"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_001013f0(0x1013f0)"
+        ],
+        "callees": [],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "v0": "fVar1"
+      }
+    },
+    {
+      "addr": "0x101340",
+      "name": "FUN_00101340",
+      "arch": "x64",
+      "abi": "sysv",
+      "bitness": 64,
+      "raw_signature": "void FUN_00101340(long param_1,long param_2);",
+      "before_c": "\nvoid FUN_00101340(long param_1,long param_2)\n\n{\n  long lVar1;\n  \n  lVar1 = *(long *)(param_1 + 0x20);\n  if ((lVar1 != 0) && (param_2 != 0)) {\n    *(int *)(lVar1 + 4) = *(int *)(lVar1 + 4) + 1;\n    *(long *)(lVar1 + 8) = param_2;\n    if (*(int *)(param_2 + 8) != 0) {\n      FUN_001012c0(\"equipped_weapon\");\n      return;\n    }\n  }\n  return;\n}\n\n",
+      "code": "void fn_101340(long p0,long p1)\n\n{\n  long v0;\n  \n  v0 = *(long *)(p0 + 0x20);\n  if ((v0 != 0) && (p1 != 0)) {\n    *(int *)(v0 + 4) = *(int *)(v0 + 4) + 1;\n    *(long *)(v0 + 8) = p1;\n    if (*(int *)(p1 + 8) != 0) {\n      FUN_001012c0(\"equipped_weapon\");\n      return;\n    }\n  }\n  return;\n}",
+      "params": [
+        "p0",
+        "p1"
+      ],
+      "locals": [
+        "v0"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 32,
+          "size": 8,
+          "raw_type": "u64",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v0",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v0",
+          "offset": 8,
+          "size": 8,
+          "raw_type": "u64",
+          "mode": "W"
+        }
+      ],
+      "flags": [],
+      "graph": {
+        "callers": [
+          "FUN_001013f0(0x1013f0)"
+        ],
+        "callees": [
+          "FUN_001012c0"
+        ],
+        "strings": [
+          "equipped_weapon"
+        ],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "v0": "lVar1"
+      }
+    },
+    {
+      "addr": "0x101380",
+      "name": "FUN_00101380",
+      "arch": "x64",
+      "abi": "sysv",
+      "bitness": 64,
+      "raw_signature": "void FUN_00101380(float param_1,float param_2,float param_3,long param_4);",
+      "before_c": "\nvoid FUN_00101380(float param_1,float param_2,float param_3,long param_4)\n\n{\n  *(float *)(param_4 + 0xc) = param_3 + *(float *)(param_4 + 0xc);\n  *(ulong *)(param_4 + 4) =\n       CONCAT44((float)((ulong)*(undefined8 *)(param_4 + 4) >> 0x20) + param_2,\n                (float)*(undefined8 *)(param_4 + 4) + param_1);\n  return;\n}\n\n",
+      "code": "void fn_101380(f32 p0,f32 p1,f32 p2,long p3)\n\n{\n  *(f32 *)(p3 + 0xc) = p2 + *(f32 *)(p3 + 0xc);\n  *(u64 *)(p3 + 4) =\n       CONCAT44((f32)((u64)*(u64 *)(p3 + 4) >> 0x20) + p1,\n                (f32)*(u64 *)(p3 + 4) + p0);\n  return;\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "locals": [],
+      "accesses": [
+        {
+          "base": "p3",
+          "offset": 4,
+          "size": 8,
+          "raw_type": "u64",
+          "mode": "RW"
+        },
+        {
+          "base": "p3",
+          "offset": 12,
+          "size": 4,
+          "raw_type": "f32",
+          "mode": "RW"
+        }
+      ],
+      "flags": [
+        "uses_float"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_001013f0(0x1013f0)"
+        ],
+        "callees": [],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3",
+        "p3": "param_4"
+      }
+    },
+    {
+      "addr": "0x1013a0",
+      "name": "FUN_001013a0",
+      "arch": "x64",
+      "abi": "sysv",
+      "bitness": 64,
+      "raw_signature": "void FUN_001013a0(long *param_1);",
+      "before_c": "\nvoid FUN_001013a0(long *param_1)\n\n{\n  (**(code **)(*param_1 + 0x10))();\n                    /* WARNING: Could not recover jumptable at 0x001013c1. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n  (**(code **)(*param_1 + 0x18))(0x3fc00000,param_1);\n  return;\n}\n\n",
+      "code": "void fn_1013a0(long *p0)\n\n{\n  (**(code **)(*p0 + 0x10))();\n                    /* WARNING: Could not recover jumptable at 0x001013c1. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n  (**(code **)(*p0 + 0x18))(0x3fc00000,p0);\n  return;\n}",
+      "params": [
+        "p0"
+      ],
+      "locals": [],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 8,
+          "raw_type": "u64",
+          "mode": "R"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_001013f0(0x1013f0)"
+        ],
+        "callees": [],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1"
+      }
+    },
+    {
+      "addr": "0x1013d0",
+      "name": "FUN_001013d0",
+      "arch": "x64",
+      "abi": "sysv",
+      "bitness": 64,
+      "raw_signature": "long FUN_001013d0(ulong *param_1,int param_2);",
+      "before_c": "\nlong FUN_001013d0(ulong *param_1,int param_2)\n\n{\n  return ((ulong)(uint)param_1[1] << 0x10 ^ *param_1) +\n         (ulong)(uint)(param_2 + *(int *)((long)param_1 + 0xc));\n}\n\n",
+      "code": "long fn_1013d0(u64 *p0,int p1)\n\n{\n  return ((u64)(u32)p0[1] << 0x10 ^ *p0) +\n         (u64)(u32)(p1 + *(int *)((long)p0 + 0xc));\n}",
+      "params": [
+        "p0",
+        "p1"
+      ],
+      "locals": [],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 8,
+          "raw_type": "u64",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 8,
+          "size": 8,
+          "raw_type": "u64",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 12,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        }
+      ],
+      "flags": [],
+      "graph": {
+        "callers": [
+          "FUN_001013f0(0x1013f0)"
+        ],
+        "callees": [],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2"
+      }
+    },
+    {
+      "addr": "0x1013f0",
+      "name": "FUN_001013f0",
+      "arch": "x64",
+      "abi": "sysv",
+      "bitness": 64,
+      "raw_signature": "int FUN_001013f0(undefined4 *param_1,long param_2,undefined8 param_3,undefined8 param_4);",
+      "before_c": "\nint FUN_001013f0(undefined4 *param_1,long param_2,undefined8 param_3,undefined8 param_4)\n\n{\n  int iVar1;\n  \n  FUN_00101380(0x3f800000,0,0xbf000000);\n  FUN_00101340();\n  FUN_001012e0(*(undefined4 *)(param_2 + 4),param_1);\n  FUN_00101310(0x40a00000,param_1);\n  FUN_001013a0(0x3e800000,param_3);\n  iVar1 = FUN_001013d0(param_4,*param_1);\n  return iVar1 + *(int *)(*(long *)(*(long *)(param_1 + 8) + 8) + 8);\n}\n\n",
+      "code": "int fn_1013f0(u32 *p0,long p1,u64 p2,u64 p3)\n\n{\n  int v0;\n  \n  FUN_00101380(0x3f800000,0,0xbf000000);\n  FUN_00101340();\n  FUN_001012e0(*(u32 *)(p1 + 4),p0);\n  FUN_00101310(0x40a00000,p0);\n  FUN_001013a0(0x3e800000,p2);\n  v0 = FUN_001013d0(p3,*p0);\n  return v0 + *(int *)(*(long *)(*(long *)(p0 + 8) + 8) + 8);\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "locals": [
+        "v0"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 8,
+          "size": 8,
+          "raw_type": "u64",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 32,
+          "size": 8,
+          "raw_type": "u64",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        }
+      ],
+      "flags": [],
+      "graph": {
+        "callers": [],
+        "callees": [
+          "FUN_00101310",
+          "FUN_001013d0",
+          "FUN_001012e0",
+          "FUN_00101380",
+          "FUN_00101340",
+          "FUN_001013a0"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x1013f0",
+            "callee": "0x1012e0",
+            "src_var": "p0",
+            "dst_param": "p1"
+          },
+          {
+            "caller": "0x1013f0",
+            "callee": "0x101310",
+            "src_var": "p0",
+            "dst_param": "p1"
+          },
+          {
+            "caller": "0x1013f0",
+            "callee": "0x1013a0",
+            "src_var": "p2",
+            "dst_param": "p1"
+          },
+          {
+            "caller": "0x1013f0",
+            "callee": "0x1013d0",
+            "src_var": "p3",
+            "dst_param": "p0"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3",
+        "p3": "param_4",
+        "v0": "iVar1"
+      }
+    }
+  ]
+}

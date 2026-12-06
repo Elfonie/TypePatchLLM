@@ -185,3 +185,32 @@ def test_ghidra_extract_windows_msvc_pe(tmp_path: Path) -> None:
         assert len(pe_extracted["functions"]) >= 1
     finally:
         shutil.rmtree(proj_dir, ignore_errors=True)
+
+
+def test_cli_run_extracted_fixture(tmp_path: Path) -> None:
+    from serving.cli import main as cli_main
+
+    fixture = REPO_ROOT / "examples" / "extracted_game_entity.json"
+    assert fixture.is_file()
+
+    out_dir = tmp_path / "run_ext"
+    rc = cli_main(
+        [
+            "run-extracted",
+            str(fixture),
+            "--out",
+            str(out_dir),
+            "--backend",
+            "heuristic",
+        ]
+    )
+    assert rc == 0
+    assert (out_dir / "plan.json").is_file()
+    assert (out_dir / "raw_results.json").is_file()
+    assert (out_dir / "report.md").is_file()
+
+    report_text = (out_dir / "report.md").read_text(encoding="utf-8")
+    assert "Predicted Patch JSON" in report_text
+    plan = BinaryPatchPlan.model_validate_json((out_dir / "plan.json").read_text(encoding="utf-8"))
+    assert len(plan.structs) >= 3
+    assert plan.diagnostics["clean_apply_candidates"] == len(plan.functions)
