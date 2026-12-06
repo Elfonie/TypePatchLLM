@@ -176,6 +176,131 @@ def run_binary_pipeline(
             shutil.rmtree(proj_dir, ignore_errors=True)
 
 
+def run_extracted_pipeline(
+    extracted_path: Path,
+    out_dir: Path,
+    backend: TypePatchBackend,
+    workers: int = 8,
+    min_confidence: float = 0.0,
+) -> dict[str, Any]:
+    """Run inference + Union-Find stitching + Markdown audit on pre-extracted JSON (no Ghidra)."""
+    extracted_path = extracted_path.resolve()
+    if not extracted_path.is_file():
+        raise FileNotFoundError(f"Extracted JSON not found: {extracted_path}")
+
+    out_dir = out_dir.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    extracted = json.loads(extracted_path.read_text(encoding="utf-8"))
+    plan, results_by_addr = analyze_extracted_payload(
+        payload=extracted,
+        backend=backend,
+        max_workers=workers,
+        confidence_threshold=min_confidence,
+    )
+
+    plan_path = out_dir / "plan.json"
+    raw_results_path = out_dir / "raw_results.json"
+    report_path = out_dir / "report.md"
+
+    plan_path.write_text(
+        json.dumps(plan.model_dump(mode="json"), indent=2),
+        encoding="utf-8",
+    )
+    raw_results_path.write_text(
+        json.dumps(
+            {addr: res.model_dump(mode="json") for addr, res in results_by_addr.items()},
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    report_md = generate_audit_report(extracted, plan, None, results_by_addr)
+    report_path.write_text(report_md, encoding="utf-8")
+
+    return {
+        "extracted_path": str(extracted_path),
+        "plan_path": str(plan_path),
+        "raw_results_path": str(raw_results_path),
+        "report_path": str(report_path),
+        "diagnostics": plan.diagnostics,
+        "stitched_structs": [
+            {
+                "name": st.name,
+                "size": st.size,
+                "fields": [f"{f.off}:{f.ty}" for f in st.fields],
+            }
+            for st in plan.structs
+        ],
+    }
+
+
+def apply_plan_pipeline(
+    binary_path: Path,
+    plan_path: Path,
+    out_dir: Path,
+    extracted_path: Path | None = None,
+    min_confidence: float = 0.0,
+    ghidra_home: str | None = None,
+) -> dict[str, Any]:
+    """Apply an existing plan.json to a binary via Ghidra headless and emit after.json/report.md."""
+    from serving.schema import BinaryPatchPlan
+
+    binary_path = binary_path.resolve()
+    plan_path = plan_path.resolve()
+    out_dir = out_dir.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    analyze_headless = _find_analyze_headless(ghidra_home)
+    scripts_dir = _default_scripts_dir()
+    after_path = out_dir / "after.json"
+    proj_dir = out_dir / "ghidra_proj"
+    shutil.rmtree(proj_dir, ignore_errors=True)
+    proj_dir.mkdir(parents=True, exist_ok=True)
+    env = _ghidra_env()
+
+    try:
+        cmd_apply = [
+            str(analyze_headless),
+            str(proj_dir),
+            "tp_apply",
+            "-import",
+            str(binary_path),
+            "-overwrite",
+            "-deleteProject",
+            "-scriptPath",
+            str(scripts_dir),
+            "-postScript",
+            "TypePatchApply.java",
+            str(plan_path),
+            str(after_path),
+            "--min-confidence",
+            str(min_confidence),
+        ]
+        res = subprocess.run(cmd_apply, env=env, text=True, capture_output=True)
+        if res.returncode != 0 or not after_path.is_file():
+            raise RuntimeError(
+                f"TypePatchApply failed (exit={res.returncode}):\n"
+                f"STDOUT:\n{res.stdout[-2500:]}\nSTDERR:\n{res.stderr[-2500:]}"
+            )
+        after_data = json.loads(after_path.read_text(encoding="utf-8"))
+        out: dict[str, Any] = {
+            "after_path": str(after_path),
+            "apply_stats": after_data.get("stats", {}),
+        }
+        if extracted_path is not None:
+            extracted = json.loads(extracted_path.resolve().read_text(encoding="utf-8"))
+            plan = BinaryPatchPlan.model_validate_json(plan_path.read_text(encoding="utf-8"))
+            report_path = out_dir / "report.md"
+            report_path.write_text(
+                generate_audit_report(extracted, plan, after_data, {}),
+                encoding="utf-8",
+            )
+            out["report_path"] = str(report_path)
+        return out
+    finally:
+        shutil.rmtree(proj_dir, ignore_errors=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="typepatch", description="TypePatch neuro-symbolic CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -207,7 +332,43 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--ghidra-home", default=None)
     p_run.add_argument("--keep-project", action="store_true")
 
+    p_ext = sub.add_parser(
+        "run-extracted",
+        help="Run inference, Union-Find stitching, and audit on pre-extracted JSON (no Ghidra)",
+    )
+    p_ext.add_argument("extracted_json", type=Path)
+    p_ext.add_argument("--out", type=Path, default=None)
+    p_ext.add_argument("--backend", choices=["llama", "heuristic"], default="llama")
+    p_ext.add_argument("--server", default="http://127.0.0.1:8080")
+    p_ext.add_argument("--model", default="LFM3-1.7B")
+    p_ext.add_argument("--workers", type=int, default=8)
+    p_ext.add_argument("--min-confidence", type=float, default=0.0)
+
+    p_app = sub.add_parser(
+        "apply-plan",
+        help="Apply a precomputed plan.json to a binary via Ghidra headless",
+    )
+    p_app.add_argument("binary_path", type=Path)
+    p_app.add_argument("plan_json", type=Path)
+    p_app.add_argument("--out", type=Path, required=True)
+    p_app.add_argument("--extracted", type=Path, default=None)
+    p_app.add_argument("--min-confidence", type=float, default=0.0)
+    p_app.add_argument("--ghidra-home", default=None)
+
     args = parser.parse_args(argv)
+
+    if args.command == "apply-plan":
+        summary = apply_plan_pipeline(
+            binary_path=args.binary_path,
+            plan_path=args.plan_json,
+            out_dir=args.out,
+            extracted_path=args.extracted,
+            min_confidence=args.min_confidence,
+            ghidra_home=args.ghidra_home,
+        )
+        print(json.dumps(summary, indent=2))
+        return 0
+
     backend = _build_backend(args.backend, args.server, args.model)
 
     if args.command == "canary":
@@ -247,6 +408,18 @@ def main(argv: list[str] | None = None) -> int:
             include_all=args.include_all,
             ghidra_home=args.ghidra_home,
             keep_project=args.keep_project,
+        )
+        print(json.dumps(summary, indent=2))
+        return 0
+
+    if args.command == "run-extracted":
+        out_dir = args.out or (Path("runs") / args.extracted_json.stem)
+        summary = run_extracted_pipeline(
+            extracted_path=args.extracted_json,
+            out_dir=out_dir,
+            backend=backend,
+            workers=args.workers,
+            min_confidence=args.min_confidence,
         )
         print(json.dumps(summary, indent=2))
         return 0

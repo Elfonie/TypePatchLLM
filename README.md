@@ -129,25 +129,28 @@ strings: "player_death_sfx"
 
 ```bash
 llama-server -hf LiquidAI/LFM3-1.7B-GGUF:Q8_0 \
-  --port 8080 -cb -np 16 -fa on -ctk q8_0 -ctv q8_0 --jinja
+  --host 127.0.0.1 --port 8080 -c 32768 -cb -np 16 -fa on --jinja
 ```
 
-*(Note: on Intel Arc B580 Vulkan drivers, run `typepatch canary --server http://127.0.0.1:8080` first; if you see garbled JSON output from `anv` cooperative-matrix bugs, restart `llama-server` with `GGML_VK_DISABLE_COOPMAT=1` or use OpenVINO GenAI.)*
+*(Verified on **Intel Arc B580 Vulkan0 (`llama.cpp b13024`)**: keep default `f16` KV cache—passing `-ctk q8_0 -ctv q8_0` triggers a Vulkan `SET_ROWS` buffer error on `cache_k_l2`. Because LFM3 has only 6 global attention layers, `f16` KV cache is already tiny at `12 KiB/tok`. Run `typepatch canary --server http://127.0.0.1:8080` first; if you ever see garbled JSON on older `anv` drivers, restart with `GGML_VK_DISABLE_COOPMAT=1`.)*
 
-### 2. Verify the 1-function canary & run end-to-end on a stripped binary
+### 2. Verify the 1-function canary & run on extracted fixtures or binaries
 
 ```bash
 # 1) Canary check against stock LFM3-1.7B
 typepatch canary --server http://127.0.0.1:8080
 
-# 2) Run full Ghidra extract -> LFM3-1.7B + llguidance -> Union-Find stitch -> Ghidra apply -> Before/After report
+# 2) Run directly on the pre-extracted stripped C++ fixture (no local Ghidra required)
+typepatch run-extracted examples/extracted_game_entity.json --backend llama --server http://127.0.0.1:8080
+
+# 3) Or run full Ghidra extract -> LFM3-1.7B + llguidance -> Union-Find stitch -> Ghidra apply -> Before/After report
 typepatch run-binary /path/to/stripped_binary --out ./runs/demo --backend llama --server http://127.0.0.1:8080
 
-# 3) Or run completely offline using the deterministic heuristic backend (0 GPU)
+# 4) Or run completely offline using the deterministic heuristic backend (0 GPU)
 typepatch run-binary /path/to/stripped_binary --out ./runs/smoke --backend heuristic
 ```
 
-This generates `./runs/demo/extracted.json`, `plan.json`, `after.json`, and a side-by-side **`report.md`** showing every stitched struct and Before vs. After Ghidra decompilation.
+`run-extracted` writes `plan.json`, `raw_results.json`, and `report.md` (defaulting to `./runs/<fixture_name>/`); `run-binary` additionally writes `extracted.json` and post-patch Ghidra `after.json`.
 
 ### 3. Live Ghidra CodeBrowser workflow
 
