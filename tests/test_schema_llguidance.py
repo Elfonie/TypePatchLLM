@@ -252,3 +252,89 @@ def test_schema_and_validator_reject_invalid_patches() -> None:
         ],
     )
     assert any("Pointer-width mismatch" in e for e in validate_patch(fn, bad_ptr_sz))
+
+
+def _has_both_prefix_items_and_items(node: object) -> bool:
+    if isinstance(node, dict):
+        if "prefixItems" in node and "items" in node:
+            return True
+        return any(_has_both_prefix_items_and_items(v) for v in node.values())
+    if isinstance(node, list):
+        return any(_has_both_prefix_items_and_items(item) for item in node)
+    return False
+
+
+def test_prefix_items_rejects_empty_structs_and_omits_items_key() -> None:
+    fn = FunctionInput(
+        addr="0x5000",
+        name="FUN_5000",
+        arch="x64",
+        abi="sysv",
+        bitness=64,
+        code="void fn_5000(u64 p0) { *(f32 *)(p0 + 0x14) = 1.0f; }",
+        params=["p0"],
+        locals=[],
+        accesses=[AccessEntry(base="p0", offset=0x14, size=4, raw_type="f32", mode="W")],
+    )
+    schema = build_dynamic_json_schema(fn)
+    assert not _has_both_prefix_items_and_items(schema)
+    jsonschema.Draft202012Validator.check_schema(schema)
+    assert len(compile_llguidance_grammar(schema)) > 100
+
+    # Lazy "structs": [] shortcut MUST be rejected by schema.
+    lazy_empty = TypePatchOutput(
+        sig=FunctionSignature(
+            ret="void",
+            cc="__sysv",
+            has_this=False,
+            params=[ParamType(id="p0", ty="u64")],
+        ),
+        locals=[],
+        structs=[],
+        names=[],
+    )
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(instance=json.loads(lazy_empty.model_dump_json()), schema=schema)
+
+    # Empty fields inside a required struct MUST also be rejected.
+    empty_fields = TypePatchOutput(
+        sig=FunctionSignature(
+            ret="void",
+            cc="__sysv",
+            has_this=True,
+            params=[ParamType(id="p0", ty="Player*")],
+        ),
+        locals=[],
+        structs=[StructPatch(base="p0", name="Player", fields=[])],
+        names=[],
+    )
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(instance=json.loads(empty_fields.model_dump_json()), schema=schema)
+
+
+def test_one_shot_example_is_minified_and_schema_valid() -> None:
+    from serving.schema import ONE_SHOT_ASSISTANT
+
+    assert "\n" not in ONE_SHOT_ASSISTANT
+    fn = FunctionInput(
+        addr="0x402000",
+        name="fn_402000",
+        arch="x64",
+        abi="sysv",
+        bitness=64,
+        code="void fn_402000(u64 p0, u64 p1) {}",
+        params=["p0", "p1"],
+        locals=["v0"],
+        accesses=[
+            AccessEntry(base="p0", offset=0x10, size=8, raw_type="ptr", mode="R"),
+            AccessEntry(base="v0", offset=0x4, size=4, raw_type="u32", mode="RW"),
+            AccessEntry(base="v0", offset=0x8, size=8, raw_type="u64", mode="W"),
+        ],
+    )
+    schema = build_dynamic_json_schema(fn)
+    assert not _has_both_prefix_items_and_items(schema)
+    parsed = json.loads(ONE_SHOT_ASSISTANT)
+    jsonschema.validate(instance=parsed, schema=schema)
+    patch = TypePatchOutput.model_validate(parsed)
+    assert validate_patch(fn, patch) == []
+    assert len(compile_llguidance_grammar(schema)) > 100

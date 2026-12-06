@@ -178,55 +178,54 @@ class BinaryPatchPlan(BaseModel):
 
 
 SYSTEM_PROMPT = (
-    "You are TypePatch, a precise static-analysis assistant for binary struct and type recovery.\n"
-    "You read one canonicalized decompiled function (<|meta|>, <|code|>, <|access|>, <|graph|>) "
-    "and output ONLY a single strict JSON annotation patch matching the provided JSON Schema.\n\n"
+    "You are TypePatch, a static-analysis engine for binary struct and type recovery.\n"
+    "Read one stripped function (<|meta|>, <|code|>, <|access|>, <|graph|>) and output ONLY "
+    "compact single-line minified JSON (no newlines, no indentation, no markdown).\n\n"
     "Rules:\n"
-    "1. Non-destructive contract: recover types, struct layouts, and conservative names without\n"
-    "   rewriting logic.\n"
-    "2. Strict offset & ID grounding:\n"
-    "   - Use ONLY parameter IDs, local IDs, struct bases, and exact lowercase hex offsets\n"
-    "     observed in <|access|> and the function signature/body. Never invent offsets.\n"
-    '   - For pointer fields pointing to another struct, set kind="ptr", sz=<pointer_bytes>\n'
-    '     (8 on 64-bit, 4 on 32-bit), ty="<Target>*", ptr_to="<Target>".\n'
-    "   - For C++ vtable pointer slots at +0x0 (e.g. `vtable_slot_call` flag or\n"
-    '     `(***(code ***)p0)`), set kind="vtbl", sz=<pointer_bytes>, ty="void**", ptr_to=null.\n'
-    '   - For scalar/data fields set kind="data", ptr_to=null, arr=1 (or element count).\n'
-    "3. ABI conventions:\n"
-    '   - x64 msvc: "__fastcall" (has_this=true when p0 is object/this pointer).\n'
-    '   - x64 sysv / arm64: "__sysv" or "__aapcs64" (has_this=true when p0 is object ptr).\n'
-    "4. Conservative naming:\n"
-    "   - ONLY assign semantic names to functions, variables, or fields when supported by\n"
-    "     clear evidence (string literals, imported APIs, typed ops, obvious field math).\n"
-    '   - Whenever semantic evidence is missing or ambiguous, emit "unknown" in `names`\n'
-    '     (or generic struct names like "unknown" if unidentifiable) rather than guessing.\n\n'
-    "Worked Example:\n"
-    "Input:\n"
-    "<|meta|> arch=x64 abi=msvc bitness=64\n"
+    "1. Every base pointer in <|access|> MUST appear in structs[] with its recovered struct name\n"
+    "   and fields, and its type in sig.params/locals MUST be updated to <StructName>*.\n"
+    "2. Use ONLY exact lowercase hex offsets from <|access|>. Never invent offsets.\n"
+    '3. Set kind="ptr", sz=<ptr_bytes> (8 on 64-bit, 4 on 32-bit), ty="<Target>*",\n'
+    '   ptr_to="<Target>" for struct pointers; kind="vtbl", ty="void**", ptr_to=null for\n'
+    '   vtable pointers at +0x0 (e.g. vtable_slot_call); kind="data", ptr_to=null for scalars.\n'
+    '4. ABI cc: "__fastcall" (x64 msvc), "__sysv" (x64 sysv), "__aapcs64" (arm64).\n'
+    "5. Conservative naming: only emit semantic names supported by strings, callees, or clear\n"
+    '   field usage; omit unknown names in names[] (or emit [{"id":"fn","name":"unknown"}]).'
+)
+
+ONE_SHOT_USER = (
+    "<|meta|> arch=x64 abi=sysv bitness=64\n"
     "<|code|>\n"
-    "void fn_1400a210(u64 p0, f32 p1) {\n"
-    "    f32 v0 = *(f32 *)(p0 + 0x18) - p1;\n"
-    "    *(f32 *)(p0 + 0x18) = v0;\n"
-    "    if (v0 <= 0.0f) { *(u8 *)(p0 + 0x20) = 1; }\n"
+    "void fn_402000(u64 p0, u64 p1) {\n"
+    "    u64 v0 = *(u64 *)(p0 + 0x10);\n"
+    "    if (v0 != 0) {\n"
+    "        *(u32 *)(v0 + 0x4) = *(u32 *)(v0 + 0x4) + 1;\n"
+    "        *(u64 *)(v0 + 0x8) = p1;\n"
+    "    }\n"
     "}\n"
     "<|access|>\n"
-    "p0: +0x18 (4B f32, RW), +0x20 (1B u8, W)\n"
+    "p0: +0x10 (8B ptr, R)\n"
+    "v0: +0x4 (4B u32, RW), +0x8 (8B u64, W)\n"
     "flags: none\n"
     "<|graph|>\n"
-    "callers: main_loop(p0->arg0)\n"
-    "callees: play_sound(u32)\n"
-    'strings: "player_death_sfx"\n'
-    "<|json|>\n\n"
-    "Output:\n"
-    '{"sig":{"ret":"void","cc":"__fastcall","has_this":true,'
-    '"params":[{"id":"p0","ty":"Player*"},{"id":"p1","ty":"float"}]},'
-    '"locals":[{"id":"v0","ty":"float"}],'
-    '"structs":[{"base":"p0","name":"Player","fields":['
-    '{"off":"0x18","sz":4,"kind":"data","ty":"float","ptr_to":null,"arr":1},'
-    '{"off":"0x20","sz":1,"kind":"data","ty":"bool","ptr_to":null,"arr":1}]}],'
-    '"names":[{"id":"fn","name":"apply_damage"},{"id":"p0","name":"player"},'
-    '{"id":"p1","name":"damage"},{"id":"v0","name":"new_health"},'
-    '{"id":"0x18","name":"health"},{"id":"0x20","name":"is_dead"}]}'
+    "callers: none\n"
+    "callees: none\n"
+    'strings: "inventory_full"\n'
+    "<|json|>"
+)
+
+ONE_SHOT_ASSISTANT = (
+    '{"sig":{"ret":"void","cc":"__sysv","has_this":true,'
+    '"params":[{"id":"p0","ty":"Holder*"},{"id":"p1","ty":"Item*"}]},'
+    '"locals":[{"id":"v0","ty":"Inventory*"}],'
+    '"structs":['
+    '{"base":"p0","name":"Holder","fields":['
+    '{"off":"0x10","sz":8,"kind":"ptr","ty":"Inventory*","ptr_to":"Inventory","arr":1}]},'
+    '{"base":"v0","name":"Inventory","fields":['
+    '{"off":"0x4","sz":4,"kind":"data","ty":"uint32_t","ptr_to":null,"arr":1},'
+    '{"off":"0x8","sz":8,"kind":"ptr","ty":"Item*","ptr_to":"Item","arr":1}]}],'
+    '"names":[{"id":"fn","name":"add_inventory_item"},{"id":"0x4","name":"item_count"},'
+    '{"id":"0x8","name":"last_item"},{"id":"0x10","name":"inventory"}]}'
 )
 
 
@@ -275,59 +274,111 @@ def _dedupe_preserve(items: list[str]) -> list[str]:
     return out
 
 
+def _has_overlapping_accesses(entries: list[AccessEntry]) -> bool:
+    by_off: dict[int, int] = {}
+    for acc in entries:
+        by_off[acc.offset] = max(by_off.get(acc.offset, 0), acc.size)
+    sorted_items = sorted(by_off.items())
+    for i in range(1, len(sorted_items)):
+        prev_off, prev_sz = sorted_items[i - 1]
+        cur_off, _ = sorted_items[i]
+        if cur_off < prev_off + prev_sz:
+            return True
+    return False
+
+
+def _field_item_schema(off_schema: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["off", "sz", "kind", "ty", "ptr_to", "arr"],
+        "properties": {
+            "off": off_schema,
+            "sz": {"type": "integer", "enum": [1, 2, 4, 8, 16, 32, 64]},
+            "kind": {"type": "string", "enum": ["data", "ptr", "vtbl"]},
+            "ty": {"type": "string", "minLength": 1, "maxLength": 64},
+            "ptr_to": {
+                "anyOf": [
+                    {"type": "string", "minLength": 1, "maxLength": 64},
+                    {"type": "null"},
+                ]
+            },
+            "arr": {"type": "integer", "minimum": 1, "maximum": 4096},
+        },
+    }
+
+
+def _locked_id_tuple_schema(ids: list[str]) -> dict[str, Any]:
+    """Lock an exact ordered tuple of {id, ty} objects via prefixItems (no `items` key)."""
+    if not ids:
+        return {"type": "array", "maxItems": 0}
+    return {
+        "type": "array",
+        "minItems": len(ids),
+        "maxItems": len(ids),
+        "prefixItems": [
+            {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "ty"],
+                "properties": {
+                    "id": {"type": "string", "const": item_id},
+                    "ty": {"type": "string", "minLength": 1, "maxLength": 64},
+                },
+            }
+            for item_id in ids
+        ],
+    }
+
+
 def build_dynamic_json_schema(fn: FunctionInput) -> dict[str, Any]:
-    """Build a per-function offset-locked JSON Schema compatible with Draft 2020-12 & llguidance."""
+    """Build a per-function offset-locked JSON Schema compatible with Draft 2020-12,
+    llama.cpp json-schema-to-grammar, and llguidance.
+
+    NOTE: Never include `"items"` alongside `"prefixItems"` because llama.cpp's
+    `json-schema.cpp` prefers `"items"` over `"prefixItems"` when both are present.
+    Using `"minItems": N, "maxItems": N, "prefixItems": [...]` enforces an exact tuple
+    across Draft 2020-12, llama.cpp, and llguidance simultaneously.
+    """
     param_ids = _dedupe_preserve(list(fn.params))
     local_ids = _dedupe_preserve(list(fn.locals_))
 
+    entries_by_base: dict[str, list[AccessEntry]] = defaultdict(list)
     offsets_by_base: dict[str, list[str]] = defaultdict(list)
     all_offsets: list[str] = []
     for acc in sorted(fn.accesses, key=lambda a: (a.base, a.offset)):
+        entries_by_base[acc.base].append(acc)
         hx = acc.hex_offset
         if hx not in offsets_by_base[acc.base]:
             offsets_by_base[acc.base].append(hx)
         if hx not in all_offsets:
             all_offsets.append(hx)
 
-    if param_ids:
-        sig_params_schema: dict[str, Any] = {
-            "type": "array",
-            "maxItems": len(param_ids),
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["id", "ty"],
-                "properties": {
-                    "id": {"type": "string", "enum": param_ids},
-                    "ty": {"type": "string", "minLength": 1, "maxLength": 64},
-                },
-            },
-        }
-    else:
-        sig_params_schema = {"type": "array", "maxItems": 0}
-
-    if local_ids:
-        locals_schema: dict[str, Any] = {
-            "type": "array",
-            "maxItems": len(local_ids),
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["id", "ty"],
-                "properties": {
-                    "id": {"type": "string", "enum": local_ids},
-                    "ty": {"type": "string", "minLength": 1, "maxLength": 64},
-                },
-            },
-        }
-    else:
-        locals_schema = {"type": "array", "maxItems": 0}
+    sig_params_schema = _locked_id_tuple_schema(param_ids)
+    locals_schema = _locked_id_tuple_schema(local_ids)
 
     if offsets_by_base:
-        base_branches: list[dict[str, Any]] = []
+        struct_prefix_items: list[dict[str, Any]] = []
         for base_id in sorted(offsets_by_base):
             base_offsets = offsets_by_base[base_id]
-            base_branches.append(
+            if not _has_overlapping_accesses(entries_by_base[base_id]):
+                fields_schema: dict[str, Any] = {
+                    "type": "array",
+                    "minItems": len(base_offsets),
+                    "maxItems": len(base_offsets),
+                    "prefixItems": [
+                        _field_item_schema({"type": "string", "const": off_hex})
+                        for off_hex in base_offsets
+                    ],
+                }
+            else:
+                fields_schema = {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": len(base_offsets),
+                    "items": _field_item_schema({"type": "string", "enum": base_offsets}),
+                }
+            struct_prefix_items.append(
                 {
                     "type": "object",
                     "additionalProperties": False,
@@ -335,38 +386,15 @@ def build_dynamic_json_schema(fn: FunctionInput) -> dict[str, Any]:
                     "properties": {
                         "base": {"type": "string", "const": base_id},
                         "name": {"type": "string", "minLength": 1, "maxLength": 64},
-                        "fields": {
-                            "type": "array",
-                            "maxItems": len(base_offsets),
-                            "items": {
-                                "type": "object",
-                                "additionalProperties": False,
-                                "required": ["off", "sz", "kind", "ty", "ptr_to", "arr"],
-                                "properties": {
-                                    "off": {"type": "string", "enum": base_offsets},
-                                    "sz": {"type": "integer", "enum": [1, 2, 4, 8, 16, 32, 64]},
-                                    "kind": {"type": "string", "enum": ["data", "ptr", "vtbl"]},
-                                    "ty": {"type": "string", "minLength": 1, "maxLength": 64},
-                                    "ptr_to": {
-                                        "anyOf": [
-                                            {"type": "string", "minLength": 1, "maxLength": 64},
-                                            {"type": "null"},
-                                        ]
-                                    },
-                                    "arr": {"type": "integer", "minimum": 1, "maximum": 4096},
-                                },
-                            },
-                        },
+                        "fields": fields_schema,
                     },
                 }
             )
-        structs_items: dict[str, Any] = (
-            base_branches[0] if len(base_branches) == 1 else {"anyOf": base_branches}
-        )
         structs_schema: dict[str, Any] = {
             "type": "array",
-            "maxItems": len(offsets_by_base),
-            "items": structs_items,
+            "minItems": len(struct_prefix_items),
+            "maxItems": len(struct_prefix_items),
+            "prefixItems": struct_prefix_items,
         }
     else:
         structs_schema = {"type": "array", "maxItems": 0}
@@ -410,8 +438,9 @@ def build_dynamic_json_schema(fn: FunctionInput) -> dict[str, Any]:
 
 
 def compile_llguidance_grammar(schema: dict[str, Any]) -> str:
-    """Compile a dynamic JSON Schema into an llguidance grammar string."""
-    return llguidance.grammar_from("json_schema", json.dumps(schema))
+    """Compile a dynamic JSON Schema via llguidance JsonCompiler."""
+    compiler = llguidance.JsonCompiler()
+    return compiler.compile(json.dumps(schema))
 
 
 def validate_patch(fn: FunctionInput, patch: TypePatchOutput) -> list[str]:
