@@ -312,23 +312,92 @@ def test_prefix_items_rejects_empty_structs_and_omits_items_key() -> None:
         jsonschema.validate(instance=json.loads(empty_fields.model_dump_json()), schema=schema)
 
 
+def test_non_pointer_size_locks_kind_data_and_null_ptr_to() -> None:
+    fn = FunctionInput(
+        addr="0x1012e0",
+        name="FUN_001012e0",
+        arch="x64",
+        abi="sysv",
+        bitness=64,
+        code="void fn_1012e0(f32 p0, u64 p1) {}",
+        params=["p0", "p1"],
+        locals=[],
+        accesses=[
+            AccessEntry(base="p1", offset=0x14, size=4, raw_type="f32", mode="RW"),
+            AccessEntry(base="p1", offset=0x1C, size=1, raw_type="u8", mode="W"),
+        ],
+    )
+    schema = build_dynamic_json_schema(fn)
+    assert not _has_both_prefix_items_and_items(schema)
+    assert len(compile_llguidance_grammar(schema)) > 100
+
+    # Emitting kind="ptr" on 4-byte 0x14 must be blocked by schema itself.
+    bad_ptr_on_4b = TypePatchOutput(
+        sig=FunctionSignature(
+            ret="void",
+            cc="__sysv",
+            has_this=False,
+            params=[ParamType(id="p0", ty="float"), ParamType(id="p1", ty="Player*")],
+        ),
+        locals=[],
+        structs=[
+            StructPatch(
+                base="p1",
+                name="Player",
+                fields=[
+                    StructField(off="0x14", sz=4, kind="ptr", ty="float*", ptr_to="Foo"),
+                    StructField(off="0x1c", sz=1, kind="data", ty="bool", ptr_to=None),
+                ],
+            )
+        ],
+        names=[],
+    )
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(instance=json.loads(bad_ptr_on_4b.model_dump_json()), schema=schema)
+
+    # Emitting kind="data" + ptr_to=None with matching sizes passes both schema & validator.
+    good = TypePatchOutput(
+        sig=FunctionSignature(
+            ret="void",
+            cc="__sysv",
+            has_this=False,
+            params=[ParamType(id="p0", ty="float"), ParamType(id="p1", ty="Player*")],
+        ),
+        locals=[],
+        structs=[
+            StructPatch(
+                base="p1",
+                name="Player",
+                fields=[
+                    StructField(off="0x14", sz=4, kind="data", ty="float", ptr_to=None),
+                    StructField(off="0x1c", sz=1, kind="data", ty="bool", ptr_to=None),
+                ],
+            )
+        ],
+        names=[],
+    )
+    jsonschema.validate(instance=json.loads(good.model_dump_json()), schema=schema)
+    assert validate_patch(fn, good) == []
+
+
 def test_one_shot_example_is_minified_and_schema_valid() -> None:
     from serving.schema import ONE_SHOT_ASSISTANT
 
     assert "\n" not in ONE_SHOT_ASSISTANT
+    assert "Holder" not in ONE_SHOT_ASSISTANT
+    assert "Item" not in ONE_SHOT_ASSISTANT
     fn = FunctionInput(
         addr="0x402000",
         name="fn_402000",
         arch="x64",
         abi="sysv",
         bitness=64,
-        code="void fn_402000(u64 p0, u64 p1) {}",
-        params=["p0", "p1"],
-        locals=["v0"],
+        code="void fn_402000(u64 p0, f32 p1, u64 p2) {}",
+        params=["p0", "p1", "p2"],
+        locals=[],
         accesses=[
-            AccessEntry(base="p0", offset=0x10, size=8, raw_type="ptr", mode="R"),
-            AccessEntry(base="v0", offset=0x4, size=4, raw_type="u32", mode="RW"),
-            AccessEntry(base="v0", offset=0x8, size=8, raw_type="u64", mode="W"),
+            AccessEntry(base="p0", offset=0x0, size=8, raw_type="ptr", mode="R"),
+            AccessEntry(base="p0", offset=0x10, size=4, raw_type="f32", mode="RW"),
         ],
     )
     schema = build_dynamic_json_schema(fn)

@@ -132,11 +132,14 @@ def test_cross_function_caller_binding_merge() -> None:
 
 
 def test_transitive_link_dref_propagation() -> None:
-    # Two Player views point at +0x28 to Inventory vs Bag -> merges Inventory+Bag,
+    # 0x10 passes p0 to 0x20; both point at +0x28 to Inventory vs Bag -> merges Inventory+Bag,
     # which in turn point at +0x8 to Weapon vs Armament -> merges Weapon+Armament!
     fns = [
         _make_fn(
-            "0x10", ["p0"], [AccessEntry(base="p0", offset=0x28, size=8, raw_type="ptr", mode="R")]
+            "0x10",
+            ["p0"],
+            [AccessEntry(base="p0", offset=0x28, size=8, raw_type="ptr", mode="R")],
+            bindings=[CallerBinding(caller="0x10", callee="0x20", src_var="p0", dst_param="p0")],
         ),
         _make_fn(
             "0x20", ["p0"], [AccessEntry(base="p0", offset=0x28, size=8, raw_type="ptr", mode="R")]
@@ -387,3 +390,64 @@ def test_overlap_conflict_resolution_and_unknown_isolation() -> None:
     assert [f.off for f in st1.fields] == ["0x10"]
     assert len(st1.conflicts) == 1
     assert len(plan.diagnostics["conflicts"]) == 1
+
+
+def test_same_name_unrelated_structs_do_not_merge_by_default() -> None:
+    fn1 = _make_fn(
+        "0x400",
+        ["p0"],
+        [AccessEntry(base="p0", offset=0x0, size=8, raw_type="ptr", mode="R")],
+    )
+    fn2 = _make_fn(
+        "0x500",
+        ["p0"],
+        [
+            AccessEntry(base="p0", offset=0x4, size=4, raw_type="u32", mode="RW"),
+            AccessEntry(base="p0", offset=0x20, size=8, raw_type="ptr", mode="R"),
+        ],
+    )
+    res = {
+        "0x400": _res(
+            TypePatchOutput(
+                sig=FunctionSignature(
+                    ret="void",
+                    cc="__sysv",
+                    has_this=True,
+                    params=[ParamType(id="p0", ty="Holder*")],
+                ),
+                structs=[
+                    StructPatch(
+                        base="p0",
+                        name="Holder",
+                        fields=[StructField(off="0x0", sz=8, kind="vtbl", ty="void**")],
+                    )
+                ],
+            )
+        ),
+        "0x500": _res(
+            TypePatchOutput(
+                sig=FunctionSignature(
+                    ret="void",
+                    cc="__sysv",
+                    has_this=True,
+                    params=[ParamType(id="p0", ty="Holder*")],
+                ),
+                structs=[
+                    StructPatch(
+                        base="p0",
+                        name="Holder",
+                        fields=[
+                            StructField(off="0x4", sz=4, kind="data", ty="uint32_t"),
+                            StructField(off="0x20", sz=8, kind="data", ty="uint64_t"),
+                        ],
+                    )
+                ],
+            )
+        ),
+    }
+
+    plan = stitch_binary([fn1, fn2], res, arch="x64", abi="sysv", bitness=64)
+    # Without a caller_binding or LinkDref edge, same-named structs stay isolated with 0 conflicts.
+    assert len(plan.structs) == 2
+    assert {s.name for s in plan.structs} == {"Holder", "Holder_2"}
+    assert plan.diagnostics["conflicts"] == []

@@ -184,48 +184,44 @@ SYSTEM_PROMPT = (
     "Rules:\n"
     "1. Every base pointer in <|access|> MUST appear in structs[] with its recovered struct name\n"
     "   and fields, and its type in sig.params/locals MUST be updated to <StructName>*.\n"
-    "2. Use ONLY exact lowercase hex offsets from <|access|>. Never invent offsets.\n"
-    '3. Set kind="ptr", sz=<ptr_bytes> (8 on 64-bit, 4 on 32-bit), ty="<Target>*",\n'
-    '   ptr_to="<Target>" for struct pointers; kind="vtbl", ty="void**", ptr_to=null for\n'
-    '   vtable pointers at +0x0 (e.g. vtable_slot_call); kind="data", ptr_to=null for scalars.\n'
-    '4. ABI cc: "__fastcall" (x64 msvc), "__sysv" (x64 sysv), "__aapcs64" (arm64).\n'
-    "5. Conservative naming: only emit semantic names supported by strings, callees, or clear\n"
-    '   field usage; omit unknown names in names[] (or emit [{"id":"fn","name":"unknown"}]).'
+    "2. Preserve primitive C param/local types (float, double, int, uint32_t, char*) when a\n"
+    "   variable is NOT a struct base in <|access|>. Use clean C types (float, uint64_t, void**),\n"
+    "   never Ghidra spellings (f32, u64*, code **).\n"
+    "3. Use ONLY exact lowercase hex offsets from <|access|>. Never invent offsets.\n"
+    '4. Set kind="ptr", sz=<ptr_bytes> (8 on 64-bit, 4 on 32-bit), ty="<Target>*",\n'
+    '   ptr_to="<Target>" ONLY for pointer-sized fields pointing to another struct; kind="vtbl",\n'
+    '   ty="void**", ptr_to=null for vtable slots at +0x0; kind="data", ptr_to=null for scalars.\n'
+    '5. ABI cc: "__fastcall" (x64 msvc), "__sysv" (x64 sysv), "__aapcs64" (arm64).\n'
+    "6. Conservative naming: NEVER copy names from the example. Only assign domain names when\n"
+    '   strings or callees clearly justify them; otherwise emit "unknown" for struct/fn names.'
 )
 
 ONE_SHOT_USER = (
     "<|meta|> arch=x64 abi=sysv bitness=64\n"
     "<|code|>\n"
-    "void fn_402000(u64 p0, u64 p1) {\n"
-    "    u64 v0 = *(u64 *)(p0 + 0x10);\n"
-    "    if (v0 != 0) {\n"
-    "        *(u32 *)(v0 + 0x4) = *(u32 *)(v0 + 0x4) + 1;\n"
-    "        *(u64 *)(v0 + 0x8) = p1;\n"
-    "    }\n"
+    "void fn_402000(u64 p0, f32 p1, u64 p2) {\n"
+    "    *(f32 *)(p0 + 0x10) = *(f32 *)(p0 + 0x10) + p1;\n"
+    "    (**(code **)(*(u64 *)p0 + 0x8))(p0);\n"
+    '    log_msg("%s", p2);\n'
     "}\n"
     "<|access|>\n"
-    "p0: +0x10 (8B ptr, R)\n"
-    "v0: +0x4 (4B u32, RW), +0x8 (8B u64, W)\n"
-    "flags: none\n"
+    "p0: +0x0 (8B ptr, R), +0x10 (4B f32, RW)\n"
+    "flags: vtable_slot_call, uses_float\n"
     "<|graph|>\n"
     "callers: none\n"
-    "callees: none\n"
-    'strings: "inventory_full"\n'
+    "callees: log_msg\n"
+    'strings: "%s"\n'
     "<|json|>"
 )
 
 ONE_SHOT_ASSISTANT = (
     '{"sig":{"ret":"void","cc":"__sysv","has_this":true,'
-    '"params":[{"id":"p0","ty":"Holder*"},{"id":"p1","ty":"Item*"}]},'
-    '"locals":[{"id":"v0","ty":"Inventory*"}],'
-    '"structs":['
-    '{"base":"p0","name":"Holder","fields":['
-    '{"off":"0x10","sz":8,"kind":"ptr","ty":"Inventory*","ptr_to":"Inventory","arr":1}]},'
-    '{"base":"v0","name":"Inventory","fields":['
-    '{"off":"0x4","sz":4,"kind":"data","ty":"uint32_t","ptr_to":null,"arr":1},'
-    '{"off":"0x8","sz":8,"kind":"ptr","ty":"Item*","ptr_to":"Item","arr":1}]}],'
-    '"names":[{"id":"fn","name":"add_inventory_item"},{"id":"0x4","name":"item_count"},'
-    '{"id":"0x8","name":"last_item"},{"id":"0x10","name":"inventory"}]}'
+    '"params":[{"id":"p0","ty":"unknown*"},{"id":"p1","ty":"float"},{"id":"p2","ty":"char*"}]},'
+    '"locals":[],'
+    '"structs":[{"base":"p0","name":"unknown","fields":['
+    '{"off":"0x0","sz":8,"kind":"vtbl","ty":"void**","ptr_to":null,"arr":1},'
+    '{"off":"0x10","sz":4,"kind":"data","ty":"float","ptr_to":null,"arr":1}]}],'
+    '"names":[{"id":"fn","name":"unknown"},{"id":"0x0","name":"vptr"}]}'
 )
 
 
@@ -287,22 +283,41 @@ def _has_overlapping_accesses(entries: list[AccessEntry]) -> bool:
     return False
 
 
-def _field_item_schema(off_schema: dict[str, Any]) -> dict[str, Any]:
+ALLOWED_FIELD_SIZES = {1, 2, 4, 8, 16, 32, 64}
+
+
+def _field_item_schema(
+    off_schema: dict[str, Any],
+    data_only: bool = False,
+    locked_sz: int | None = None,
+) -> dict[str, Any]:
+    sz_schema: dict[str, Any] = (
+        {"type": "integer", "const": locked_sz}
+        if locked_sz is not None and locked_sz in ALLOWED_FIELD_SIZES
+        else {"type": "integer", "enum": [1, 2, 4, 8, 16, 32, 64]}
+    )
+    if data_only:
+        kind_schema: dict[str, Any] = {"type": "string", "const": "data"}
+        ptr_to_schema: dict[str, Any] = {"type": "null"}
+    else:
+        kind_schema = {"type": "string", "enum": ["data", "ptr", "vtbl"]}
+        ptr_to_schema = {
+            "anyOf": [
+                {"type": "string", "minLength": 1, "maxLength": 64},
+                {"type": "null"},
+            ]
+        }
+
     return {
         "type": "object",
         "additionalProperties": False,
         "required": ["off", "sz", "kind", "ty", "ptr_to", "arr"],
         "properties": {
             "off": off_schema,
-            "sz": {"type": "integer", "enum": [1, 2, 4, 8, 16, 32, 64]},
-            "kind": {"type": "string", "enum": ["data", "ptr", "vtbl"]},
+            "sz": sz_schema,
+            "kind": kind_schema,
             "ty": {"type": "string", "minLength": 1, "maxLength": 64},
-            "ptr_to": {
-                "anyOf": [
-                    {"type": "string", "minLength": 1, "maxLength": 64},
-                    {"type": "null"},
-                ]
-            },
+            "ptr_to": ptr_to_schema,
             "arr": {"type": "integer", "minimum": 1, "maximum": 4096},
         },
     }
@@ -340,6 +355,7 @@ def build_dynamic_json_schema(fn: FunctionInput) -> dict[str, Any]:
     Using `"minItems": N, "maxItems": N, "prefixItems": [...]` enforces an exact tuple
     across Draft 2020-12, llama.cpp, and llguidance simultaneously.
     """
+    ptr_bytes = fn.bitness // 8
     param_ids = _dedupe_preserve(list(fn.params))
     local_ids = _dedupe_preserve(list(fn.locals_))
 
@@ -360,23 +376,41 @@ def build_dynamic_json_schema(fn: FunctionInput) -> dict[str, Any]:
     if offsets_by_base:
         struct_prefix_items: list[dict[str, Any]] = []
         for base_id in sorted(offsets_by_base):
+            base_entries = entries_by_base[base_id]
             base_offsets = offsets_by_base[base_id]
-            if not _has_overlapping_accesses(entries_by_base[base_id]):
+            if not _has_overlapping_accesses(base_entries):
+                max_sz_by_off: dict[str, int] = {}
+                for acc in base_entries:
+                    hx = acc.hex_offset
+                    max_sz_by_off[hx] = max(max_sz_by_off.get(hx, 0), acc.size)
+
+                field_prefix_items: list[dict[str, Any]] = []
+                for off_hex in base_offsets:
+                    obs_sz = max_sz_by_off[off_hex]
+                    is_non_ptr_sz = obs_sz != ptr_bytes
+                    field_prefix_items.append(
+                        _field_item_schema(
+                            off_schema={"type": "string", "const": off_hex},
+                            data_only=is_non_ptr_sz,
+                            locked_sz=obs_sz if is_non_ptr_sz else None,
+                        )
+                    )
                 fields_schema: dict[str, Any] = {
                     "type": "array",
                     "minItems": len(base_offsets),
                     "maxItems": len(base_offsets),
-                    "prefixItems": [
-                        _field_item_schema({"type": "string", "const": off_hex})
-                        for off_hex in base_offsets
-                    ],
+                    "prefixItems": field_prefix_items,
                 }
             else:
+                all_non_ptr = all(acc.size != ptr_bytes for acc in base_entries)
                 fields_schema = {
                     "type": "array",
                     "minItems": 1,
                     "maxItems": len(base_offsets),
-                    "items": _field_item_schema({"type": "string", "enum": base_offsets}),
+                    "items": _field_item_schema(
+                        off_schema={"type": "string", "enum": base_offsets},
+                        data_only=all_non_ptr,
+                    ),
                 }
             struct_prefix_items.append(
                 {
