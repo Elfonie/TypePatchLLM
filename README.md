@@ -2,9 +2,9 @@
 
 Fast, 100% offline neuro-symbolic struct, pointer, and vtable recovery for Ghidra 12.2 (`1.16 GiB` Q4_K_M GGUF, `100.0%` clean apply).
 
-![TypePatch v1.0 Live Demo](assets/typepatch_demo.gif)
+![TypePatch v1.0 Live Demo](assets/typepatch_demo.webp)
 
-- **Live Demo Video:** [assets/typepatch_demo.mp4](assets/typepatch_demo.mp4)
+- **Live Demo Video (1080p60 MP4):** [assets/typepatch_demo.mp4](assets/typepatch_demo.mp4) ([GIF fallback](assets/typepatch_demo.gif))
 - **Hugging Face Weights & Model Card:** [huggingface.co/Elfonie/typepatch-lfm3-1.7b-v1](https://huggingface.co/Elfonie/typepatch-lfm3-1.7b-v1)
 - **v1.0.0 Release Assets:** [github.com/Elfonie/TypePatchLLM/releases/tag/v1.0.0](https://github.com/Elfonie/TypePatchLLM/releases/tag/v1.0.0)
 
@@ -54,7 +54,7 @@ typepatch mcp --transport http --port 8766
 
 ## Real Ghidra Before vs. After
 
-![Real Ghidra 12.2 Before vs. After](assets/ghidra-before-after.jpg)
+![Real Ghidra 12.2 Before vs. After](assets/ghidra-before-after.webp)
 
 TypePatch never rewrites pseudocode control flow or arithmetic directly. It predicts a compact offset-locked JSON patch constrained by `llguidance` (`<|meta|>`, `<|code|>`, `<|access|>`, `<|graph|>`, `<|json|>`), stitches cross-function pointer bindings via Union-Find + Pass-2 caller/callee propagation, and writes structs and types directly into Ghidra's database so Ghidra re-decompiles nested pointer arithmetic cleanly.
 
@@ -83,7 +83,7 @@ Evaluated locally on an Intel Arc B580 (`llama.cpp -np 4`) with 2-pass stitching
 
 Evaluated on `200` unseen `-O2` C++ functions (`box2d` x64 SysV + `tinyxml2` x64 MSVC) on the exact same `NVIDIA A100-SXM4-40GB` VM and `llama.cpp` (`e43fe3b`, `-cb -np 4 -fa on --jinja`) with 2-pass stitching. Non-TypePatch models used a fair system prompt plus 1 leak-free few-shot example from the training split. `Qwen4-35B-A3B (high)` stopped at `140/200` under the session compute cap.
 
-![Accuracy vs. Speed](assets/accuracy-vs-speed.jpg)
+![Accuracy vs. Speed](assets/accuracy-vs-speed.webp)
 
 | Metric (2-Pass) | Base LFM3-1.7B (`Q4_K_M`) | TypePatch v1.0 (`Q4_K_M`) | Qwen4-35B-A3B (`off`) | Qwen4-35B-A3B (`high`, 140/200) |
 | --- | ---: | ---: | ---: | ---: |
@@ -102,9 +102,9 @@ Evaluated on `200` unseen `-O2` C++ functions (`box2d` x64 SysV + `tinyxml2` x64
 | Calling-Conv Acc | 87.0% | **100.0%** | **100.0%** | **100.0%** |
 | Field C-Type / Scalar Acc | 34.1% / 45.9% | **50.1% / 64.1%** | 42.4% / 52.4% | 45.4% / 56.0% |
 
-![Model Comparison](assets/model-comparison.jpg)
+![Model Comparison](assets/model-comparison.webp)
 
-![Speed and Memory Footprint](assets/speed-and-footprint.jpg)
+![Speed and Memory Footprint](assets/speed-and-footprint.webp)
 
 ### 3. Live Local Arc B580 vs. Mistral Large 4 (`mistral-large-4-0`, 15 Functions)
 
