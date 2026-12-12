@@ -1,0 +1,2951 @@
+{
+  "binary_path": ".\\tools\\bench_src\\rust_bench\\target\\release\\bench_miniz.exe",
+  "format": "pe",
+  "arch": "x64",
+  "abi": "msvc",
+  "bitness": 64,
+  "image_base": 5368709120,
+  "is_pie": false,
+  "structs": {
+    "miniz_oxide::deflate::buffer::LocalBuf": {
+      "name": "miniz_oxide::deflate::buffer::LocalBuf",
+      "size": 85196,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 85196,
+          "name": "b"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 85196,
+          "name": "b"
+        }
+      ]
+    },
+    "miniz_oxide::deflate::core::CallbackOxide": {
+      "name": "miniz_oxide::deflate::core::CallbackOxide",
+      "size": 56,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "enum2$<miniz_oxide::deflate::core::CallbackOut>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "out"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<ref$<slice2$<u8> > > >",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "in_buf"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<ref_mut$<usize> > >",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "in_buf_size"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<ref_mut$<usize> > >",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "out_buf_size"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "out.tag"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "dyn$<core::ops::function::FnMut<tuple$<ref$<slice2$<u8> > >,assoc$<Output,bool> > >*",
+          "ptr_to": "dyn$<core::ops::function::FnMut<tuple$<ref$<slice2$<u8> > >,assoc$<Output,bool> > >",
+          "arr": 1,
+          "name": "out.variant0.value.__0.put_buf_func.pointer"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "out.variant1.value.__0.out_buf.data_ptr"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "out.variant0.value.__0.put_buf_func.vptr"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "out.variant1.value.__0.out_buf.length"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "in_buf.tag"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "in_buf.variant1.value.__0.data_ptr"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<ref$<slice2$<u8> > > >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "in_buf.variant0.value"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "in_buf.variant1.value.__0.length"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "in_buf_size.tag"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<ref_mut$<usize> > >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "in_buf_size.variant0.value"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint64_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "in_buf_size.variant1.value.__0"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "out_buf_size.tag"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<ref_mut$<usize> > >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "out_buf_size.variant0.value"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint64_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "out_buf_size.variant1.value.__0"
+        }
+      ]
+    },
+    "miniz_oxide::deflate::core::CompressorOxide": {
+      "name": "miniz_oxide::deflate::core::CompressorOxide",
+      "size": 65712,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 65560,
+          "kind": "struct",
+          "ty": "miniz_oxide::deflate::core::LZOxide",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lz"
+        },
+        {
+          "off": "0x10018",
+          "offset": 65560,
+          "sz": 72,
+          "kind": "struct",
+          "ty": "miniz_oxide::deflate::core::DictOxide",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict"
+        },
+        {
+          "off": "0x10060",
+          "offset": 65632,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "miniz_oxide::deflate::core::HuffmanOxide*",
+          "ptr_to": "miniz_oxide::deflate::core::HuffmanOxide",
+          "arr": 1,
+          "name": "huff"
+        },
+        {
+          "off": "0x10068",
+          "offset": 65640,
+          "sz": 72,
+          "kind": "struct",
+          "ty": "miniz_oxide::deflate::core::ParamsOxide",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 65536,
+          "name": "lz.codes"
+        },
+        {
+          "off": "0x10000",
+          "offset": 65536,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lz.code_position"
+        },
+        {
+          "off": "0x10008",
+          "offset": 65544,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lz.flag_position"
+        },
+        {
+          "off": "0x10010",
+          "offset": 65552,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lz.total_bytes"
+        },
+        {
+          "off": "0x10014",
+          "offset": 65556,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lz.num_flags_left"
+        },
+        {
+          "off": "0x10018",
+          "offset": 65560,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict.b.dict"
+        },
+        {
+          "off": "0x10020",
+          "offset": 65568,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint16_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict.b.next"
+        },
+        {
+          "off": "0x10028",
+          "offset": 65576,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint16_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict.b.hash"
+        },
+        {
+          "off": "0x10030",
+          "offset": 65584,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 2,
+          "name": "dict.max_probes"
+        },
+        {
+          "off": "0x10038",
+          "offset": 65592,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict.code_buf_dict_pos"
+        },
+        {
+          "off": "0x10040",
+          "offset": 65600,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict.lookahead_size"
+        },
+        {
+          "off": "0x10048",
+          "offset": 65608,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict.lookahead_pos"
+        },
+        {
+          "off": "0x10050",
+          "offset": 65616,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict.size"
+        },
+        {
+          "off": "0x10058",
+          "offset": 65624,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict.loop_len"
+        },
+        {
+          "off": "0x10060",
+          "offset": 65632,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "miniz_oxide::deflate::core::HuffmanOxide*",
+          "ptr_to": "miniz_oxide::deflate::core::HuffmanOxide",
+          "arr": 1,
+          "name": "huff"
+        },
+        {
+          "off": "0x10068",
+          "offset": 65640,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.src_pos"
+        },
+        {
+          "off": "0x10070",
+          "offset": 65648,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.out_buf_ofs"
+        },
+        {
+          "off": "0x10078",
+          "offset": 65656,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "miniz_oxide::deflate::buffer::LocalBuf*",
+          "ptr_to": "miniz_oxide::deflate::buffer::LocalBuf",
+          "arr": 1,
+          "name": "params.local_buf"
+        },
+        {
+          "off": "0x10080",
+          "offset": 65664,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.flags"
+        },
+        {
+          "off": "0x10084",
+          "offset": 65668,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.block_index"
+        },
+        {
+          "off": "0x10088",
+          "offset": 65672,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.saved_match_dist"
+        },
+        {
+          "off": "0x1008c",
+          "offset": 65676,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.saved_match_len"
+        },
+        {
+          "off": "0x10090",
+          "offset": 65680,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.flush_ofs"
+        },
+        {
+          "off": "0x10094",
+          "offset": 65684,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.flush_remaining"
+        },
+        {
+          "off": "0x10098",
+          "offset": 65688,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.adler32"
+        },
+        {
+          "off": "0x1009c",
+          "offset": 65692,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.saved_bit_buffer"
+        },
+        {
+          "off": "0x100a0",
+          "offset": 65696,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.saved_bits_in"
+        },
+        {
+          "off": "0x100a4",
+          "offset": 65700,
+          "sz": 4,
+          "kind": "data",
+          "ty": "miniz_oxide::deflate::core::TDEFLStatus",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.prev_return_status"
+        },
+        {
+          "off": "0x100a8",
+          "offset": 65704,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.saved_lit"
+        },
+        {
+          "off": "0x100a9",
+          "offset": 65705,
+          "sz": 1,
+          "kind": "data",
+          "ty": "miniz_oxide::deflate::core::TDEFLFlush",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.flush"
+        },
+        {
+          "off": "0x100aa",
+          "offset": 65706,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.greedy_parsing"
+        },
+        {
+          "off": "0x100ab",
+          "offset": 65707,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "params.finished"
+        }
+      ]
+    },
+    "miniz_oxide::deflate::core::HuffmanOxide": {
+      "name": "miniz_oxide::deflate::core::HuffmanOxide",
+      "size": 4320,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 576,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 3,
+          "name": "count"
+        },
+        {
+          "off": "0x6c0",
+          "offset": 1728,
+          "sz": 576,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 3,
+          "name": "codes"
+        },
+        {
+          "off": "0xd80",
+          "offset": 3456,
+          "sz": 288,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 3,
+          "name": "code_sizes"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 576,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 3,
+          "name": "count"
+        },
+        {
+          "off": "0x6c0",
+          "offset": 1728,
+          "sz": 576,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 3,
+          "name": "codes"
+        },
+        {
+          "off": "0xd80",
+          "offset": 3456,
+          "sz": 288,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 3,
+          "name": "code_sizes"
+        }
+      ]
+    },
+    "miniz_oxide::deflate::core::LZOxide": {
+      "name": "miniz_oxide::deflate::core::LZOxide",
+      "size": 65560,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 65536,
+          "name": "codes"
+        },
+        {
+          "off": "0x10000",
+          "offset": 65536,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code_position"
+        },
+        {
+          "off": "0x10008",
+          "offset": 65544,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flag_position"
+        },
+        {
+          "off": "0x10010",
+          "offset": 65552,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "total_bytes"
+        },
+        {
+          "off": "0x10014",
+          "offset": 65556,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "num_flags_left"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 65536,
+          "name": "codes"
+        },
+        {
+          "off": "0x10000",
+          "offset": 65536,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code_position"
+        },
+        {
+          "off": "0x10008",
+          "offset": 65544,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flag_position"
+        },
+        {
+          "off": "0x10010",
+          "offset": 65552,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "total_bytes"
+        },
+        {
+          "off": "0x10014",
+          "offset": 65556,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "num_flags_left"
+        }
+      ]
+    },
+    "miniz_oxide::deflate::core::OutputBufferOxide": {
+      "name": "miniz_oxide::deflate::core::OutputBufferOxide",
+      "size": 40,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "ref_mut$<slice2$<u8> >",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner_pos"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "bit_buffer"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "bits_in"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "local"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.data_ptr"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.length"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner_pos"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "bit_buffer"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "bits_in"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "local"
+        }
+      ]
+    },
+    "miniz_oxide::deflate::core::ParamsOxide": {
+      "name": "miniz_oxide::deflate::core::ParamsOxide",
+      "size": 72,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "src_pos"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "out_buf_ofs"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "miniz_oxide::deflate::buffer::LocalBuf*",
+          "ptr_to": "miniz_oxide::deflate::buffer::LocalBuf",
+          "arr": 1,
+          "name": "local_buf"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flags"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "block_index"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "saved_match_dist"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "saved_match_len"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flush_ofs"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flush_remaining"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "adler32"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "saved_bit_buffer"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "saved_bits_in"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "miniz_oxide::deflate::core::TDEFLStatus",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "prev_return_status"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "saved_lit"
+        },
+        {
+          "off": "0x41",
+          "offset": 65,
+          "sz": 1,
+          "kind": "data",
+          "ty": "miniz_oxide::deflate::core::TDEFLFlush",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flush"
+        },
+        {
+          "off": "0x42",
+          "offset": 66,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "greedy_parsing"
+        },
+        {
+          "off": "0x43",
+          "offset": 67,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "finished"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "src_pos"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "out_buf_ofs"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "miniz_oxide::deflate::buffer::LocalBuf*",
+          "ptr_to": "miniz_oxide::deflate::buffer::LocalBuf",
+          "arr": 1,
+          "name": "local_buf"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flags"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "block_index"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "saved_match_dist"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "saved_match_len"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flush_ofs"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flush_remaining"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "adler32"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "saved_bit_buffer"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "saved_bits_in"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "miniz_oxide::deflate::core::TDEFLStatus",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "prev_return_status"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "saved_lit"
+        },
+        {
+          "off": "0x41",
+          "offset": 65,
+          "sz": 1,
+          "kind": "data",
+          "ty": "miniz_oxide::deflate::core::TDEFLFlush",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flush"
+        },
+        {
+          "off": "0x42",
+          "offset": 66,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "greedy_parsing"
+        },
+        {
+          "off": "0x43",
+          "offset": 67,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "finished"
+        }
+      ]
+    },
+    "miniz_oxide::inflate::core::DecompressorOxide": {
+      "name": "miniz_oxide::inflate::core::DecompressorOxide",
+      "size": 10504,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 512,
+          "name": "len_codes"
+        },
+        {
+          "off": "0x200",
+          "offset": 512,
+          "sz": 3200,
+          "kind": "struct",
+          "ty": "miniz_oxide::inflate::core::HuffmanTable",
+          "ptr_to": null,
+          "arr": 3,
+          "name": "tables"
+        },
+        {
+          "off": "0x2780",
+          "offset": 10112,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 288,
+          "name": "code_size_literal"
+        },
+        {
+          "off": "0x28a0",
+          "offset": 10400,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 32,
+          "name": "code_size_dist"
+        },
+        {
+          "off": "0x28c0",
+          "offset": 10432,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "bit_buf"
+        },
+        {
+          "off": "0x28c8",
+          "offset": 10440,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "num_bits"
+        },
+        {
+          "off": "0x28cc",
+          "offset": 10444,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "z_header0"
+        },
+        {
+          "off": "0x28d0",
+          "offset": 10448,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "z_header1"
+        },
+        {
+          "off": "0x28d4",
+          "offset": 10452,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "z_adler32"
+        },
+        {
+          "off": "0x28d8",
+          "offset": 10456,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "check_adler32"
+        },
+        {
+          "off": "0x28dc",
+          "offset": 10460,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dist"
+        },
+        {
+          "off": "0x28e0",
+          "offset": 10464,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "counter"
+        },
+        {
+          "off": "0x28e4",
+          "offset": 10468,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 4,
+          "name": "raw_header"
+        },
+        {
+          "off": "0x28e8",
+          "offset": 10472,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 3,
+          "name": "table_sizes"
+        },
+        {
+          "off": "0x28ee",
+          "offset": 10478,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "finish"
+        },
+        {
+          "off": "0x28ef",
+          "offset": 10479,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "block_type"
+        },
+        {
+          "off": "0x28f0",
+          "offset": 10480,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "num_extra"
+        },
+        {
+          "off": "0x28f1",
+          "offset": 10481,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 19,
+          "name": "code_size_huffman"
+        },
+        {
+          "off": "0x2904",
+          "offset": 10500,
+          "sz": 1,
+          "kind": "data",
+          "ty": "miniz_oxide::inflate::core::State",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "state"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 512,
+          "name": "len_codes"
+        },
+        {
+          "off": "0x200",
+          "offset": 512,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 1024,
+          "name": "tables[0].look_up"
+        },
+        {
+          "off": "0xa00",
+          "offset": 2560,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 576,
+          "name": "tables[0].tree"
+        },
+        {
+          "off": "0xe80",
+          "offset": 3712,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 1024,
+          "name": "tables[1].look_up"
+        },
+        {
+          "off": "0x1680",
+          "offset": 5760,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 576,
+          "name": "tables[1].tree"
+        },
+        {
+          "off": "0x1b00",
+          "offset": 6912,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 1024,
+          "name": "tables[2].look_up"
+        },
+        {
+          "off": "0x2300",
+          "offset": 8960,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 576,
+          "name": "tables[2].tree"
+        },
+        {
+          "off": "0x2780",
+          "offset": 10112,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 288,
+          "name": "code_size_literal"
+        },
+        {
+          "off": "0x28a0",
+          "offset": 10400,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 32,
+          "name": "code_size_dist"
+        },
+        {
+          "off": "0x28c0",
+          "offset": 10432,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "bit_buf"
+        },
+        {
+          "off": "0x28c8",
+          "offset": 10440,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "num_bits"
+        },
+        {
+          "off": "0x28cc",
+          "offset": 10444,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "z_header0"
+        },
+        {
+          "off": "0x28d0",
+          "offset": 10448,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "z_header1"
+        },
+        {
+          "off": "0x28d4",
+          "offset": 10452,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "z_adler32"
+        },
+        {
+          "off": "0x28d8",
+          "offset": 10456,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "check_adler32"
+        },
+        {
+          "off": "0x28dc",
+          "offset": 10460,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dist"
+        },
+        {
+          "off": "0x28e0",
+          "offset": 10464,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "counter"
+        },
+        {
+          "off": "0x28e4",
+          "offset": 10468,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 4,
+          "name": "raw_header"
+        },
+        {
+          "off": "0x28e8",
+          "offset": 10472,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 3,
+          "name": "table_sizes"
+        },
+        {
+          "off": "0x28ee",
+          "offset": 10478,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "finish"
+        },
+        {
+          "off": "0x28ef",
+          "offset": 10479,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "block_type"
+        },
+        {
+          "off": "0x28f0",
+          "offset": 10480,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "num_extra"
+        },
+        {
+          "off": "0x28f1",
+          "offset": 10481,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 19,
+          "name": "code_size_huffman"
+        },
+        {
+          "off": "0x2904",
+          "offset": 10500,
+          "sz": 1,
+          "kind": "data",
+          "ty": "miniz_oxide::inflate::core::State",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "state"
+        }
+      ]
+    },
+    "miniz_oxide::inflate::core::LocalVars": {
+      "name": "miniz_oxide::inflate::core::LocalVars",
+      "size": 24,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "bit_buf"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "num_bits"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dist"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "counter"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "num_extra"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "bit_buf"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "num_bits"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dist"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "counter"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "num_extra"
+        }
+      ]
+    },
+    "miniz_oxide::inflate::output_buffer::InputWrapper": {
+      "name": "miniz_oxide::inflate::output_buffer::InputWrapper",
+      "size": 16,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "ref$<slice2$<u8> >",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "slice"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "slice.data_ptr"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "slice.length"
+        }
+      ]
+    },
+    "miniz_oxide::inflate::output_buffer::OutputBuffer": {
+      "name": "miniz_oxide::inflate::output_buffer::OutputBuffer",
+      "size": 24,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "ref_mut$<slice2$<u8> >",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "slice"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "position"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "slice.data_ptr"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "slice.length"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "position"
+        }
+      ]
+    },
+    "miniz_oxide::inflate::stream::InflateState": {
+      "name": "miniz_oxide::inflate::stream::InflateState",
+      "size": 43296,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 32768,
+          "name": "dict"
+        },
+        {
+          "off": "0x8000",
+          "offset": 32768,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict_ofs"
+        },
+        {
+          "off": "0x8008",
+          "offset": 32776,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict_avail"
+        },
+        {
+          "off": "0x8010",
+          "offset": 32784,
+          "sz": 10504,
+          "kind": "struct",
+          "ty": "miniz_oxide::inflate::core::DecompressorOxide",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp"
+        },
+        {
+          "off": "0xa918",
+          "offset": 43288,
+          "sz": 1,
+          "kind": "data",
+          "ty": "miniz_oxide::inflate::TINFLStatus",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "last_status"
+        },
+        {
+          "off": "0xa919",
+          "offset": 43289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "miniz_oxide::DataFormat",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "data_format"
+        },
+        {
+          "off": "0xa91a",
+          "offset": 43290,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "first_call"
+        },
+        {
+          "off": "0xa91b",
+          "offset": 43291,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "has_flushed"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 32768,
+          "name": "dict"
+        },
+        {
+          "off": "0x8000",
+          "offset": 32768,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict_ofs"
+        },
+        {
+          "off": "0x8008",
+          "offset": 32776,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "dict_avail"
+        },
+        {
+          "off": "0x8010",
+          "offset": 32784,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 512,
+          "name": "decomp.len_codes"
+        },
+        {
+          "off": "0x8210",
+          "offset": 33296,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 1024,
+          "name": "decomp.tables[0].look_up"
+        },
+        {
+          "off": "0x8a10",
+          "offset": 35344,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 576,
+          "name": "decomp.tables[0].tree"
+        },
+        {
+          "off": "0x8e90",
+          "offset": 36496,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 1024,
+          "name": "decomp.tables[1].look_up"
+        },
+        {
+          "off": "0x9690",
+          "offset": 38544,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 576,
+          "name": "decomp.tables[1].tree"
+        },
+        {
+          "off": "0x9b10",
+          "offset": 39696,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 1024,
+          "name": "decomp.tables[2].look_up"
+        },
+        {
+          "off": "0xa310",
+          "offset": 41744,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 576,
+          "name": "decomp.tables[2].tree"
+        },
+        {
+          "off": "0xa790",
+          "offset": 42896,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 288,
+          "name": "decomp.code_size_literal"
+        },
+        {
+          "off": "0xa8b0",
+          "offset": 43184,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 32,
+          "name": "decomp.code_size_dist"
+        },
+        {
+          "off": "0xa8d0",
+          "offset": 43216,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.bit_buf"
+        },
+        {
+          "off": "0xa8d8",
+          "offset": 43224,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.num_bits"
+        },
+        {
+          "off": "0xa8dc",
+          "offset": 43228,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.z_header0"
+        },
+        {
+          "off": "0xa8e0",
+          "offset": 43232,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.z_header1"
+        },
+        {
+          "off": "0xa8e4",
+          "offset": 43236,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.z_adler32"
+        },
+        {
+          "off": "0xa8e8",
+          "offset": 43240,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.check_adler32"
+        },
+        {
+          "off": "0xa8ec",
+          "offset": 43244,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.dist"
+        },
+        {
+          "off": "0xa8f0",
+          "offset": 43248,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.counter"
+        },
+        {
+          "off": "0xa8f4",
+          "offset": 43252,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 4,
+          "name": "decomp.raw_header"
+        },
+        {
+          "off": "0xa8f8",
+          "offset": 43256,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 3,
+          "name": "decomp.table_sizes"
+        },
+        {
+          "off": "0xa8fe",
+          "offset": 43262,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.finish"
+        },
+        {
+          "off": "0xa8ff",
+          "offset": 43263,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.block_type"
+        },
+        {
+          "off": "0xa900",
+          "offset": 43264,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.num_extra"
+        },
+        {
+          "off": "0xa901",
+          "offset": 43265,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 19,
+          "name": "decomp.code_size_huffman"
+        },
+        {
+          "off": "0xa914",
+          "offset": 43284,
+          "sz": 1,
+          "kind": "data",
+          "ty": "miniz_oxide::inflate::core::State",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "decomp.state"
+        },
+        {
+          "off": "0xa918",
+          "offset": 43288,
+          "sz": 1,
+          "kind": "data",
+          "ty": "miniz_oxide::inflate::TINFLStatus",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "last_status"
+        },
+        {
+          "off": "0xa919",
+          "offset": 43289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "miniz_oxide::DataFormat",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "data_format"
+        },
+        {
+          "off": "0xa91a",
+          "offset": 43290,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "first_call"
+        },
+        {
+          "off": "0xa91b",
+          "offset": 43291,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "has_flushed"
+        }
+      ]
+    }
+  },
+  "functions": [
+    {
+      "va": "0x1400019e0",
+      "rva": "0x19e0",
+      "size": 137,
+      "name": "bench_miniz::main",
+      "demangled_name": "bench_miniz::main",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": []
+    },
+    {
+      "va": "0x140003140",
+      "rva": "0x3140",
+      "size": 2422,
+      "name": "miniz_oxide::deflate::core::flush_block",
+      "demangled_name": "miniz_oxide::deflate::core::flush_block",
+      "ret": "enum2$<core::result::Result<i32,miniz_oxide::deflate::core::Error> >",
+      "ret_size": 8,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "d",
+          "ty": "miniz_oxide::deflate::core::CompressorOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::deflate::core::CompressorOxide"
+        },
+        {
+          "index": 1,
+          "name": "callback",
+          "ty": "miniz_oxide::deflate::core::CallbackOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::deflate::core::CallbackOxide"
+        },
+        {
+          "index": 2,
+          "name": "flush",
+          "ty": "miniz_oxide::deflate::core::TDEFLFlush",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140003ac0",
+      "rva": "0x3ac0",
+      "size": 4883,
+      "name": "miniz_oxide::deflate::core::compress_block",
+      "demangled_name": "miniz_oxide::deflate::core::compress_block",
+      "ret": "enum2$<core::result::Result<bool,miniz_oxide::deflate::core::Error> >",
+      "ret_size": 1,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "huff",
+          "ty": "miniz_oxide::deflate::core::HuffmanOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::deflate::core::HuffmanOxide"
+        },
+        {
+          "index": 1,
+          "name": "output",
+          "ty": "miniz_oxide::deflate::core::OutputBufferOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::deflate::core::OutputBufferOxide"
+        },
+        {
+          "index": 2,
+          "name": "lz",
+          "ty": "miniz_oxide::deflate::core::LZOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::deflate::core::LZOxide"
+        },
+        {
+          "index": 3,
+          "name": "static_block",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140004de0",
+      "rva": "0x4de0",
+      "size": 6801,
+      "name": "miniz_oxide::deflate::core::compress_inner",
+      "demangled_name": "miniz_oxide::deflate::core::compress_inner",
+      "ret": "tuple$<miniz_oxide::deflate::core::TDEFLStatus,usize,usize>",
+      "ret_size": 24,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "d",
+          "ty": "miniz_oxide::deflate::core::CompressorOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::deflate::core::CompressorOxide"
+        },
+        {
+          "index": 1,
+          "name": "callback",
+          "ty": "miniz_oxide::deflate::core::CallbackOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::deflate::core::CallbackOxide"
+        },
+        {
+          "index": 2,
+          "name": "flush",
+          "ty": "miniz_oxide::deflate::core::TDEFLFlush",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140006880",
+      "rva": "0x6880",
+      "size": 273,
+      "name": "miniz_oxide::deflate::core::flush_output_buffer",
+      "demangled_name": "miniz_oxide::deflate::core::flush_output_buffer",
+      "ret": "tuple$<miniz_oxide::deflate::core::TDEFLStatus,usize,usize>",
+      "ret_size": 24,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "c",
+          "ty": "miniz_oxide::deflate::core::CallbackOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::deflate::core::CallbackOxide"
+        },
+        {
+          "index": 1,
+          "name": "p",
+          "ty": "miniz_oxide::deflate::core::ParamsOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::deflate::core::ParamsOxide"
+        }
+      ]
+    },
+    {
+      "va": "0x1400069a0",
+      "rva": "0x69a0",
+      "size": 78,
+      "name": "miniz_oxide::deflate::core::compress",
+      "demangled_name": "miniz_oxide::deflate::core::compress",
+      "ret": "tuple$<miniz_oxide::deflate::core::TDEFLStatus,usize,usize>",
+      "ret_size": 24,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "d",
+          "ty": "miniz_oxide::deflate::core::CompressorOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::deflate::core::CompressorOxide"
+        },
+        {
+          "index": 1,
+          "name": "flush",
+          "ty": "ref$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "arg2",
+          "ty": "ref_mut$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "arg3",
+          "ty": "miniz_oxide::deflate::core::TDEFLFlush",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1400069f0",
+      "rva": "0x69f0",
+      "size": 556,
+      "name": "miniz_oxide::deflate::stream::deflate",
+      "demangled_name": "miniz_oxide::deflate::stream::deflate",
+      "ret": "miniz_oxide::StreamResult",
+      "ret_size": 24,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "compressor",
+          "ty": "miniz_oxide::deflate::core::CompressorOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::deflate::core::CompressorOxide"
+        },
+        {
+          "index": 1,
+          "name": "flush",
+          "ty": "ref$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "arg2",
+          "ty": "ref_mut$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "arg3",
+          "ty": "miniz_oxide::MZFlush",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140006c20",
+      "rva": "0x6c20",
+      "size": 9063,
+      "name": "miniz_oxide::inflate::core::decompress",
+      "demangled_name": "miniz_oxide::inflate::core::decompress",
+      "ret": "tuple$<miniz_oxide::inflate::TINFLStatus,usize,usize>",
+      "ret_size": 24,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "r",
+          "ty": "miniz_oxide::inflate::core::DecompressorOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::inflate::core::DecompressorOxide"
+        },
+        {
+          "index": 1,
+          "name": "out_pos",
+          "ty": "ref$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "flags",
+          "ty": "ref_mut$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "arg3",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 4,
+          "name": "arg4",
+          "ty": "uint32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140008f90",
+      "rva": "0x8f90",
+      "size": 403,
+      "name": "miniz_oxide::inflate::core::apply_match",
+      "demangled_name": "miniz_oxide::inflate::core::apply_match",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "out_pos",
+          "ty": "ref_mut$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 1,
+          "name": "dist",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "match_len",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "out_buf_size_mask",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 4,
+          "name": "arg4",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140009130",
+      "rva": "0x9130",
+      "size": 1229,
+      "name": "miniz_oxide::inflate::core::decompress_fast",
+      "demangled_name": "miniz_oxide::inflate::core::decompress_fast",
+      "ret": "tuple$<miniz_oxide::inflate::TINFLStatus,miniz_oxide::inflate::core::State>",
+      "ret_size": 2,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "r",
+          "ty": "miniz_oxide::inflate::core::DecompressorOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::inflate::core::DecompressorOxide"
+        },
+        {
+          "index": 1,
+          "name": "in_iter",
+          "ty": "miniz_oxide::inflate::output_buffer::InputWrapper*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::inflate::output_buffer::InputWrapper"
+        },
+        {
+          "index": 2,
+          "name": "out_buf",
+          "ty": "miniz_oxide::inflate::output_buffer::OutputBuffer*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::inflate::output_buffer::OutputBuffer"
+        },
+        {
+          "index": 3,
+          "name": "flags",
+          "ty": "uint32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 4,
+          "name": "local_vars",
+          "ty": "miniz_oxide::inflate::core::LocalVars*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::inflate::core::LocalVars"
+        },
+        {
+          "index": 5,
+          "name": "out_buf_size_mask",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140009600",
+      "rva": "0x9600",
+      "size": 1184,
+      "name": "miniz_oxide::inflate::core::transfer",
+      "demangled_name": "miniz_oxide::inflate::core::transfer",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "source_pos",
+          "ty": "ref_mut$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 1,
+          "name": "out_pos",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "match_len",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "out_buf_size_mask",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 4,
+          "name": "arg4",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140009aa0",
+      "rva": "0x9aa0",
+      "size": 1532,
+      "name": "miniz_oxide::inflate::core::init_tree",
+      "demangled_name": "miniz_oxide::inflate::core::init_tree",
+      "ret": "enum2$<core::option::Option<enum2$<miniz_oxide::inflate::core::Action> > >",
+      "ret_size": 2,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "r",
+          "ty": "miniz_oxide::inflate::core::DecompressorOxide*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::inflate::core::DecompressorOxide"
+        },
+        {
+          "index": 1,
+          "name": "l",
+          "ty": "miniz_oxide::inflate::core::LocalVars*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::inflate::core::LocalVars"
+        }
+      ]
+    },
+    {
+      "va": "0x14000a0a0",
+      "rva": "0xa0a0",
+      "size": 1270,
+      "name": "miniz_oxide::inflate::stream::inflate",
+      "demangled_name": "miniz_oxide::inflate::stream::inflate",
+      "ret": "miniz_oxide::StreamResult",
+      "ret_size": 24,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "state",
+          "ty": "miniz_oxide::inflate::stream::InflateState*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "miniz_oxide::inflate::stream::InflateState"
+        },
+        {
+          "index": 1,
+          "name": "flush",
+          "ty": "ref$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "arg2",
+          "ty": "ref_mut$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "arg3",
+          "ty": "miniz_oxide::MZFlush",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    }
+  ]
+}

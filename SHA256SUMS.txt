@@ -1,0 +1,6 @@
+7c045ce29ea3825a7f20b843abdd6070becf077749b131c5546fdc21f1437e1e  typepatch-lfm3-1.7b-v1-Q4_K_M.gguf
+6c7a7400a6d8eaf72c1e4e15b5dc43c2d680ceedfca1d1fcc0fbbbc74deb3dde  typepatch-lfm3-1.7b-v1-Q8_0.gguf
+8b5ff1e06b1eda845c3ebad528b80cf19023897067075e7928d8604b00bb58af  typepatch_v1_calibration.json
+0349c8d611b8e9f777a0f0a9fe51bac9ccc2b1b97d1a9dc5abc4c583f88c9adb  ghidra_12.2_PUBLIC_20261211_TypePatch.zip
+36974f0321d4a061bfa0efc94accddc63b953cd6d9afb6761fc4073ebad21cf2  typepatch-1.0.0-py3-none-any.whl
+97a23a4561afb4820ab29516f373327b1260511a7950d6ac281941a23a9ff043  typepatch-1.0.0.tar.gz

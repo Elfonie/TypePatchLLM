@@ -13,6 +13,7 @@ from serving.schema import (
     StructField,
     StructPatch,
     TypePatchOutput,
+    validate_patch,
 )
 from stitcher.union_find import stitch_binary
 
@@ -451,3 +452,38 @@ def test_same_name_unrelated_structs_do_not_merge_by_default() -> None:
     assert len(plan.structs) == 2
     assert {s.name for s in plan.structs} == {"Holder", "Holder_2"}
     assert plan.diagnostics["conflicts"] == []
+
+
+def test_o2_observed_overlap_prefers_aligned_field_in_stitcher() -> None:
+    fn = _make_fn(
+        "0x600",
+        ["p0"],
+        [
+            AccessEntry(base="p0", offset=0x0, size=8, raw_type="u64", mode="R"),
+            AccessEntry(base="p0", offset=0x1, size=4, raw_type="u32", mode="R"),
+        ],
+    )
+    patch = TypePatchOutput(
+        sig=FunctionSignature(
+            ret="void",
+            cc="__sysv",
+            has_this=True,
+            params=[ParamType(id="p0", ty="Packet*")],
+        ),
+        structs=[
+            StructPatch(
+                base="p0",
+                name="Packet",
+                fields=[
+                    StructField(off="0x0", sz=8, kind="data", ty="uint64_t"),
+                    StructField(off="0x1", sz=4, kind="data", ty="uint32_t"),
+                ],
+            )
+        ],
+    )
+    assert validate_patch(fn, patch) == []
+    plan = stitch_binary([fn], {"0x600": _res(patch)}, arch="x64", abi="sysv", bitness=64)
+    assert len(plan.structs) == 1
+    st = plan.structs[0]
+    assert [f.off for f in st.fields] == ["0x0"]
+    assert len(st.conflicts) == 1

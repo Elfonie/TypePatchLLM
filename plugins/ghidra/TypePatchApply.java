@@ -35,12 +35,16 @@ import ghidra.program.model.data.UnsignedIntegerDataType;
 import ghidra.program.model.data.UnsignedLongLongDataType;
 import ghidra.program.model.data.UnsignedShortDataType;
 import ghidra.program.model.data.VoidDataType;
+import ghidra.program.model.listing.CommentType;
 import ghidra.program.model.listing.Function;
+import ghidra.program.model.mem.MemoryBlock;
 import ghidra.program.model.pcode.HighFunction;
 import ghidra.program.model.pcode.HighFunctionDBUtil;
 import ghidra.program.model.pcode.HighSymbol;
 import ghidra.program.model.pcode.LocalSymbolMap;
 import ghidra.program.model.symbol.SourceType;
+import ghidra.program.model.symbol.Symbol;
+import ghidra.program.model.symbol.SymbolIterator;
 
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -61,26 +65,65 @@ public class TypePatchApply extends GhidraScript {
         String[] args = getScriptArgs();
         if (args.length < 1) {
             throw new IllegalArgumentException(
-                "Usage: TypePatchApply <plan_json_path> [after_json_path] [--min-confidence <float>]"
+                "Usage: TypePatchApply <plan_json_path> [after_json_path] "
+                + "[--min-confidence <float>] [--tau-apply <float>] [--tau-comment <float>] "
+                + "[--force-go] [--rust-comment-only | --no-rust-comment-only]"
             );
         }
 
         String planPath = args[0];
         String afterPath = null;
         double minConfidence = 0.0;
+        double tauApply = -1.0;
+        double tauComment = 0.35;
+        boolean forceGo = false;
+        boolean rustCommentOnly = true;
+        boolean explicitRustFlag = false;
 
         for (int i = 1; i < args.length; i++) {
             if ("--min-confidence".equals(args[i]) && i + 1 < args.length) {
                 minConfidence = Double.parseDouble(args[++i]);
+            } else if ("--tau-apply".equals(args[i]) && i + 1 < args.length) {
+                tauApply = Double.parseDouble(args[++i]);
+            } else if ("--tau-comment".equals(args[i]) && i + 1 < args.length) {
+                tauComment = Double.parseDouble(args[++i]);
+            } else if ("--force-go".equals(args[i])) {
+                forceGo = true;
+            } else if ("--rust-comment-only".equals(args[i])) {
+                rustCommentOnly = true;
+                explicitRustFlag = true;
+            } else if ("--no-rust-comment-only".equals(args[i])) {
+                rustCommentOnly = false;
+                explicitRustFlag = true;
             } else if (!args[i].startsWith("--") && afterPath == null) {
                 afterPath = args[i];
             }
+        }
+        if (tauApply < 0.0) {
+            tauApply = minConfidence;
+        }
+        if (!forceGo && isGoProgram()) {
+            throw new IllegalStateException(
+                "Unsupported Go binary detected (.gopclntab/.go.buildinfo). "
+                + "Pass --force-go to override."
+            );
         }
 
         JsonObject plan;
         try (FileReader fr = new FileReader(planPath, StandardCharsets.UTF_8)) {
             plan = JsonParser.parseReader(fr).getAsJsonObject();
         }
+        boolean diagRust = false;
+        if (plan.has("diagnostics") && plan.get("diagnostics").isJsonObject()) {
+            JsonObject diag = plan.getAsJsonObject("diagnostics");
+            if (diag.has("is_rust") && diag.get("is_rust").getAsBoolean()) {
+                diagRust = true;
+            }
+            if (!explicitRustFlag && diag.has("rust_comment_only")) {
+                rustCommentOnly = diag.get("rust_comment_only").getAsBoolean();
+            }
+        }
+        boolean applyRustCommentsOnly = rustCommentOnly && (diagRust || isRustProgram());
 
         DataTypeManager dtm = currentProgram.getDataTypeManager();
         int ptrSize = currentProgram.getDefaultPointerSize();
@@ -88,6 +131,8 @@ public class TypePatchApply extends GhidraScript {
         int appliedStructs = 0;
         int appliedFunctions = 0;
         int appliedVars = 0;
+        int commentedFunctions = 0;
+        int commentedVars = 0;
         List<String> errors = new ArrayList<>();
 
         JsonArray structsArr = plan.has("structs") ? plan.getAsJsonArray("structs") : new JsonArray();
@@ -96,55 +141,62 @@ public class TypePatchApply extends GhidraScript {
         int txId = currentProgram.startTransaction("TypePatch Apply");
         boolean committed = false;
         try {
-            for (JsonElement el : structsArr) {
-                JsonObject stObj = el.getAsJsonObject();
-                String stName = stObj.get("name").getAsString();
-                int stSize = Math.max(1, stObj.has("size") ? stObj.get("size").getAsInt() : ptrSize);
-                StructureDataType sdt = new StructureDataType(TYPEPATCH_CAT, stName, stSize, dtm);
-                dtm.addDataType(sdt, DataTypeConflictHandler.REPLACE_HANDLER);
-            }
-
-            // Pass 2: Populate struct fields now that all structs exist for mutual/recursive pointers.
-            for (JsonElement el : structsArr) {
-                JsonObject stObj = el.getAsJsonObject();
-                String stName = stObj.get("name").getAsString();
-                DataType existing = dtm.getDataType(TYPEPATCH_CAT, stName);
-                if (!(existing instanceof Structure struct)) {
-                    errors.add("Could not resolve forward-declared struct: " + stName);
-                    continue;
+            if (!applyRustCommentsOnly) {
+                for (JsonElement el : structsArr) {
+                    JsonObject stObj = el.getAsJsonObject();
+                    String stName = stObj.get("name").getAsString();
+                    int stSize = Math.max(1, stObj.has("size") ? stObj.get("size").getAsInt() : ptrSize);
+                    StructureDataType sdt = new StructureDataType(TYPEPATCH_CAT, stName, stSize, dtm);
+                    dtm.addDataType(sdt, DataTypeConflictHandler.REPLACE_HANDLER);
                 }
 
-                JsonArray fieldsArr = stObj.has("fields") ? stObj.getAsJsonArray("fields") : new JsonArray();
-                for (JsonElement fel : fieldsArr) {
-                    JsonObject fObj = fel.getAsJsonObject();
-                    String offHex = fObj.get("off").getAsString();
-                    int off = Integer.decode(offHex);
-                    int sz = Math.max(1, fObj.get("sz").getAsInt());
-                    String kind = fObj.has("kind") ? fObj.get("kind").getAsString() : "data";
-                    String ty = fObj.get("ty").getAsString();
-                    String ptrTo = (fObj.has("ptr_to") && !fObj.get("ptr_to").isJsonNull())
-                        ? fObj.get("ptr_to").getAsString()
-                        : null;
-                    int arr = fObj.has("arr") ? Math.max(1, fObj.get("arr").getAsInt()) : 1;
-
-                    DataType elemDt = resolveFieldDataType(dtm, kind, ty, ptrTo, sz, ptrSize);
-                    DataType fieldDt = arr > 1
-                        ? new ArrayDataType(elemDt, arr, elemDt.getLength(), dtm)
-                        : elemDt;
-
-                    int neededLen = off + Math.max(1, fieldDt.getLength());
-                    if (neededLen > struct.getLength()) {
-                        struct.growStructure(neededLen - struct.getLength());
+                // Pass 2: Populate struct fields now that all structs exist for mutual/recursive pointers.
+                for (JsonElement el : structsArr) {
+                    JsonObject stObj = el.getAsJsonObject();
+                    String stName = stObj.get("name").getAsString();
+                    DataType existing = dtm.getDataType(TYPEPATCH_CAT, stName);
+                    if (!(existing instanceof Structure struct)) {
+                        errors.add("Could not resolve forward-declared struct: " + stName);
+                        continue;
                     }
 
-                    String fieldName = "field_" + offHex;
-                    try {
-                        struct.replaceAtOffset(off, fieldDt, fieldDt.getLength(), fieldName, "TypePatch");
-                    } catch (Exception ex) {
-                        errors.add(stName + "+" + offHex + ": " + ex.getMessage());
+                    JsonArray fieldsArr = stObj.has("fields") ? stObj.getAsJsonArray("fields") : new JsonArray();
+                    for (JsonElement fel : fieldsArr) {
+                        JsonObject fObj = fel.getAsJsonObject();
+                        String offHex = fObj.get("off").getAsString();
+                        long offLong = Long.decode(offHex);
+                        if (offLong < 0L || offLong > 0x100000L) {
+                            errors.add(stName + "+" + offHex + ": out-of-range offset skipped");
+                            continue;
+                        }
+                        int off = (int) offLong;
+                        int sz = Math.max(1, fObj.get("sz").getAsInt());
+                        String kind = fObj.has("kind") ? fObj.get("kind").getAsString() : "data";
+                        String ty = fObj.get("ty").getAsString();
+                        String ptrTo = (fObj.has("ptr_to") && !fObj.get("ptr_to").isJsonNull())
+                            ? fObj.get("ptr_to").getAsString()
+                            : null;
+                        int arr = fObj.has("arr") ? Math.max(1, fObj.get("arr").getAsInt()) : 1;
+
+                        DataType elemDt = resolveFieldDataType(dtm, kind, ty, ptrTo, sz, ptrSize);
+                        DataType fieldDt = arr > 1
+                            ? new ArrayDataType(elemDt, arr, elemDt.getLength(), dtm)
+                            : elemDt;
+
+                        int neededLen = off + Math.max(1, fieldDt.getLength());
+                        if (neededLen > struct.getLength()) {
+                            struct.growStructure(neededLen - struct.getLength());
+                        }
+
+                        String fieldName = "field_" + offHex;
+                        try {
+                            struct.replaceAtOffset(off, fieldDt, fieldDt.getLength(), fieldName, "TypePatch");
+                        } catch (Exception ex) {
+                            errors.add(stName + "+" + offHex + ": " + ex.getMessage());
+                        }
                     }
+                    appliedStructs++;
                 }
-                appliedStructs++;
             }
 
             // Pass 3: Apply parameter/local types and conservative names per function.
@@ -161,7 +213,7 @@ public class TypePatchApply extends GhidraScript {
                     String addrStr = entry.getKey();
                     JsonObject rec = entry.getValue().getAsJsonObject();
                     double conf = rec.has("confidence") ? rec.get("confidence").getAsDouble() : 1.0;
-                    if (conf < minConfidence) {
+                    if (conf < tauApply && conf < tauComment) {
                         continue;
                     }
 
@@ -179,6 +231,37 @@ public class TypePatchApply extends GhidraScript {
                     }
 
                     JsonObject patch = rec.getAsJsonObject("patch");
+                    if (applyRustCommentsOnly) {
+                        String rustNote = buildRustAnnotationComment(patch, conf);
+                        if (!rustNote.isEmpty()) {
+                            String prevEol = currentProgram.getListing().getComment(CommentType.EOL, addr);
+                            if (prevEol == null || !prevEol.contains("[TypePatch Rust]")) {
+                                currentProgram.getListing().setComment(
+                                    addr,
+                                    CommentType.EOL,
+                                    (prevEol == null || prevEol.isBlank()) ? rustNote : (prevEol + " | " + rustNote)
+                                );
+                            }
+                            commentedFunctions++;
+                            commentedVars += countPatchFieldsAndVars(patch);
+                        }
+                        patchedFuncs.add(func);
+                        continue;
+                    }
+                    if (conf < tauApply) {
+                        // Medium confidence tier [tau_comment, tau_apply): plate comment only.
+                        String note = buildMediumConfidenceComment(patch, conf);
+                        String existingComment = func.getComment();
+                        if (existingComment == null || !existingComment.contains("[TypePatch")) {
+                            func.setComment(
+                                (existingComment == null || existingComment.isBlank())
+                                    ? note
+                                    : (existingComment + "\n\n" + note)
+                            );
+                        }
+                        commentedFunctions++;
+                        continue;
+                    }
                     Map<String, String> varMap = new HashMap<>();
                     if (rec.has("var_map") && rec.get("var_map").isJsonObject()) {
                         for (Map.Entry<String, JsonElement> ve : rec.getAsJsonObject("var_map").entrySet()) {
@@ -298,7 +381,8 @@ public class TypePatchApply extends GhidraScript {
 
                     boolean hasStructs = patch.has("structs") && patch.get("structs").isJsonArray()
                         && patch.getAsJsonArray("structs").size() > 0;
-                    if (sig != null && sig.has("ret")) {
+                    boolean userDefinedSig = func.getSignatureSource() == SourceType.USER_DEFINED;
+                    if (!userDefinedSig && sig != null && sig.has("ret")) {
                         DataType retDt = resolveCType(dtm, sig.get("ret").getAsString(), ptrSize);
                         boolean bothVoid = (retDt instanceof VoidDataType)
                             && (func.getReturnType() instanceof VoidDataType);
@@ -313,7 +397,8 @@ public class TypePatchApply extends GhidraScript {
                     }
 
                     String fnNewName = nameOverrides.get("fn");
-                    if (fnNewName != null && isDefaultFunctionName(func.getName())) {
+                    boolean userDefinedFn = func.getSymbol().getSource() == SourceType.USER_DEFINED;
+                    if (!userDefinedFn && fnNewName != null && isDefaultFunctionName(func.getName())) {
                         try {
                             func.setName(fnNewName, SourceType.USER_DEFINED);
                             funcTouched = true;
@@ -356,6 +441,9 @@ public class TypePatchApply extends GhidraScript {
                 stats.addProperty("applied_structs", appliedStructs);
                 stats.addProperty("applied_functions", appliedFunctions);
                 stats.addProperty("applied_vars", appliedVars);
+                stats.addProperty("commented_functions", commentedFunctions);
+                stats.addProperty("commented_vars", commentedVars);
+                stats.addProperty("rust_comment_only", applyRustCommentsOnly);
                 JsonArray errArr = new JsonArray();
                 for (String err : errors) {
                     errArr.add(err);
@@ -425,6 +513,10 @@ public class TypePatchApply extends GhidraScript {
         String cid,
         List<String> errors
     ) {
+        if (hs.getSymbol() != null && hs.getSymbol().getSource() == SourceType.USER_DEFINED) {
+            // Respect explicit analyst annotations rather than overwriting USER_DEFINED symbols.
+            return false;
+        }
         try {
             HighFunctionDBUtil.updateDBVariable(hs, newName, dt, SourceType.USER_DEFINED);
             return true;
@@ -555,6 +647,113 @@ public class TypePatchApply extends GhidraScript {
 
     private static boolean isDefaultFunctionName(String cur) {
         return cur.startsWith("FUN_") || cur.startsWith("fn_") || cur.startsWith("sub_");
+    }
+
+    private boolean isGoProgram() {
+        for (MemoryBlock block : currentProgram.getMemory().getBlocks()) {
+            String bn = block.getName().toLowerCase();
+            if (bn.contains("gopclntab") || bn.contains("go.buildinfo")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isRustProgram() {
+        for (MemoryBlock block : currentProgram.getMemory().getBlocks()) {
+            String bn = block.getName().toLowerCase();
+            if (bn.contains("rustc")) {
+                return true;
+            }
+        }
+        SymbolIterator it = currentProgram.getSymbolTable().getAllSymbols(true);
+        int checked = 0;
+        while (it.hasNext() && checked < 4000) {
+            Symbol sym = it.next();
+            checked++;
+            String nm = sym.getName();
+            if (nm != null && (nm.contains("rust_eh_personality") || nm.contains("rust_begin_unwind")
+                || nm.contains("__rust_alloc"))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static int countPatchFieldsAndVars(JsonObject patch) {
+        int n = 0;
+        if (patch.has("structs") && patch.get("structs").isJsonArray()) {
+            for (JsonElement se : patch.getAsJsonArray("structs")) {
+                JsonObject so = se.getAsJsonObject();
+                if (so.has("fields") && so.get("fields").isJsonArray()) {
+                    n += so.getAsJsonArray("fields").size();
+                }
+            }
+        }
+        if (patch.has("sig") && patch.get("sig").isJsonObject()) {
+            JsonObject sig = patch.getAsJsonObject("sig");
+            if (sig.has("params") && sig.get("params").isJsonArray()) {
+                n += sig.getAsJsonArray("params").size();
+            }
+        }
+        if (patch.has("locals") && patch.get("locals").isJsonArray()) {
+            n += patch.getAsJsonArray("locals").size();
+        }
+        return n;
+    }
+
+    private static String buildRustAnnotationComment(JsonObject patch, double conf) {
+        List<String> parts = new ArrayList<>();
+        if (patch.has("structs") && patch.get("structs").isJsonArray()) {
+            for (JsonElement se : patch.getAsJsonArray("structs")) {
+                JsonObject so = se.getAsJsonObject();
+                String sname = so.has("name") ? so.get("name").getAsString() : "RustStruct";
+                if (so.has("fields") && so.get("fields").isJsonArray()) {
+                    for (JsonElement fe : so.getAsJsonArray("fields")) {
+                        JsonObject fo = fe.getAsJsonObject();
+                        String off = fo.has("off") ? fo.get("off").getAsString() : "?";
+                        String ty = fo.has("ty") ? fo.get("ty").getAsString() : "?";
+                        parts.add(sname + "+" + off + ":" + ty);
+                    }
+                }
+            }
+        }
+        if (patch.has("sig") && patch.get("sig").isJsonObject()) {
+            JsonObject sig = patch.getAsJsonObject("sig");
+            if (sig.has("params") && sig.get("params").isJsonArray()) {
+                for (JsonElement pe : sig.getAsJsonArray("params")) {
+                    JsonObject po = pe.getAsJsonObject();
+                    parts.add(po.get("id").getAsString() + ":" + po.get("ty").getAsString());
+                }
+            }
+        }
+        if (parts.isEmpty()) {
+            return "";
+        }
+        return String.format("[TypePatch Rust conf=%.2f] %s", conf, String.join(", ", parts));
+    }
+
+    private static String buildMediumConfidenceComment(JsonObject patch, double conf) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(String.format("[TypePatch Suggestion conf=%.3f]", conf));
+        if (patch.has("sig") && patch.get("sig").isJsonObject()) {
+            JsonObject sig = patch.getAsJsonObject("sig");
+            sb.append(" ret=").append(sig.has("ret") ? sig.get("ret").getAsString() : "?");
+        }
+        if (patch.has("structs") && patch.get("structs").isJsonArray()) {
+            JsonArray arr = patch.getAsJsonArray("structs");
+            if (arr.size() > 0) {
+                sb.append(" structs=[");
+                for (int i = 0; i < arr.size(); i++) {
+                    if (i > 0) {
+                        sb.append(", ");
+                    }
+                    sb.append(arr.get(i).getAsJsonObject().get("name").getAsString());
+                }
+                sb.append("]");
+            }
+        }
+        return sb.toString();
     }
 
     private static String hexAddr(Address addr) {

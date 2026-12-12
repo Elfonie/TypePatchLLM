@@ -1,0 +1,5143 @@
+{
+  "binary_path": ".\\tools\\bench_src\\rust_bench\\target\\release\\bench_pulldown.exe",
+  "format": "pe",
+  "arch": "x64",
+  "abi": "msvc",
+  "bitness": 64,
+  "image_base": 5368709120,
+  "is_pie": false,
+  "structs": {
+    "enum2$<pulldown_cmark::strings::CowStr>": {
+      "name": "enum2$<pulldown_cmark::strings::CowStr>",
+      "size": 24,
+      "is_union": true,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tag"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::strings::CowStr>::Variant0",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "variant0"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::strings::CowStr>::Variant1",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "variant1"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::strings::CowStr>::Variant2",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "variant2"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tag"
+        },
+        {
+          "off": "0x1",
+          "offset": 1,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 22,
+          "name": "variant2.value.__0.inner"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "variant0.value.__0.data_ptr"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "variant1.value.__0.data_ptr"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "variant0.value.__0.length"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "variant1.value.__0.length"
+        },
+        {
+          "off": "0x17",
+          "offset": 23,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "variant2.value.__0.len"
+        }
+      ]
+    },
+    "pulldown_cmark::firstpass::FirstPass": {
+      "name": "pulldown_cmark::firstpass::FirstPass",
+      "size": 360,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<usize> >",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "begin_list_item"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 56,
+          "kind": "struct",
+          "ty": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 192,
+          "kind": "struct",
+          "ty": "pulldown_cmark::parse::Allocations",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs"
+        },
+        {
+          "off": "0x108",
+          "offset": 264,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "alloc::vec::Vec<u8,alloc::alloc::Global>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "brace_context_stack"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 32,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::parse::Item> >",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task"
+        },
+        {
+          "off": "0x140",
+          "offset": 320,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "ref$<str$>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "text"
+        },
+        {
+          "off": "0x150",
+          "offset": 336,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "bool*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lookup_table"
+        },
+        {
+          "off": "0x158",
+          "offset": 344,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "brace_context_next"
+        },
+        {
+          "off": "0x160",
+          "offset": 352,
+          "sz": 4,
+          "kind": "struct",
+          "ty": "pulldown_cmark::Options",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "options"
+        },
+        {
+          "off": "0x164",
+          "offset": 356,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "last_line_blank"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "begin_list_item.tag"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<usize> >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "begin_list_item.variant0.value"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "begin_list_item.variant1.value.__0"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.nodes.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.nodes.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.nodes.len"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.spine.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.spine.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.spine.len"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.cur.tag"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::tree::TreeIndex> >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.cur.variant0.value"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.cur.variant1.value.__0.__0.__0.__0"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.links.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.links.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.links.len"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.cows.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.cows.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.cows.len"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.alignments.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x80",
+          "offset": 128,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.alignments.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x88",
+          "offset": 136,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.alignments.len"
+        },
+        {
+          "off": "0x90",
+          "offset": 144,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.headings.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x98",
+          "offset": 152,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.headings.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0xa0",
+          "offset": 160,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.headings.len"
+        },
+        {
+          "off": "0xa8",
+          "offset": 168,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0xb0",
+          "offset": 176,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0xb8",
+          "offset": 184,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.table.table.growth_left"
+        },
+        {
+          "off": "0xc0",
+          "offset": 192,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.table.table.items"
+        },
+        {
+          "off": "0xc8",
+          "offset": 200,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.hash_builder.k0"
+        },
+        {
+          "off": "0xd0",
+          "offset": 208,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.hash_builder.k1"
+        },
+        {
+          "off": "0xd8",
+          "offset": 216,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0xe0",
+          "offset": 224,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0xe8",
+          "offset": 232,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.table.table.growth_left"
+        },
+        {
+          "off": "0xf0",
+          "offset": 240,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.table.table.items"
+        },
+        {
+          "off": "0xf8",
+          "offset": 248,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.hash_builder.k0"
+        },
+        {
+          "off": "0x100",
+          "offset": 256,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.hash_builder.k1"
+        },
+        {
+          "off": "0x108",
+          "offset": 264,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "brace_context_stack.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x110",
+          "offset": 272,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "brace_context_stack.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x118",
+          "offset": 280,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "brace_context_stack.len"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.tag"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.tag"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::Strikethrough",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant10.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::InlineHtml",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant17.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::Html",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant21.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::SoftBreak",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant23.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::Root",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant25.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::Paragraph",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant26.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::Rule",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant27.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::IndentCodeBlock",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant30.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::HtmlBlock",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant31.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::MaybeDefinitionListTitle",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant38.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::DefinitionListTitle",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant39.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::MaybeHtml",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant4.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::TableHead",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant42.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::TableRow",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant43.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::TableCell",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant44.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::MaybeLinkOpen",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant5.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::MaybeImage",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant7.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::Emphasis",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant8.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "enum2$<pulldown_cmark::parse::ItemBody>::Strong",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant9.value"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 32,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::parse::Item> >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant0.value"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant0.value.__1"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant1.value.__2"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant11.value.__1"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant16.value.__0"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant2.value.__0"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant22.value.backslash_escaped"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant24.value.__0"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "pulldown_cmark::HeadingLevel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant28.value.__0"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant3.value.__1"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant32.value.__0.tag"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::BlockQuoteKind> >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant32.value.__0.variant0.value"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "pulldown_cmark::BlockQuoteKind",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant32.value.__0.variant1.value.__0"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant33.value.__1"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "pulldown_cmark::MetadataBlockKind",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant36.value.__0"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant37.value.__0"
+        },
+        {
+          "off": "0x121",
+          "offset": 289,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant6.value.__0"
+        },
+        {
+          "off": "0x122",
+          "offset": 290,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant0.value.__2"
+        },
+        {
+          "off": "0x122",
+          "offset": 290,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant1.value.__0"
+        },
+        {
+          "off": "0x122",
+          "offset": 290,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant2.value.__1"
+        },
+        {
+          "off": "0x122",
+          "offset": 290,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant33.value.__0"
+        },
+        {
+          "off": "0x123",
+          "offset": 291,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant1.value.__1"
+        },
+        {
+          "off": "0x123",
+          "offset": 291,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant2.value.__2"
+        },
+        {
+          "off": "0x124",
+          "offset": 292,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant20.value.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant0.value.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant11.value.__0.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant12.value.__0.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant13.value.__0.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant14.value.__0.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant15.value.__0.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant18.value.__0.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant19.value.__0.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant28.value.__1.tag"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::parse::HeadingIndex> >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant28.value.__1.variant0.value"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "pulldown_cmark::parse::HeadingIndex",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant28.value.__1.variant1.value.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant29.value.__0.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant3.value.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant33.value.__2"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant34.value.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant35.value.__0.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant40.value.__0"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.body.variant41.value.__0.__0"
+        },
+        {
+          "off": "0x130",
+          "offset": 304,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.start"
+        },
+        {
+          "off": "0x138",
+          "offset": 312,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "next_paragraph_task.variant1.value.__0.end"
+        },
+        {
+          "off": "0x140",
+          "offset": 320,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "text.data_ptr"
+        },
+        {
+          "off": "0x148",
+          "offset": 328,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "text.length"
+        },
+        {
+          "off": "0x150",
+          "offset": 336,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "bool*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lookup_table"
+        },
+        {
+          "off": "0x158",
+          "offset": 344,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "brace_context_next"
+        },
+        {
+          "off": "0x160",
+          "offset": 352,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "options.__0.__0"
+        },
+        {
+          "off": "0x164",
+          "offset": 356,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "last_line_blank"
+        }
+      ]
+    },
+    "pulldown_cmark::parse::Allocations": {
+      "name": "pulldown_cmark::parse::Allocations",
+      "size": 192,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "alloc::vec::Vec<tuple$<pulldown_cmark::LinkType,enum2$<pulldown_cmark::strings::CowStr>,enum2$<pulldown_cmark::strings::CowStr>,enum2$<pulldown_cmark::strings::CowStr> >,alloc::alloc::Global>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "links"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "alloc::vec::Vec<enum2$<pulldown_cmark::strings::CowStr>,alloc::alloc::Global>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "cows"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "alloc::vec::Vec<alloc::vec::Vec<pulldown_cmark::Alignment,alloc::alloc::Global>,alloc::alloc::Global>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "alignments"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "alloc::vec::Vec<pulldown_cmark::parse::HeadingAttributes,alloc::alloc::Global>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "headings"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 48,
+          "kind": "struct",
+          "ty": "pulldown_cmark::parse::RefDefs",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "refdefs"
+        },
+        {
+          "off": "0x90",
+          "offset": 144,
+          "sz": 48,
+          "kind": "struct",
+          "ty": "pulldown_cmark::parse::FootnoteDefs",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "footdefs"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "links.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "links.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "links.len"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "cows.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "cows.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "cows.len"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "alignments.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "alignments.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "alignments.len"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "headings.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "headings.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "headings.len"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "refdefs.__0.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "refdefs.__0.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "refdefs.__0.base.table.table.growth_left"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "refdefs.__0.base.table.table.items"
+        },
+        {
+          "off": "0x80",
+          "offset": 128,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "refdefs.__0.base.hash_builder.k0"
+        },
+        {
+          "off": "0x88",
+          "offset": 136,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "refdefs.__0.base.hash_builder.k1"
+        },
+        {
+          "off": "0x90",
+          "offset": 144,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "footdefs.__0.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0x98",
+          "offset": 152,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "footdefs.__0.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0xa0",
+          "offset": 160,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "footdefs.__0.base.table.table.growth_left"
+        },
+        {
+          "off": "0xa8",
+          "offset": 168,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "footdefs.__0.base.table.table.items"
+        },
+        {
+          "off": "0xb0",
+          "offset": 176,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "footdefs.__0.base.hash_builder.k0"
+        },
+        {
+          "off": "0xb8",
+          "offset": 184,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "footdefs.__0.base.hash_builder.k1"
+        }
+      ]
+    },
+    "pulldown_cmark::parse::CodeDelims": {
+      "name": "pulldown_cmark::parse::CodeDelims",
+      "size": 56,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 48,
+          "kind": "struct",
+          "ty": "std::collections::hash::map::HashMap<usize,alloc::collections::vec_deque::VecDeque<pulldown_cmark::tree::TreeIndex,alloc::alloc::Global>,std::hash::random::RandomState,alloc::alloc::Global>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "seen_first"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.table.table.growth_left"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.table.table.items"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.hash_builder.k0"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.hash_builder.k1"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "seen_first"
+        }
+      ]
+    },
+    "pulldown_cmark::parse::InlineStack": {
+      "name": "pulldown_cmark::parse::InlineStack",
+      "size": 96,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "alloc::vec::Vec<pulldown_cmark::parse::InlineEl,alloc::alloc::Global>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "stack"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 9,
+          "name": "lower_bounds"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "stack.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "stack.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "stack.len"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 9,
+          "name": "lower_bounds"
+        }
+      ]
+    },
+    "pulldown_cmark::parse::MathDelims": {
+      "name": "pulldown_cmark::parse::MathDelims",
+      "size": 48,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 48,
+          "kind": "struct",
+          "ty": "std::collections::hash::map::HashMap<u8,alloc::collections::vec_deque::VecDeque<tuple$<pulldown_cmark::tree::TreeIndex,bool,bool>,alloc::alloc::Global>,std::hash::random::RandomState,alloc::alloc::Global>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.table.table.growth_left"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.table.table.items"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.hash_builder.k0"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.base.hash_builder.k1"
+        }
+      ]
+    },
+    "pulldown_cmark::parse::OffsetIter<pulldown_cmark::parse::DefaultBrokenLinkCallback>": {
+      "name": "pulldown_cmark::parse::OffsetIter<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "size": 544,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 544,
+          "kind": "struct",
+          "ty": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.tree.nodes.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.tree.nodes.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.tree.nodes.len"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.tree.spine.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.tree.spine.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.tree.spine.len"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.tree.cur.tag"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::tree::TreeIndex> >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.tree.cur.variant0.value"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.tree.cur.variant1.value.__0.__0.__0.__0"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.links.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.links.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.links.len"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.cows.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.cows.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.cows.len"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.alignments.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.alignments.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.alignments.len"
+        },
+        {
+          "off": "0x80",
+          "offset": 128,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.headings.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x88",
+          "offset": 136,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.headings.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x90",
+          "offset": 144,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.headings.len"
+        },
+        {
+          "off": "0x98",
+          "offset": 152,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.refdefs.__0.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0xa0",
+          "offset": 160,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.refdefs.__0.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0xa8",
+          "offset": 168,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.refdefs.__0.base.table.table.growth_left"
+        },
+        {
+          "off": "0xb0",
+          "offset": 176,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.refdefs.__0.base.table.table.items"
+        },
+        {
+          "off": "0xb8",
+          "offset": 184,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.refdefs.__0.base.hash_builder.k0"
+        },
+        {
+          "off": "0xc0",
+          "offset": 192,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.refdefs.__0.base.hash_builder.k1"
+        },
+        {
+          "off": "0xc8",
+          "offset": 200,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.footdefs.__0.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0xd0",
+          "offset": 208,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.footdefs.__0.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0xd8",
+          "offset": 216,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.footdefs.__0.base.table.table.growth_left"
+        },
+        {
+          "off": "0xe0",
+          "offset": 224,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.footdefs.__0.base.table.table.items"
+        },
+        {
+          "off": "0xe8",
+          "offset": 232,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.footdefs.__0.base.hash_builder.k0"
+        },
+        {
+          "off": "0xf0",
+          "offset": 240,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.allocs.footdefs.__0.base.hash_builder.k1"
+        },
+        {
+          "off": "0xf8",
+          "offset": 248,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.inline_stack.stack.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x100",
+          "offset": 256,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.inline_stack.stack.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x108",
+          "offset": 264,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.inline_stack.stack.len"
+        },
+        {
+          "off": "0x110",
+          "offset": 272,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 9,
+          "name": "inner.inline_stack.lower_bounds"
+        },
+        {
+          "off": "0x158",
+          "offset": 344,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.link_stack.inner.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x160",
+          "offset": 352,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.link_stack.inner.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x168",
+          "offset": 360,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.link_stack.inner.len"
+        },
+        {
+          "off": "0x170",
+          "offset": 368,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.link_stack.disabled_ix"
+        },
+        {
+          "off": "0x178",
+          "offset": 376,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.code_delims.inner.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0x180",
+          "offset": 384,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.code_delims.inner.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0x188",
+          "offset": 392,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.code_delims.inner.base.table.table.growth_left"
+        },
+        {
+          "off": "0x190",
+          "offset": 400,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.code_delims.inner.base.table.table.items"
+        },
+        {
+          "off": "0x198",
+          "offset": 408,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.code_delims.inner.base.hash_builder.k0"
+        },
+        {
+          "off": "0x1a0",
+          "offset": 416,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.code_delims.inner.base.hash_builder.k1"
+        },
+        {
+          "off": "0x1a8",
+          "offset": 424,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.code_delims.seen_first"
+        },
+        {
+          "off": "0x1b0",
+          "offset": 432,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.text.data_ptr"
+        },
+        {
+          "off": "0x1b8",
+          "offset": 440,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.text.length"
+        },
+        {
+          "off": "0x1c0",
+          "offset": 448,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.math_delims.inner.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0x1c8",
+          "offset": 456,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.math_delims.inner.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0x1d0",
+          "offset": 464,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.math_delims.inner.base.table.table.growth_left"
+        },
+        {
+          "off": "0x1d8",
+          "offset": 472,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.math_delims.inner.base.table.table.items"
+        },
+        {
+          "off": "0x1e0",
+          "offset": 480,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.math_delims.inner.base.hash_builder.k0"
+        },
+        {
+          "off": "0x1e8",
+          "offset": 488,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.math_delims.inner.base.hash_builder.k1"
+        },
+        {
+          "off": "0x1f0",
+          "offset": 496,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.html_scan_guard.cdata"
+        },
+        {
+          "off": "0x1f8",
+          "offset": 504,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.html_scan_guard.processing"
+        },
+        {
+          "off": "0x200",
+          "offset": 512,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.html_scan_guard.declaration"
+        },
+        {
+          "off": "0x208",
+          "offset": 520,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.html_scan_guard.comment"
+        },
+        {
+          "off": "0x210",
+          "offset": 528,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.link_ref_expansion_limit"
+        },
+        {
+          "off": "0x218",
+          "offset": 536,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.options.__0.__0"
+        },
+        {
+          "off": "0x21c",
+          "offset": 540,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.broken_link_callback.tag"
+        },
+        {
+          "off": "0x21c",
+          "offset": 540,
+          "sz": 1,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::parse::DefaultBrokenLinkCallback> >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.broken_link_callback.variant0.value"
+        },
+        {
+          "off": "0x21c",
+          "offset": 540,
+          "sz": 1,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::parse::DefaultBrokenLinkCallback> >::Some",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inner.broken_link_callback.variant1.value"
+        }
+      ]
+    },
+    "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>": {
+      "name": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "size": 544,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 56,
+          "kind": "struct",
+          "ty": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 192,
+          "kind": "struct",
+          "ty": "pulldown_cmark::parse::Allocations",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs"
+        },
+        {
+          "off": "0xf8",
+          "offset": 248,
+          "sz": 96,
+          "kind": "struct",
+          "ty": "pulldown_cmark::parse::InlineStack",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inline_stack"
+        },
+        {
+          "off": "0x158",
+          "offset": 344,
+          "sz": 32,
+          "kind": "struct",
+          "ty": "pulldown_cmark::parse::LinkStack",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "link_stack"
+        },
+        {
+          "off": "0x178",
+          "offset": 376,
+          "sz": 56,
+          "kind": "struct",
+          "ty": "pulldown_cmark::parse::CodeDelims",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code_delims"
+        },
+        {
+          "off": "0x1b0",
+          "offset": 432,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "ref$<str$>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "text"
+        },
+        {
+          "off": "0x1c0",
+          "offset": 448,
+          "sz": 48,
+          "kind": "struct",
+          "ty": "pulldown_cmark::parse::MathDelims",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "math_delims"
+        },
+        {
+          "off": "0x1f0",
+          "offset": 496,
+          "sz": 32,
+          "kind": "struct",
+          "ty": "pulldown_cmark::parse::HtmlScanGuard",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "html_scan_guard"
+        },
+        {
+          "off": "0x210",
+          "offset": 528,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "link_ref_expansion_limit"
+        },
+        {
+          "off": "0x218",
+          "offset": 536,
+          "sz": 4,
+          "kind": "struct",
+          "ty": "pulldown_cmark::Options",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "options"
+        },
+        {
+          "off": "0x21c",
+          "offset": 540,
+          "sz": 1,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::parse::DefaultBrokenLinkCallback> >",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "broken_link_callback"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.nodes.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.nodes.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.nodes.len"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.spine.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.spine.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.spine.len"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.cur.tag"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::tree::TreeIndex> >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.cur.variant0.value"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tree.cur.variant1.value.__0.__0.__0.__0"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.links.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.links.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.links.len"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.cows.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.cows.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.cows.len"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.alignments.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.alignments.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.alignments.len"
+        },
+        {
+          "off": "0x80",
+          "offset": 128,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.headings.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x88",
+          "offset": 136,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.headings.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x90",
+          "offset": 144,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.headings.len"
+        },
+        {
+          "off": "0x98",
+          "offset": 152,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0xa0",
+          "offset": 160,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0xa8",
+          "offset": 168,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.table.table.growth_left"
+        },
+        {
+          "off": "0xb0",
+          "offset": 176,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.table.table.items"
+        },
+        {
+          "off": "0xb8",
+          "offset": 184,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.hash_builder.k0"
+        },
+        {
+          "off": "0xc0",
+          "offset": 192,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.refdefs.__0.base.hash_builder.k1"
+        },
+        {
+          "off": "0xc8",
+          "offset": 200,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0xd0",
+          "offset": 208,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0xd8",
+          "offset": 216,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.table.table.growth_left"
+        },
+        {
+          "off": "0xe0",
+          "offset": 224,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.table.table.items"
+        },
+        {
+          "off": "0xe8",
+          "offset": 232,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.hash_builder.k0"
+        },
+        {
+          "off": "0xf0",
+          "offset": 240,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allocs.footdefs.__0.base.hash_builder.k1"
+        },
+        {
+          "off": "0xf8",
+          "offset": 248,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inline_stack.stack.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x100",
+          "offset": 256,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inline_stack.stack.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x108",
+          "offset": 264,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "inline_stack.stack.len"
+        },
+        {
+          "off": "0x110",
+          "offset": 272,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 9,
+          "name": "inline_stack.lower_bounds"
+        },
+        {
+          "off": "0x158",
+          "offset": 344,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "link_stack.inner.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x160",
+          "offset": 352,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "link_stack.inner.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x168",
+          "offset": 360,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "link_stack.inner.len"
+        },
+        {
+          "off": "0x170",
+          "offset": 368,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "link_stack.disabled_ix"
+        },
+        {
+          "off": "0x178",
+          "offset": 376,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code_delims.inner.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0x180",
+          "offset": 384,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code_delims.inner.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0x188",
+          "offset": 392,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code_delims.inner.base.table.table.growth_left"
+        },
+        {
+          "off": "0x190",
+          "offset": 400,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code_delims.inner.base.table.table.items"
+        },
+        {
+          "off": "0x198",
+          "offset": 408,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code_delims.inner.base.hash_builder.k0"
+        },
+        {
+          "off": "0x1a0",
+          "offset": 416,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code_delims.inner.base.hash_builder.k1"
+        },
+        {
+          "off": "0x1a8",
+          "offset": 424,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code_delims.seen_first"
+        },
+        {
+          "off": "0x1b0",
+          "offset": 432,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "text.data_ptr"
+        },
+        {
+          "off": "0x1b8",
+          "offset": 440,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "text.length"
+        },
+        {
+          "off": "0x1c0",
+          "offset": 448,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "math_delims.inner.base.table.table.ctrl.pointer"
+        },
+        {
+          "off": "0x1c8",
+          "offset": 456,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "math_delims.inner.base.table.table.bucket_mask"
+        },
+        {
+          "off": "0x1d0",
+          "offset": 464,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "math_delims.inner.base.table.table.growth_left"
+        },
+        {
+          "off": "0x1d8",
+          "offset": 472,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "math_delims.inner.base.table.table.items"
+        },
+        {
+          "off": "0x1e0",
+          "offset": 480,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "math_delims.inner.base.hash_builder.k0"
+        },
+        {
+          "off": "0x1e8",
+          "offset": 488,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "math_delims.inner.base.hash_builder.k1"
+        },
+        {
+          "off": "0x1f0",
+          "offset": 496,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "html_scan_guard.cdata"
+        },
+        {
+          "off": "0x1f8",
+          "offset": 504,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "html_scan_guard.processing"
+        },
+        {
+          "off": "0x200",
+          "offset": 512,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "html_scan_guard.declaration"
+        },
+        {
+          "off": "0x208",
+          "offset": 520,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "html_scan_guard.comment"
+        },
+        {
+          "off": "0x210",
+          "offset": 528,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "link_ref_expansion_limit"
+        },
+        {
+          "off": "0x218",
+          "offset": 536,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "options.__0.__0"
+        },
+        {
+          "off": "0x21c",
+          "offset": 540,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "broken_link_callback.tag"
+        },
+        {
+          "off": "0x21c",
+          "offset": 540,
+          "sz": 1,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::parse::DefaultBrokenLinkCallback> >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "broken_link_callback.variant0.value"
+        },
+        {
+          "off": "0x21c",
+          "offset": 540,
+          "sz": 1,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::parse::DefaultBrokenLinkCallback> >::Some",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "broken_link_callback.variant1.value"
+        }
+      ]
+    },
+    "pulldown_cmark::scanners::LineStart": {
+      "name": "pulldown_cmark::scanners::LineStart",
+      "size": 48,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "ref$<slice2$<u8> >",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "bytes"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ix"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tab_start"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "spaces_remaining"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "min_hrule_offset"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "bytes.data_ptr"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "bytes.length"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ix"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tab_start"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "spaces_remaining"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "min_hrule_offset"
+        }
+      ]
+    },
+    "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>": {
+      "name": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>",
+      "size": 56,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "alloc::vec::Vec<pulldown_cmark::tree::Node<pulldown_cmark::parse::Item>,alloc::alloc::Global>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nodes"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "alloc::vec::Vec<pulldown_cmark::tree::TreeIndex,alloc::alloc::Global>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "spine"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::tree::TreeIndex> >",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "cur"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nodes.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nodes.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nodes.len"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "spine.buf.inner.cap.__0"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "spine.buf.inner.ptr.pointer.pointer"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "spine.len"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "cur.tag"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::tree::TreeIndex> >::None",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "cur.variant0.value"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "cur.variant1.value.__0.__0.__0.__0"
+        }
+      ]
+    }
+  },
+  "functions": [
+    {
+      "va": "0x1400080d0",
+      "rva": "0x80d0",
+      "size": 3525,
+      "name": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>::make_code_span<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "demangled_name": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>::make_code_span<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>"
+        },
+        {
+          "index": 1,
+          "name": "open",
+          "ty": "pulldown_cmark::tree::TreeIndex",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "close",
+          "ty": "pulldown_cmark::tree::TreeIndex",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "preceding_backslash",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140008ea0",
+      "rva": "0x8ea0",
+      "size": 17629,
+      "name": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>::handle_inline_pass1<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "demangled_name": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>::handle_inline_pass1<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>"
+        }
+      ]
+    },
+    {
+      "va": "0x14000d380",
+      "rva": "0xd380",
+      "size": 1389,
+      "name": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>::fetch_link_type_url_title<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "demangled_name": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>::fetch_link_type_url_title<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "ret": "enum2$<core::option::Option<tuple$<pulldown_cmark::LinkType,enum2$<pulldown_cmark::strings::CowStr>,enum2$<pulldown_cmark::strings::CowStr> > > >",
+      "ret_size": 56,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>"
+        },
+        {
+          "index": 1,
+          "name": "link_label",
+          "ty": "enum2$<pulldown_cmark::strings::CowStr>",
+          "size": 24,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "link_type",
+          "ty": "core::ops::range::Range<usize>",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "arg3",
+          "ty": "pulldown_cmark::LinkType",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14000d8f0",
+      "rva": "0xd8f0",
+      "size": 1841,
+      "name": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>::handle_emphasis_and_hard_break<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "demangled_name": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>::handle_emphasis_and_hard_break<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>"
+        }
+      ]
+    },
+    {
+      "va": "0x14000e6c0",
+      "rva": "0xe6c0",
+      "size": 611,
+      "name": "pulldown_cmark::parse::impl$22::next<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "demangled_name": "pulldown_cmark::parse::impl$22::next<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "ret": "enum2$<core::option::Option<tuple$<enum2$<pulldown_cmark::Event>,core::ops::range::Range<usize> > > >",
+      "ret_size": 96,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "self",
+          "ty": "pulldown_cmark::parse::OffsetIter<pulldown_cmark::parse::DefaultBrokenLinkCallback>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::OffsetIter<pulldown_cmark::parse::DefaultBrokenLinkCallback>"
+        }
+      ]
+    },
+    {
+      "va": "0x14000e930",
+      "rva": "0xe930",
+      "size": 571,
+      "name": "pulldown_cmark::parse::impl$23::next<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "demangled_name": "pulldown_cmark::parse::impl$23::next<pulldown_cmark::parse::DefaultBrokenLinkCallback>",
+      "ret": "enum2$<core::option::Option<enum2$<pulldown_cmark::Event> > >",
+      "ret_size": 80,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "self",
+          "ty": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::Parser<pulldown_cmark::parse::DefaultBrokenLinkCallback>"
+        }
+      ]
+    },
+    {
+      "va": "0x140011820",
+      "rva": "0x11820",
+      "size": 31,
+      "name": "pulldown_cmark::tree::TreeIndex::new",
+      "demangled_name": "pulldown_cmark::tree::TreeIndex::new",
+      "ret": "pulldown_cmark::tree::TreeIndex",
+      "ret_size": 8,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "i",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140011840",
+      "rva": "0x11840",
+      "size": 406,
+      "name": "pulldown_cmark::scanners::LineStart::finish_list_marker",
+      "demangled_name": "pulldown_cmark::scanners::LineStart::finish_list_marker",
+      "ret": "enum2$<core::option::Option<tuple$<u8,u64,usize> > >",
+      "ret_size": 32,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::scanners::LineStart*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::scanners::LineStart"
+        },
+        {
+          "index": 1,
+          "name": "c",
+          "ty": "uint8_t",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "start",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "indent",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1400119e0",
+      "rva": "0x119e0",
+      "size": 7872,
+      "name": "pulldown_cmark::firstpass::FirstPass::parse_line",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::parse_line",
+      "ret": "tuple$<usize,enum2$<core::option::Option<pulldown_cmark::parse::Item> > >",
+      "ret_size": 40,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "start",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "mode",
+          "ty": "enum2$<core::option::Option<usize> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "arg3",
+          "ty": "pulldown_cmark::firstpass::TableParseMode",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1400138a0",
+      "rva": "0x138a0",
+      "size": 308,
+      "name": "pulldown_cmark::firstpass::FirstPass::finish_list",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::finish_list",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "ix",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1400139e0",
+      "rva": "0x139e0",
+      "size": 26543,
+      "name": "pulldown_cmark::firstpass::FirstPass::parse_block",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::parse_block",
+      "ret": "uint64_t",
+      "ret_size": 8,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "start_ix",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001a190",
+      "rva": "0x1a190",
+      "size": 2756,
+      "name": "pulldown_cmark::firstpass::FirstPass::parse_footnote",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::parse_footnote",
+      "ret": "enum2$<core::option::Option<usize> >",
+      "ret_size": 16,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "start",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001ac60",
+      "rva": "0x1ac60",
+      "size": 4307,
+      "name": "pulldown_cmark::firstpass::FirstPass::parse_paragraph",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::parse_paragraph",
+      "ret": "uint64_t",
+      "ret_size": 8,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "start_ix",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001bd40",
+      "rva": "0x1bd40",
+      "size": 538,
+      "name": "pulldown_cmark::firstpass::FirstPass::append_code_text",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::append_code_text",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "remaining_space",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "start",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "end",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001bf60",
+      "rva": "0x1bf60",
+      "size": 308,
+      "name": "pulldown_cmark::firstpass::FirstPass::append_html_line",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::append_html_line",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "remaining_space",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "start",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "end",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001c360",
+      "rva": "0x1c360",
+      "size": 229,
+      "name": "pulldown_cmark::firstpass::FirstPass::parse_refdef_label",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::parse_refdef_label",
+      "ret": "enum2$<core::option::Option<tuple$<usize,enum2$<pulldown_cmark::strings::CowStr> > > >",
+      "ret_size": 32,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "start",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001c450",
+      "rva": "0x1c450",
+      "size": 1140,
+      "name": "pulldown_cmark::firstpass::FirstPass::parse_table_row_inner",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::parse_table_row_inner",
+      "ret": "enum2$<core::option::Option<tuple$<usize,pulldown_cmark::tree::TreeIndex> > >",
+      "ret_size": 16,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "ix",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "row_cells",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "missing_empty_cells",
+          "ty": "uint64_t*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001d3a0",
+      "rva": "0x1d3a0",
+      "size": 651,
+      "name": "pulldown_cmark::firstpass::FirstPass::parse_html_block_type_6_or_7",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::parse_html_block_type_6_or_7",
+      "ret": "uint64_t",
+      "ret_size": 8,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "start_ix",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "remaining_space",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "indent",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001d630",
+      "rva": "0x1d630",
+      "size": 645,
+      "name": "pulldown_cmark::firstpass::FirstPass::pop",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::pop",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "ix",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001d8c0",
+      "rva": "0x1d8c0",
+      "size": 1504,
+      "name": "pulldown_cmark::firstpass::FirstPass::extract_and_parse_heading_attribute_block",
+      "demangled_name": "pulldown_cmark::firstpass::FirstPass::extract_and_parse_heading_attribute_block",
+      "ret": "tuple$<usize,enum2$<core::option::Option<pulldown_cmark::parse::HeadingAttributes> > >",
+      "ret_size": 80,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::firstpass::FirstPass*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::firstpass::FirstPass"
+        },
+        {
+          "index": 1,
+          "name": "header_start",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "header_end",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001dea0",
+      "rva": "0x1dea0",
+      "size": 216,
+      "name": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>::append<pulldown_cmark::parse::Item>",
+      "demangled_name": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>::append<pulldown_cmark::parse::Item>",
+      "ret": "pulldown_cmark::tree::TreeIndex",
+      "ret_size": 8,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>"
+        },
+        {
+          "index": 1,
+          "name": "item",
+          "ty": "pulldown_cmark::parse::Item",
+          "size": 32,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001e2b0",
+      "rva": "0x1e2b0",
+      "size": 69,
+      "name": "pulldown_cmark::LinkType::to_unknown",
+      "demangled_name": "pulldown_cmark::LinkType::to_unknown",
+      "ret": "pulldown_cmark::LinkType",
+      "ret_size": 1,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "self",
+          "ty": "pulldown_cmark::LinkType",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001e380",
+      "rva": "0x1e380",
+      "size": 1107,
+      "name": "pulldown_cmark::parse::InlineStack::find_match",
+      "demangled_name": "pulldown_cmark::parse::InlineStack::find_match",
+      "ret": "enum2$<core::option::Option<pulldown_cmark::parse::InlineEl> >",
+      "ret_size": 32,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::InlineStack*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::InlineStack"
+        },
+        {
+          "index": 1,
+          "name": "tree",
+          "ty": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>"
+        },
+        {
+          "index": 2,
+          "name": "c",
+          "ty": "uint8_t",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "run_length",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 4,
+          "name": "both",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001e7e0",
+      "rva": "0x1e7e0",
+      "size": 109,
+      "name": "pulldown_cmark::parse::InlineStack::push",
+      "demangled_name": "pulldown_cmark::parse::InlineStack::push",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::InlineStack*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::InlineStack"
+        },
+        {
+          "index": 1,
+          "name": "el",
+          "ty": "pulldown_cmark::parse::InlineEl",
+          "size": 32,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001e850",
+      "rva": "0x1e850",
+      "size": 332,
+      "name": "pulldown_cmark::parse::InlineStack::pop_all",
+      "demangled_name": "pulldown_cmark::parse::InlineStack::pop_all",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::InlineStack*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::InlineStack"
+        },
+        {
+          "index": 1,
+          "name": "tree",
+          "ty": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>"
+        }
+      ]
+    },
+    {
+      "va": "0x14001ea90",
+      "rva": "0x1ea90",
+      "size": 308,
+      "name": "pulldown_cmark::parse::CodeDelims::find",
+      "demangled_name": "pulldown_cmark::parse::CodeDelims::find",
+      "ret": "enum2$<core::option::Option<pulldown_cmark::tree::TreeIndex> >",
+      "ret_size": 8,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::CodeDelims*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::CodeDelims"
+        },
+        {
+          "index": 1,
+          "name": "open_ix",
+          "ty": "pulldown_cmark::tree::TreeIndex",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "count",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001ebd0",
+      "rva": "0x1ebd0",
+      "size": 254,
+      "name": "pulldown_cmark::parse::CodeDelims::clear",
+      "demangled_name": "pulldown_cmark::parse::CodeDelims::clear",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::CodeDelims*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::CodeDelims"
+        }
+      ]
+    },
+    {
+      "va": "0x14001ecd0",
+      "rva": "0x1ecd0",
+      "size": 508,
+      "name": "pulldown_cmark::parse::CodeDelims::insert",
+      "demangled_name": "pulldown_cmark::parse::CodeDelims::insert",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::CodeDelims*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::CodeDelims"
+        },
+        {
+          "index": 1,
+          "name": "count",
+          "ty": "uint64_t",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "ix",
+          "ty": "pulldown_cmark::tree::TreeIndex",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001eed0",
+      "rva": "0x1eed0",
+      "size": 842,
+      "name": "pulldown_cmark::parse::MathDelims::find",
+      "demangled_name": "pulldown_cmark::parse::MathDelims::find",
+      "ret": "enum2$<core::option::Option<pulldown_cmark::tree::TreeIndex> >",
+      "ret_size": 8,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::MathDelims*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::MathDelims"
+        },
+        {
+          "index": 1,
+          "name": "tree",
+          "ty": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>"
+        },
+        {
+          "index": 2,
+          "name": "open_ix",
+          "ty": "pulldown_cmark::tree::TreeIndex",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "is_display",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 4,
+          "name": "brace_context",
+          "ty": "uint8_t",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x14001f220",
+      "rva": "0x1f220",
+      "size": 250,
+      "name": "pulldown_cmark::parse::MathDelims::clear",
+      "demangled_name": "pulldown_cmark::parse::MathDelims::clear",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::MathDelims*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::MathDelims"
+        }
+      ]
+    },
+    {
+      "va": "0x14001f320",
+      "rva": "0x1f320",
+      "size": 531,
+      "name": "pulldown_cmark::parse::MathDelims::insert",
+      "demangled_name": "pulldown_cmark::parse::MathDelims::insert",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "pulldown_cmark::parse::MathDelims*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "pulldown_cmark::parse::MathDelims"
+        },
+        {
+          "index": 1,
+          "name": "delim_is_display",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "brace_context",
+          "ty": "uint8_t",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "ix",
+          "ty": "pulldown_cmark::tree::TreeIndex",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 4,
+          "name": "can_close",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1400205b0",
+      "rva": "0x205b0",
+      "size": 297,
+      "name": "pulldown_cmark::puncttable::is_punctuation",
+      "demangled_name": "pulldown_cmark::puncttable::is_punctuation",
+      "ret": "bool",
+      "ret_size": 1,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "c",
+          "ty": "uint32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1400206e0",
+      "rva": "0x206e0",
+      "size": 2484,
+      "name": "pulldown_cmark::parse::item_to_event",
+      "demangled_name": "pulldown_cmark::parse::item_to_event",
+      "ret": "enum2$<pulldown_cmark::Event>",
+      "ret_size": 80,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "item",
+          "ty": "pulldown_cmark::parse::Item",
+          "size": 32,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 1,
+          "name": "allocs",
+          "ty": "ref$<str$>",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "arg2",
+          "ty": "pulldown_cmark::parse::Allocations*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "pulldown_cmark::parse::Allocations"
+        }
+      ]
+    },
+    {
+      "va": "0x1400210a0",
+      "rva": "0x210a0",
+      "size": 393,
+      "name": "pulldown_cmark::parse::scan_reference",
+      "demangled_name": "pulldown_cmark::parse::scan_reference",
+      "ret": "enum2$<pulldown_cmark::parse::RefScan>",
+      "ret_size": 32,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "tree",
+          "ty": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>"
+        },
+        {
+          "index": 1,
+          "name": "cur",
+          "ty": "ref$<str$>",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "allow_footnote_refs",
+          "ty": "enum2$<core::option::Option<pulldown_cmark::tree::TreeIndex> >",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "gfm_footnotes",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 4,
+          "name": "arg4",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140021340",
+      "rva": "0x21340",
+      "size": 1131,
+      "name": "pulldown_cmark::parse::scan_containers",
+      "demangled_name": "pulldown_cmark::parse::scan_containers",
+      "ret": "uint64_t",
+      "ret_size": 8,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "tree",
+          "ty": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>"
+        },
+        {
+          "index": 1,
+          "name": "line_start",
+          "ty": "pulldown_cmark::scanners::LineStart*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "pulldown_cmark::scanners::LineStart"
+        },
+        {
+          "index": 2,
+          "name": "gfm_footnotes",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1400217b0",
+      "rva": "0x217b0",
+      "size": 708,
+      "name": "pulldown_cmark::parse::scan_link_label",
+      "demangled_name": "pulldown_cmark::parse::scan_link_label",
+      "ret": "enum2$<core::option::Option<tuple$<usize,enum2$<pulldown_cmark::linklabel::ReferenceLabel> > > >",
+      "ret_size": 40,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "tree",
+          "ty": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "pulldown_cmark::tree::Tree<pulldown_cmark::parse::Item>"
+        },
+        {
+          "index": 1,
+          "name": "allow_footnote_refs",
+          "ty": "ref$<str$>",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "gfm_footnotes",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "arg3",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1400225a0",
+      "rva": "0x225a0",
+      "size": 114,
+      "name": "pulldown_cmark::scanners::scan_blank_line",
+      "demangled_name": "pulldown_cmark::scanners::scan_blank_line",
+      "ret": "enum2$<core::option::Option<usize> >",
+      "ret_size": 16,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "arg0",
+          "ty": "ref$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140022af0",
+      "rva": "0x22af0",
+      "size": 307,
+      "name": "pulldown_cmark::scanners::scan_html_type_7",
+      "demangled_name": "pulldown_cmark::scanners::scan_html_type_7",
+      "ret": "enum2$<core::option::Option<usize> >",
+      "ret_size": 16,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "arg0",
+          "ty": "ref$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140023ce0",
+      "rva": "0x23ce0",
+      "size": 222,
+      "name": "pulldown_cmark::scanners::scan_closing_metadata_block",
+      "demangled_name": "pulldown_cmark::scanners::scan_closing_metadata_block",
+      "ret": "enum2$<core::option::Option<usize> >",
+      "ret_size": 16,
+      "cc": "__fastcall",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "fence_char",
+          "ty": "ref$<slice2$<u8> >",
+          "size": 16,
+          "reg_class": "other",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 1,
+          "name": "arg1",
+          "ty": "uint8_t",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x140026910",
+      "rva": "0x26910",
+      "size": 217,
+      "name": "pulldown_cmark::strings::impl$9::clone",
+      "demangled_name": "pulldown_cmark::strings::impl$9::clone",
+      "ret": "enum2$<pulldown_cmark::strings::CowStr>",
+      "ret_size": 24,
+      "cc": "__fastcall",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "self",
+          "ty": "enum2$<pulldown_cmark::strings::CowStr>*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "enum2$<pulldown_cmark::strings::CowStr>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "model": "typepatch-lfm3-1.7b-v1-final-Q4_K_M.gguf",
+  "two_pass": true,
+  "mode": "unified",
+  "function_calibrator": {
+    "kind": "platt",
+    "a": 17.0,
+    "b": -0.6,
+    "T": 0.5,
+    "val_raw_ece": 0.6489,
+    "val_raw_brier": 0.6369,
+    "val_cal_brier": 0.2156
+  },
+  "field_probe": {
+    "feature_names": [
+      "field_mean_logprob",
+      "field_min_margin",
+      "is_ptr_or_vtbl_pred",
+      "has_observability_evidence",
+      "is_aligned_offset",
+      "has_clues_or_multi_acc",
+      "is_vtbl_or_anon_ptr",
+      "is_float_with_evidence",
+      "has_interproc_support"
+    ],
+    "feat_mean": [
+      -0.031045,
+      3.781284,
+      0.207207,
+      0.256757,
+      0.995842,
+      0.79799,
+      0.170825,
+      0.024948,
+      0.034304
+    ],
+    "feat_std": [
+      0.052695,
+      2.403381,
+      0.405305,
+      0.436844,
+      0.064348,
+      0.401499,
+      0.376356,
+      0.155967,
+      0.182008
+    ],
+    "weights": [
+      0.0,
+      0.64242,
+      0.510665,
+      0.0,
+      0.017017,
+      0.229978,
+      0.692033,
+      0.32921,
+      0.162403
+    ],
+    "bias": 0.399378,
+    "val_brier": 0.1938,
+    "val_ece": 0.0294,
+    "val_aurc": 0.2398
+  },
+  "split_conformal": {
+    "tau_apply": 0.9246297816852138,
+    "target_precision": 0.95,
+    "alpha": 0.05,
+    "val_precision": 0.9505,
+    "val_coverage": 0.0981,
+    "val_n_accepted": 283,
+    "val_n_total": 2886,
+    "err_upper_bound": 0.0763,
+    "guarantee_met": false
+  },
+  "per_regime": {
+    "x64": {
+      "field_probe": {
+        "feature_names": [
+          "field_mean_logprob",
+          "field_min_margin",
+          "is_ptr_or_vtbl_pred",
+          "has_observability_evidence",
+          "is_aligned_offset",
+          "has_clues_or_multi_acc",
+          "is_vtbl_or_anon_ptr",
+          "is_float_with_evidence",
+          "has_interproc_support"
+        ],
+        "feat_mean": [
+          -0.030937,
+          3.772612,
+          0.24537,
+          0.25463,
+          0.997222,
+          0.776852,
+          0.211111,
+          0.000926,
+          0.046296
+        ],
+        "feat_std": [
+          0.051457,
+          2.437407,
+          0.430307,
+          0.435653,
+          0.052631,
+          0.416357,
+          0.408097,
+          0.030415,
+          0.210126
+        ],
+        "weights": [
+          0.0,
+          0.378102,
+          0.685855,
+          0.0,
+          0.0,
+          0.474116,
+          1.171402,
+          0.14689,
+          0.17984
+        ],
+        "bias": 0.27352,
+        "val_brier": 0.1685,
+        "val_ece": 0.0502,
+        "val_aurc": 0.2658
+      },
+      "split_conformal": {
+        "tau_apply": 0.7780609080683999,
+        "target_precision": 0.95,
+        "alpha": 0.05,
+        "val_precision": 0.9747,
+        "val_coverage": 0.2194,
+        "val_n_accepted": 237,
+        "val_n_total": 1080,
+        "err_upper_bound": 0.0494,
+        "guarantee_met": true
+      }
+    },
+    "x86_32": {
+      "field_probe": {
+        "feature_names": [
+          "field_mean_logprob",
+          "field_min_margin",
+          "is_ptr_or_vtbl_pred",
+          "has_observability_evidence",
+          "is_aligned_offset",
+          "has_clues_or_multi_acc",
+          "is_vtbl_or_anon_ptr",
+          "is_float_with_evidence",
+          "has_interproc_support"
+        ],
+        "feat_mean": [
+          -0.031662,
+          3.838792,
+          0.221154,
+          0.320513,
+          1.0,
+          0.759615,
+          0.169872,
+          0.070513,
+          0.035256
+        ],
+        "feat_std": [
+          0.05668,
+          2.49693,
+          0.415024,
+          0.466674,
+          1.0,
+          0.427317,
+          0.37552,
+          0.256009,
+          0.184427
+        ],
+        "weights": [
+          0.287191,
+          0.941554,
+          0.60944,
+          0.200926,
+          0.0,
+          0.015603,
+          1.263266,
+          0.306444,
+          0.285927
+        ],
+        "bias": 0.926263,
+        "val_brier": 0.1589,
+        "val_ece": 0.0659,
+        "val_aurc": 0.1591
+      },
+      "split_conformal": {
+        "tau_apply": 0.7488846802593472,
+        "target_precision": 0.95,
+        "alpha": 0.05,
+        "val_precision": 0.9554,
+        "val_coverage": 0.359,
+        "val_n_accepted": 112,
+        "val_n_total": 312,
+        "err_upper_bound": 0.0916,
+        "guarantee_met": false
+      }
+    },
+    "arm32": {
+      "field_probe": {
+        "feature_names": [
+          "field_mean_logprob",
+          "field_min_margin",
+          "is_ptr_or_vtbl_pred",
+          "has_observability_evidence",
+          "is_aligned_offset",
+          "has_clues_or_multi_acc",
+          "is_vtbl_or_anon_ptr",
+          "is_float_with_evidence",
+          "has_interproc_support"
+        ],
+        "feat_mean": [
+          -0.033568,
+          3.623256,
+          0.197652,
+          0.289628,
+          0.994129,
+          0.774951,
+          0.152642,
+          0.041096,
+          0.031311
+        ],
+        "feat_std": [
+          0.051584,
+          2.446201,
+          0.398228,
+          0.45359,
+          0.076396,
+          0.417615,
+          0.359642,
+          0.198512,
+          0.174157
+        ],
+        "weights": [
+          0.056073,
+          0.90883,
+          0.511414,
+          0.0,
+          0.092651,
+          0.0894,
+          0.351612,
+          0.40306,
+          0.453384
+        ],
+        "bias": 0.223574,
+        "val_brier": 0.1914,
+        "val_ece": 0.052,
+        "val_aurc": 0.2581
+      },
+      "split_conformal": {
+        "tau_apply": 0.883373947007798,
+        "target_precision": 0.95,
+        "alpha": 0.05,
+        "val_precision": 0.9565,
+        "val_coverage": 0.09,
+        "val_n_accepted": 46,
+        "val_n_total": 511,
+        "err_upper_bound": 0.1306,
+        "guarantee_met": false
+      }
+    },
+    "arm64": {
+      "field_probe": {
+        "feature_names": [
+          "field_mean_logprob",
+          "field_min_margin",
+          "is_ptr_or_vtbl_pred",
+          "has_observability_evidence",
+          "is_aligned_offset",
+          "has_clues_or_multi_acc",
+          "is_vtbl_or_anon_ptr",
+          "is_float_with_evidence",
+          "has_interproc_support"
+        ],
+        "feat_mean": [
+          -0.033341,
+          3.862738,
+          0.229126,
+          0.297087,
+          0.98835,
+          0.838835,
+          0.196117,
+          0.046602,
+          0.036893
+        ],
+        "feat_std": [
+          0.056179,
+          2.459237,
+          0.420271,
+          0.456975,
+          0.107307,
+          0.367683,
+          0.397058,
+          0.210785,
+          0.1885
+        ],
+        "weights": [
+          0.0,
+          0.762255,
+          0.89346,
+          0.0,
+          0.0,
+          0.0,
+          0.291279,
+          0.449085,
+          0.415243
+        ],
+        "bias": 0.483315,
+        "val_brier": 0.1835,
+        "val_ece": 0.0496,
+        "val_aurc": 0.2205
+      },
+      "split_conformal": {
+        "tau_apply": 0.9269097908484533,
+        "target_precision": 0.95,
+        "alpha": 0.05,
+        "val_precision": 0.9636,
+        "val_coverage": 0.1068,
+        "val_n_accepted": 55,
+        "val_n_total": 515,
+        "err_upper_bound": 0.1101,
+        "guarantee_met": false
+      }
+    },
+    "rust": {
+      "field_probe": {
+        "feature_names": [
+          "field_mean_logprob",
+          "field_min_margin",
+          "is_ptr_or_vtbl_pred",
+          "has_observability_evidence",
+          "is_aligned_offset",
+          "has_clues_or_multi_acc",
+          "is_vtbl_or_anon_ptr",
+          "is_float_with_evidence",
+          "has_interproc_support"
+        ],
+        "feat_mean": [
+          -0.025602,
+          3.845874,
+          0.096154,
+          0.138889,
+          1.0,
+          0.852564,
+          0.070513,
+          0.008547,
+          0.00641
+        ],
+        "feat_std": [
+          0.049498,
+          2.126915,
+          0.294802,
+          0.345831,
+          1.0,
+          0.35454,
+          0.256009,
+          0.092054,
+          0.079807
+        ],
+        "weights": [
+          0.0,
+          0.82736,
+          0.257417,
+          0.020534,
+          0.0,
+          0.312711,
+          0.192081,
+          0.159937,
+          0.0
+        ],
+        "bias": 0.977666,
+        "val_brier": 0.1872,
+        "val_ece": 0.0501,
+        "val_aurc": 0.1769
+      },
+      "split_conformal": {
+        "tau_apply": 0.8829922494957644,
+        "target_precision": 0.95,
+        "alpha": 0.05,
+        "val_precision": 0.9535,
+        "val_coverage": 0.0919,
+        "val_n_accepted": 43,
+        "val_n_total": 468,
+        "err_upper_bound": 0.1393,
+        "guarantee_met": false
+      }
+    }
+  }
+}

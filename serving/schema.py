@@ -11,6 +11,31 @@ import llguidance
 from pydantic import BaseModel, ConfigDict, Field
 
 HEX_OFFSET_RE = re.compile(r"^0x[0-9a-f]+$")
+C_TYPE_PATTERN = r"^[A-Za-z_][A-Za-z0-9_ :*]*$"
+UNINFORMATIVE_CALLEE_PREFIXES = (
+    "fun_",
+    "sub_",
+    "__",
+    "case",
+    "switch",
+    "thunk_fun_",
+)
+
+
+def has_semantic_clues(fn: FunctionInput) -> bool:
+    """Return True if the function has string literals or non-synthetic callee names."""
+    if fn.graph.strings:
+        return True
+    return any(
+        not c.strip().lower().startswith(UNINFORMATIVE_CALLEE_PREFIXES) for c in fn.graph.callees
+    )
+
+
+def auto_struct_name(addr: str, idx: int) -> str:
+    """Return canonical clue-free AutoStruct placeholder identifier for a base index."""
+    clean = addr.strip().lower().removeprefix("0x")
+    clean = re.sub(r"[^0-9a-f]", "", clean) or "0"
+    return f"AutoStruct_{clean}_{idx}"
 
 
 def normalize_hex_offset(value: int | str) -> str:
@@ -316,7 +341,7 @@ def _field_item_schema(
             "off": off_schema,
             "sz": sz_schema,
             "kind": kind_schema,
-            "ty": {"type": "string", "minLength": 1, "maxLength": 64},
+            "ty": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": C_TYPE_PATTERN},
             "ptr_to": ptr_to_schema,
             "arr": {"type": "integer", "minimum": 1, "maximum": 4096},
         },
@@ -338,7 +363,12 @@ def _locked_id_tuple_schema(ids: list[str]) -> dict[str, Any]:
                 "required": ["id", "ty"],
                 "properties": {
                     "id": {"type": "string", "const": item_id},
-                    "ty": {"type": "string", "minLength": 1, "maxLength": 64},
+                    "ty": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": C_TYPE_PATTERN,
+                    },
                 },
             }
             for item_id in ids
@@ -346,7 +376,9 @@ def _locked_id_tuple_schema(ids: list[str]) -> dict[str, Any]:
     }
 
 
-def build_dynamic_json_schema(fn: FunctionInput) -> dict[str, Any]:
+def build_dynamic_json_schema(
+    fn: FunctionInput, lock_clue_free_names: bool = True
+) -> dict[str, Any]:
     """Build a per-function offset-locked JSON Schema compatible with Draft 2020-12,
     llama.cpp json-schema-to-grammar, and llguidance.
 
@@ -356,6 +388,7 @@ def build_dynamic_json_schema(fn: FunctionInput) -> dict[str, Any]:
     across Draft 2020-12, llama.cpp, and llguidance simultaneously.
     """
     ptr_bytes = fn.bitness // 8
+    clue_free = lock_clue_free_names and not has_semantic_clues(fn)
     param_ids = _dedupe_preserve(list(fn.params))
     local_ids = _dedupe_preserve(list(fn.locals_))
 
@@ -370,48 +403,42 @@ def build_dynamic_json_schema(fn: FunctionInput) -> dict[str, Any]:
         if hx not in all_offsets:
             all_offsets.append(hx)
 
+    struct_local_ids = [lid for lid in local_ids if lid in offsets_by_base]
     sig_params_schema = _locked_id_tuple_schema(param_ids)
-    locals_schema = _locked_id_tuple_schema(local_ids)
+    locals_schema = _locked_id_tuple_schema(struct_local_ids)
 
     if offsets_by_base:
         struct_prefix_items: list[dict[str, Any]] = []
-        for base_id in sorted(offsets_by_base):
+        for idx, base_id in enumerate(sorted(offsets_by_base)):
             base_entries = entries_by_base[base_id]
             base_offsets = offsets_by_base[base_id]
-            if not _has_overlapping_accesses(base_entries):
-                max_sz_by_off: dict[str, int] = {}
-                for acc in base_entries:
-                    hx = acc.hex_offset
-                    max_sz_by_off[hx] = max(max_sz_by_off.get(hx, 0), acc.size)
+            max_sz_by_off: dict[str, int] = {}
+            for acc in base_entries:
+                hx = acc.hex_offset
+                max_sz_by_off[hx] = max(max_sz_by_off.get(hx, 0), acc.size)
 
-                field_prefix_items: list[dict[str, Any]] = []
-                for off_hex in base_offsets:
-                    obs_sz = max_sz_by_off[off_hex]
-                    is_non_ptr_sz = obs_sz != ptr_bytes
-                    field_prefix_items.append(
-                        _field_item_schema(
-                            off_schema={"type": "string", "const": off_hex},
-                            data_only=is_non_ptr_sz,
-                            locked_sz=obs_sz if is_non_ptr_sz else None,
-                        )
+            field_prefix_items: list[dict[str, Any]] = []
+            for off_hex in base_offsets:
+                obs_sz = max_sz_by_off[off_hex]
+                is_non_ptr_sz = obs_sz != ptr_bytes
+                field_prefix_items.append(
+                    _field_item_schema(
+                        off_schema={"type": "string", "const": off_hex},
+                        data_only=is_non_ptr_sz,
+                        locked_sz=obs_sz,
                     )
-                fields_schema: dict[str, Any] = {
-                    "type": "array",
-                    "minItems": len(base_offsets),
-                    "maxItems": len(base_offsets),
-                    "prefixItems": field_prefix_items,
-                }
-            else:
-                all_non_ptr = all(acc.size != ptr_bytes for acc in base_entries)
-                fields_schema = {
-                    "type": "array",
-                    "minItems": 1,
-                    "maxItems": len(base_offsets),
-                    "items": _field_item_schema(
-                        off_schema={"type": "string", "enum": base_offsets},
-                        data_only=all_non_ptr,
-                    ),
-                }
+                )
+            fields_schema: dict[str, Any] = {
+                "type": "array",
+                "minItems": len(base_offsets),
+                "maxItems": len(base_offsets),
+                "prefixItems": field_prefix_items,
+            }
+            name_prop: dict[str, Any] = (
+                {"type": "string", "const": auto_struct_name(fn.addr, idx)}
+                if clue_free
+                else {"type": "string", "minLength": 1, "maxLength": 64}
+            )
             struct_prefix_items.append(
                 {
                     "type": "object",
@@ -419,7 +446,7 @@ def build_dynamic_json_schema(fn: FunctionInput) -> dict[str, Any]:
                     "required": ["base", "name", "fields"],
                     "properties": {
                         "base": {"type": "string", "const": base_id},
-                        "name": {"type": "string", "minLength": 1, "maxLength": 64},
+                        "name": name_prop,
                         "fields": fields_schema,
                     },
                 }
@@ -433,20 +460,23 @@ def build_dynamic_json_schema(fn: FunctionInput) -> dict[str, Any]:
     else:
         structs_schema = {"type": "array", "maxItems": 0}
 
-    allowed_name_ids = _dedupe_preserve(["fn", *param_ids, *local_ids, *all_offsets])
-    names_schema: dict[str, Any] = {
-        "type": "array",
-        "maxItems": len(allowed_name_ids),
-        "items": {
-            "type": "object",
-            "additionalProperties": False,
-            "required": ["id", "name"],
-            "properties": {
-                "id": {"type": "string", "enum": allowed_name_ids},
-                "name": {"type": "string", "minLength": 1, "maxLength": 64},
+    allowed_name_ids = _dedupe_preserve(["fn", *param_ids, *struct_local_ids, *all_offsets])
+    if clue_free:
+        names_schema: dict[str, Any] = {"type": "array", "maxItems": 0}
+    else:
+        names_schema = {
+            "type": "array",
+            "maxItems": min(len(allowed_name_ids), 24),
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["id", "name"],
+                "properties": {
+                    "id": {"type": "string", "enum": allowed_name_ids},
+                    "name": {"type": "string", "minLength": 1, "maxLength": 64},
+                },
             },
-        },
-    }
+        }
 
     return {
         "type": "object",
@@ -458,7 +488,12 @@ def build_dynamic_json_schema(fn: FunctionInput) -> dict[str, Any]:
                 "additionalProperties": False,
                 "required": ["ret", "cc", "has_this", "params"],
                 "properties": {
-                    "ret": {"type": "string", "minLength": 1, "maxLength": 64},
+                    "ret": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "pattern": C_TYPE_PATTERN,
+                    },
                     "cc": {"type": "string", "minLength": 1, "maxLength": 32},
                     "has_this": {"type": "boolean"},
                     "params": sig_params_schema,
@@ -483,11 +518,15 @@ def validate_patch(fn: FunctionInput, patch: TypePatchOutput) -> list[str]:
     allowed_params = set(fn.params)
     allowed_locals = set(fn.locals_)
     offsets_by_base: dict[str, set[str]] = defaultdict(set)
+    obs_max_sz_by_base: dict[str, dict[int, int]] = defaultdict(dict)
     all_offsets: set[str] = set()
     for acc in fn.accesses:
         hx = acc.hex_offset
         offsets_by_base[acc.base].add(hx)
         all_offsets.add(hx)
+        prev_obs = obs_max_sz_by_base[acc.base].get(acc.offset, 0)
+        if acc.size > prev_obs:
+            obs_max_sz_by_base[acc.base][acc.offset] = acc.size
 
     ptr_bytes = fn.bitness // 8
 
@@ -530,15 +569,32 @@ def validate_patch(fn: FunctionInput, patch: TypePatchOutput) -> list[str]:
             intervals.append((off_int, span_end, fld.off))
 
         intervals.sort(key=lambda item: (item[0], item[1]))
+        obs_spans = obs_max_sz_by_base[sp.base]
         for idx in range(1, len(intervals)):
             prev_start, prev_end, prev_off = intervals[idx - 1]
             cur_start, cur_end, cur_off = intervals[idx]
             if cur_start < prev_end:
-                errors.append(
-                    f"Overlapping fields in struct {sp.base}: "
-                    f"{prev_off} [{prev_start}, {prev_end}) overlaps "
-                    f"{cur_off} [{cur_start}, {cur_end})"
+                if prev_start == cur_start:
+                    errors.append(
+                        f"Overlapping fields in struct {sp.base}: "
+                        f"{prev_off} [{prev_start}, {prev_end}) duplicates "
+                        f"{cur_off} [{cur_start}, {cur_end})"
+                    )
+                    continue
+                prev_obs_sz = obs_spans.get(prev_start, 0)
+                cur_obs_sz = obs_spans.get(cur_start, 0)
+                is_observed_overlap = (
+                    prev_obs_sz > 0
+                    and cur_obs_sz > 0
+                    and prev_end <= prev_start + prev_obs_sz
+                    and cur_end <= cur_start + cur_obs_sz
                 )
+                if not is_observed_overlap:
+                    errors.append(
+                        f"Overlapping fields in struct {sp.base}: "
+                        f"{prev_off} [{prev_start}, {prev_end}) overlaps "
+                        f"{cur_off} [{cur_start}, {cur_end})"
+                    )
 
     allowed_name_ids = {"fn", *allowed_params, *allowed_locals, *all_offsets}
     for entry in patch.names:

@@ -170,6 +170,8 @@ def stitch_binary(
     bitness: int,
     confidence_threshold: float = 0.0,
     merge_by_name: bool = False,
+    extra_bindings: list[Any] | None = None,
+    extra_ptr_links: dict[tuple[str, str, int], str] | None = None,
 ) -> BinaryPatchPlan:
     """Stitch per-function struct patches into global consistent binary structs.
 
@@ -226,28 +228,35 @@ def stitch_binary(
 
     cross_function_merges = 0
 
-    # 1. Inter-procedural caller_bindings edges.
+    # 1. Inter-procedural caller_bindings edges (static graph + Pass-2 extracted calls).
+    all_bindings: list[tuple[str, str, str, str]] = []
     for fn in functions:
-        rec = records.get(fn.addr)
-        if rec is None or rec.confidence < confidence_threshold or rec.validation_errors:
-            continue
         for binding in fn.graph.caller_bindings:
-            caller_rec = records.get(binding.caller)
-            callee_rec = records.get(binding.callee)
-            if caller_rec and (
-                caller_rec.confidence < confidence_threshold or caller_rec.validation_errors
-            ):
-                continue
-            if callee_rec and (
-                callee_rec.confidence < confidence_threshold or callee_rec.validation_errors
-            ):
-                continue
-            n_src = _var_node(binding.caller, binding.src_var)
-            n_dst = _var_node(binding.callee, binding.dst_param)
-            if n_src in obs_by_var_node or n_dst in obs_by_var_node:
-                _, merged = uf.union(n_src, n_dst)
-                if merged:
-                    cross_function_merges += 1
+            all_bindings.append(
+                (binding.caller, binding.callee, binding.src_var, binding.dst_param)
+            )
+    for binding in extra_bindings or []:
+        all_bindings.append(
+            (binding.caller, binding.callee, binding.src_var, binding.dst_param)
+        )
+
+    for caller_addr, callee_addr, src_var, dst_param in all_bindings:
+        caller_rec = records.get(caller_addr)
+        callee_rec = records.get(callee_addr)
+        if caller_rec and (
+            caller_rec.confidence < confidence_threshold or caller_rec.validation_errors
+        ):
+            continue
+        if callee_rec and (
+            callee_rec.confidence < confidence_threshold or callee_rec.validation_errors
+        ):
+            continue
+        n_src = _var_node(caller_addr, src_var)
+        n_dst = _var_node(callee_addr, dst_param)
+        if n_src in obs_by_var_node or n_dst in obs_by_var_node:
+            _, merged = uf.union(n_src, n_dst)
+            if merged:
+                cross_function_merges += 1
 
     # 2. Track named struct observations; only bind unambiguous singleton names to `_type_node`
     #    unless explicit `merge_by_name=True` is requested.
@@ -287,9 +296,17 @@ def stitch_binary(
             off_int = parse_hex_offset(fld.off)
             if off_int is None:
                 continue
-            target_node: str | None = None
+            target_node: str | None = (extra_ptr_links or {}).get(
+                (obs.fn_addr, obs.base, off_int)
+            )
+            if (
+                target_node is not None
+                and target_node not in obs_by_var_node
+                and target_node not in uf.parent
+            ):
+                target_node = None
             linked_local = fn_links.get((obs.base, off_int))
-            if linked_local is not None:
+            if target_node is None and linked_local is not None:
                 cand = _var_node(obs.fn_addr, linked_local)
                 if cand in obs_by_var_node or cand in uf.parent:
                     target_node = cand
@@ -446,7 +463,9 @@ def stitch_binary(
                     ptr_to = None
 
                 key = (fld.sz, kind, ty, ptr_to, fld.arr)
-                score = fobs.weight + _specificity_bonus(ty, kind)
+                eff_align = min(max(1, fld.sz), ptr_bytes)
+                align_bonus = 0.15 if (eff_align <= 1 or off_int % eff_align == 0) else -0.25
+                score = fobs.weight + _specificity_bonus(ty, kind) + align_bonus
                 bucket_scores[key] += score
                 if key not in bucket_field:
                     bucket_field[key] = StructField(

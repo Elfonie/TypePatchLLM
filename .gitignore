@@ -12,8 +12,16 @@ runs/
 dist/
 build/
 *.egg-info/
+.gradle/
+*.bak
+qa_frames/
+benchmarks/*/binaries/
 .xwin-cache/
 *.exe
 *.pdb
 *.o
 *.out
+*.so
+*.dll
+*.elf
+target/

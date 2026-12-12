@@ -59,11 +59,6 @@ public class TypePatchExtract extends GhidraScript {
         "\\*\\(\\s*([A-Za-z_][A-Za-z0-9_\\s\\*]*)\\*\\s*\\)\\(\\s*(?:\\([A-Za-z_][A-Za-z0-9_\\s\\*]*\\)\\s*)?(p\\d+|v\\d+)\\s*(?:([+-])\\s*(0x[0-9a-fA-F]+|\\d+))?\\s*\\)"
     );
 
-    private static final Pattern TOKEN_OR_STR_RE = Pattern.compile(
-        "\"(?:\\\\.|[^\"\\\\])*\"|//[^\\n]*|/\\*.*?\\*/|\\b([A-Za-z_][A-Za-z0-9_]*)\\b",
-        Pattern.DOTALL
-    );
-
     private static final class AccessAgg {
         final String base;
         final long offset;
@@ -214,6 +209,9 @@ public class TypePatchExtract extends GhidraScript {
         String arch = detectArch();
         if ("arm64".equals(arch)) {
             return "aapcs64";
+        }
+        if ("arm32".equals(arch)) {
+            return "eabi";
         }
         return "sysv";
     }
@@ -490,6 +488,9 @@ public class TypePatchExtract extends GhidraScript {
         boolean isRead,
         boolean isWrite
     ) {
+        if (offset < 0L || offset > 0x100000L) {
+            return;
+        }
         String key = base + "|" + String.format("%016x", offset);
         AccessAgg agg = accessMap.get(key);
         if (agg == null) {
@@ -700,21 +701,60 @@ public class TypePatchExtract extends GhidraScript {
             Map.entry("double", "f64")
         );
 
-        StringBuffer sb = new StringBuffer();
-        Matcher m = TOKEN_OR_STR_RE.matcher(code);
-        while (m.find()) {
-            String ident = m.group(1);
-            if (ident == null) {
-                m.appendReplacement(sb, Matcher.quoteReplacement(m.group(0)));
-            } else if (origToCanon.containsKey(ident)) {
-                m.appendReplacement(sb, Matcher.quoteReplacement(origToCanon.get(ident)));
-            } else if (typeNorm.containsKey(ident)) {
-                m.appendReplacement(sb, Matcher.quoteReplacement(typeNorm.get(ident)));
+        StringBuilder sb = new StringBuilder(code.length());
+        int n = code.length();
+        int i = 0;
+        while (i < n) {
+            char c = code.charAt(i);
+            if (c == '"') {
+                int start = i++;
+                while (i < n) {
+                    char sc = code.charAt(i++);
+                    if (sc == '\\' && i < n) {
+                        i++;
+                    } else if (sc == '"') {
+                        break;
+                    }
+                }
+                sb.append(code, start, i);
+            } else if (c == '/' && i + 1 < n && code.charAt(i + 1) == '/') {
+                int start = i;
+                i += 2;
+                while (i < n && code.charAt(i) != '\n') {
+                    i++;
+                }
+                sb.append(code, start, i);
+            } else if (c == '/' && i + 1 < n && code.charAt(i + 1) == '*') {
+                int start = i;
+                i += 2;
+                while (i + 1 < n && !(code.charAt(i) == '*' && code.charAt(i + 1) == '/')) {
+                    i++;
+                }
+                if (i + 1 < n) {
+                    i += 2;
+                } else {
+                    i = n;
+                }
+                sb.append(code, start, i);
+            } else if (Character.isLetter(c) || c == '_') {
+                int start = i++;
+                while (i < n && (Character.isLetterOrDigit(code.charAt(i)) || code.charAt(i) == '_')) {
+                    i++;
+                }
+                String ident = code.substring(start, i);
+                boolean prevAlnum = start > 0 && (Character.isLetterOrDigit(code.charAt(start - 1)) || code.charAt(start - 1) == '_');
+                if (!prevAlnum && origToCanon.containsKey(ident)) {
+                    sb.append(origToCanon.get(ident));
+                } else if (!prevAlnum && typeNorm.containsKey(ident)) {
+                    sb.append(typeNorm.get(ident));
+                } else {
+                    sb.append(ident);
+                }
             } else {
-                m.appendReplacement(sb, Matcher.quoteReplacement(ident));
+                sb.append(c);
+                i++;
             }
         }
-        m.appendTail(sb);
         return sb.toString().trim();
     }
 
