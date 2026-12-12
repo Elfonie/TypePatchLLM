@@ -317,6 +317,10 @@ def test_mcp_handler_and_streamable_http(tmp_path: Path) -> None:
         assert sweep_r.status_code == 200
         sweep_payload = json.loads(sweep_r.json()["result"]["content"][0]["text"])
         assert sweep_payload["status"] == "ok"
+        assert Path(sweep_payload["report_path"]).is_file()
+        assert Path(sweep_payload["extracted_path"]).is_file()
+        assert sweep_payload["after_path"] is None
+        assert sweep_payload["apply_errors"] == []
         assert len(sweep_payload["structs"]) >= 1
         st_name = sweep_payload["structs"][0]["name"]
 

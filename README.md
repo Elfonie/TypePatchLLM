@@ -1,16 +1,43 @@
 # TypePatch
 
-TypePatch helps you read stripped binaries in Ghidra. It finds likely struct fields, pointers and virtual tables, then applies those types so Ghidra can show you the result in the decompiler.
+**Ask your coding agent about a compiled program, or recover types directly in Ghidra.**
 
-The 1.7B model runs on your machine. After the first download, you can work offline.
+TypePatch finds likely structs, pointers and virtual tables in stripped binaries. It gives your agent a C header and the functions behind each proposed layout, so you can ask questions like “What changes this field?” and check the answer against the code.
 
-[Install](#install) · [Model weights](https://huggingface.co/Elfonie/typepatch-lfm3-1.7b-v1) · [Watch the demo](#demo) · [Benchmarks](benchmarks/RESULTS.md) · [Releases](https://github.com/Elfonie/TypePatchLLM/releases)
+[Use an AI agent](AGENT_GUIDE.md) · [Install the Ghidra plugin](#install) · [Model weights](https://huggingface.co/Elfonie/typepatch-lfm3-1.7b-v1) · [Demo](#demo) · [Benchmarks](benchmarks/RESULTS.md)
+
+![In the sample, one function subtracts from a float and plays a death sound. Another adds to it and caps it. The likely fields are health and max_health.](assets/agent-example.webp)
+
+## Try it with an agent
+
+Paste this into a coding agent that can run local commands.
+
+> Set up TypePatch from https://github.com/Elfonie/TypePatchLLM using AGENT_GUIDE.md. Run the rule-based demo first. Show me the settings for this client before changing them. Then use the bundled example to explain the field at 0x14 in function 0x1012e0. Which other function uses it, and how do you know?
+
+Or run these commands yourself with Git and Python 3.12+.
+
+```bash
+git clone https://github.com/Elfonie/TypePatchLLM.git
+cd TypePatchLLM
+python agent_setup.py --demo
+```
+
+The helper creates an isolated Python environment, tests the four-tool MCP connection with sample data and prints client settings. The demo needs no GPU, model download or Ghidra. [Connect your client and switch to the 1.7B model](AGENT_GUIDE.md) when you’re ready.
+
+You can stay in chat for the whole workflow. Real binaries need Ghidra installed, but you don’t have to open it. TypePatch runs locally. A hosted agent may send tool results to its provider.
+
+[Instructions for agents](skills/typepatch/SKILL.md) · [Example input](examples/extracted_game_entity.json) · [Example source](examples/game_entity.cpp)
+
+## In Ghidra
 
 ![In TinyXML2, Ghidra displays param_1->field_0x34 in place of a cast and an offset after TypePatch applies a struct.](assets/field-recovery.webp)
 
 Both lines come from the same TinyXML2 function. The field names still show their offsets because the original names are unknown.
 
 ## Install
+
+These steps are for the interactive Ghidra plugin. For agent-only use, follow the [agent guide](AGENT_GUIDE.md).
+
 
 You’ll need **Python 3.12+**, **Ghidra 12.2** with **JDK 25**, and [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) with `llama-server` on your PATH. The release was tested with build `b13024`. You can also point `TYPEPATCH_LLAMA_SERVER` at the executable.
 
@@ -82,21 +109,7 @@ python -m pip install -e .
 typepatch sweep path/to/binary --json
 ```
 
-Replace `path/to/binary` with your file. Review `plan.json` and `recovered_types.h`. Add `--apply` to the sweep command to apply the plan in Ghidra.
-
-</details>
-
-<details>
-<summary>Connect an MCP client</summary>
-
-Run `typepatch mcp --transport stdio` from your client, or use the setup wizard for Claude Desktop, Claude Code, Cursor, Codex CLI or Gemini CLI.
-
-```bash
-typepatch setup --dry-run
-typepatch setup
-```
-
-Review the proposed configuration changes before accepting. The wizard backs up existing configs. The [agent instructions](skills/typepatch/SKILL.md) are available separately if you installed the wheel.
+Replace `path/to/binary` with your file. Review `plan.json` and `recovered_types.h`. The sweep applies the plan in a temporary project and saves the results in `after.json`.
 
 </details>
 

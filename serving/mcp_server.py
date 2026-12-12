@@ -24,9 +24,10 @@ def _tool_definitions() -> list[dict[str, Any]]:
         {
             "name": "sweep_binary",
             "description": (
-                "Recover composite C/C++/Rust structs and types across a binary (or "
+                "Recover types in a temporary Ghidra project from a local binary (or "
                 "pre-extracted JSON), stitch them via Union-Find, and export plan.json "
-                "plus recovered_types.h. Pre-flight rejects unsupported Go binaries."
+                "plus recovered_types.h. Use absolute paths and a fresh output directory. "
+                "Check report_path for warnings."
             ),
             "inputSchema": {
                 "type": "object",
@@ -43,7 +44,7 @@ def _tool_definitions() -> list[dict[str, Any]]:
                     },
                     "out_dir": {
                         "type": "string",
-                        "description": "Directory to write plan.json and recovered_types.h.",
+                        "description": "Fresh folder. Existing files may be replaced.",
                     },
                     "workers": {"type": "integer", "default": 4},
                     "min_confidence": {"type": "number", "default": 0.0},
@@ -96,7 +97,7 @@ def _tool_definitions() -> list[dict[str, Any]]:
         {
             "name": "apply_plan",
             "description": (
-                "Apply an existing stitched plan.json to a binary via headless Ghidra "
+                "Re-run an approved plan in a separate headless Ghidra project "
                 "and write after.json + report.md."
             ),
             "inputSchema": {
@@ -189,6 +190,10 @@ class McpHandler:
 
         ext_arg = args.get("extracted_json")
         bin_arg = args.get("binary_path")
+        if not ext_arg and not bin_arg:
+            return self._ok_text(
+                {"error": "Provide binary_path or extracted_json."}, is_error=True
+            )
         workers = int(args.get("workers", self.default_workers))
         min_conf = float(args.get("min_confidence", 0.0))
         max_funcs = args.get("max_functions")
@@ -260,6 +265,10 @@ class McpHandler:
                 "status": "ok",
                 "plan_path": str(plan_path),
                 "header_path": header_path,
+                "report_path": summary["report_path"],
+                "extracted_path": summary["extracted_path"],
+                "after_path": summary.get("after_path"),
+                "apply_errors": summary.get("apply_stats", {}).get("errors", []),
                 "diagnostics": plan.diagnostics,
                 "structs": [
                     {
