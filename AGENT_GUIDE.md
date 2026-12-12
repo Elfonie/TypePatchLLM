@@ -61,6 +61,14 @@ Wait for `TypePatch daemon listening`. Now try the same example again or give yo
 
 > Use TypePatch on the build I’ve specified. Start with up to 10 functions, use a fresh output directory and report any Ghidra errors. Show one recovered struct, which functions use it, and which fields you’re unsure about. Give me the header and report paths. Don’t run apply_plan.
 
+## Ask follow-up questions without another sweep
+
+Keep `plan.json` after the first run. If the build hasn’t changed, give your agent the plan path and a struct name from the sweep. For example, replace the placeholders in this prompt.
+
+> Open the TypePatch plan at [path] with get_struct for [struct name]. Which functions use the field at +0x14? Check only the relevant functions in extracted.json. Quote the lines that support your answer. Don’t rerun the sweep or paste the entire header.
+
+`get_struct` reads the saved plan without calling a model. It lists the functions associated with the struct. The agent still has to check which ones use that particular field. This keeps the conversation focused and can reduce how much code you send to a hosted agent. Your provider may count tool results and replies toward your usage limits.
+
 ## What happens to my files?
 
 A binary sweep imports a copy into a temporary Ghidra project, applies the proposed types there and saves the results. It doesn’t edit the executable or an open CodeBrowser project. To work interactively in Ghidra, use the [plugin](README.md#2-install-the-ghidra-extension).

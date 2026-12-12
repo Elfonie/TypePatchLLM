@@ -1,8 +1,12 @@
 # TypePatch
 
-**Ask your coding agent about a compiled program, or recover types directly in Ghidra.**
+**Recover types locally. Ask your agent about the code that matters.**
 
-TypePatch finds likely structs, pointers and virtual tables in stripped binaries. It gives your agent a C header and the functions behind each proposed layout, so you can ask questions like “What changes this field?” and check the answer against the code.
+TypePatch turns stripped binaries into C structs you can inspect in Ghidra or query from your coding agent over MCP. A 1.7B model handles the type recovery on your machine, with **no API key or cloud tokens required for that step**.
+
+On [15 TinyXML2 functions](benchmarks/RESULTS.md#local-and-hosted-inference-on-15-functions), TypePatch took **13 seconds** on an Intel Arc B580. Mistral Large 4 took **138 seconds** over the network. That’s **10.5× faster** for inference and stitching in this test. Mistral resolved more of the raw pointer accesses.
+
+Run the analysis once. Your agent can look up one struct in the saved plan and explain which functions use it. A hosted agent can still charge for chat and tool results.
 
 [Use an AI agent](AGENT_GUIDE.md) · [Install the Ghidra plugin](#install) · [Model weights](https://huggingface.co/Elfonie/typepatch-lfm3-1.7b-v1) · [Demo](#demo) · [Benchmarks](benchmarks/RESULTS.md)
 

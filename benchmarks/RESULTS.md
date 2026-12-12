@@ -66,6 +66,8 @@ The Q4 results on the A100 and Arc B580 come from separate runs. For example, po
 
 ## Local and hosted inference on 15 functions
 
+![TypePatch took 13.09 seconds on an Arc B580 and Mistral Large 4 took 138.06 seconds over the network.](../assets/local-inference.webp)
+
 [Watch the accelerated replay](../assets/typepatch_demo.mp4)
 
 Both systems processed the same 15 stripped TinyXML2 functions compiled with MSVC for 32-bit x86. Each used four workers and two passes. The hosted run used `mistral-large-4-0` with low reasoning effort, JSON mode and a 16,384-token limit. No responses were truncated.
@@ -80,6 +82,21 @@ Both systems processed the same 15 stripped TinyXML2 functions compiled with MSV
 | API Cost (15-Function Slice) | $0.00 (100% offline) | `$0.1364` (`$0.70/1M` in, `$2.10/1M` out) |
 
 The timers include inference and stitching and stop before Ghidra applies the plan. Network time is part of the hosted result. Both runs logged seven rejected edits to the automatic `this` parameter. API cost excludes the cost of running local hardware. This small example does not predict performance on a whole binary.
+
+### Where the tokens went
+
+[Per-function timings and token counts](tinyxml2-inference.csv) cover the same 15 addresses in each run. Each backend made one inference request per function. All 15 TypePatch requests went to the local model. All 15 Mistral requests went to its hosted API.
+
+| Tokens reported by each backend | TypePatch local | Mistral hosted |
+| --- | ---: | ---: |
+| Input | 17,391 | 33,690 |
+| Output, including reasoning | 4,274 | 53,744 |
+| Of which reasoning | 0 | 48,392 |
+| Total | 21,665 | 87,434 |
+
+The local run reported **75.2% fewer tokens**. Much of the difference came from Mistral’s reasoning tokens. Prompts and tokenizers also differ. These figures describe the two inference backends. Neither run measured a coding agent’s conversation, tool overhead or subscription limits.
+
+For follow-up questions, [query the saved plan](../AGENT_GUIDE.md#ask-follow-up-questions-without-another-sweep) to avoid repeating the inference work.
 
 ## Reproducing the evaluation
 
