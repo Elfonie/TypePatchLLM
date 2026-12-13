@@ -1,0 +1,6572 @@
+{
+  "binary_path": "C:\\Users\\Firefly\\Documents\\TypePatchLLM\\tools\\bench_build\\full_suite\\lua_riscv64_elf_o2\\lua_riscv64_elf_o2_dbg",
+  "format": "elf",
+  "arch": "riscv64",
+  "abi": "sysv",
+  "bitness": 64,
+  "image_base": 16777216,
+  "is_pie": false,
+  "structs": {
+    "AbsLineInfo": {
+      "name": "AbsLineInfo",
+      "size": 8,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "pc"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "line"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "pc"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "line"
+        }
+      ]
+    },
+    "BlockCnt": {
+      "name": "BlockCnt",
+      "size": 24,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "BlockCnt*",
+          "ptr_to": "BlockCnt",
+          "arr": 1,
+          "name": "previous"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "firstlabel"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "firstgoto"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nactvar"
+        },
+        {
+          "off": "0x11",
+          "offset": 17,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "upval"
+        },
+        {
+          "off": "0x12",
+          "offset": 18,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "isloop"
+        },
+        {
+          "off": "0x13",
+          "offset": 19,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "insidetbc"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "BlockCnt*",
+          "ptr_to": "BlockCnt",
+          "arr": 1,
+          "name": "previous"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "firstlabel"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "firstgoto"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nactvar"
+        },
+        {
+          "off": "0x11",
+          "offset": 17,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "upval"
+        },
+        {
+          "off": "0x12",
+          "offset": 18,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "isloop"
+        },
+        {
+          "off": "0x13",
+          "offset": 19,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "insidetbc"
+        }
+      ]
+    },
+    "CallInfo": {
+      "name": "CallInfo",
+      "size": 64,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "func"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "top"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "CallInfo*",
+          "ptr_to": "CallInfo",
+          "arr": 1,
+          "name": "previous"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "CallInfo*",
+          "ptr_to": "CallInfo",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "anon_3_2677",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "struct",
+          "ty": "anon_3_2800",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u2"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nresults"
+        },
+        {
+          "off": "0x3e",
+          "offset": 62,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "callstatus"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "func"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "top"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "CallInfo*",
+          "ptr_to": "CallInfo",
+          "arr": 1,
+          "name": "previous"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "CallInfo*",
+          "ptr_to": "CallInfo",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "anon_3_2677",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "struct",
+          "ty": "anon_3_2800",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u2"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nresults"
+        },
+        {
+          "off": "0x3e",
+          "offset": 62,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "callstatus"
+        }
+      ]
+    },
+    "Dyndata": {
+      "name": "Dyndata",
+      "size": 48,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "anon_6_8130",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "actvar"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "Labellist",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gt"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "Labellist",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "label"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "anon_6_8130",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "actvar"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Labeldesc*",
+          "ptr_to": "Labeldesc",
+          "arr": 1,
+          "name": "gt.arr"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gt.n"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gt.size"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Labeldesc*",
+          "ptr_to": "Labeldesc",
+          "arr": 1,
+          "name": "label.arr"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "label.n"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "label.size"
+        }
+      ]
+    },
+    "FuncState": {
+      "name": "FuncState",
+      "size": 72,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Proto*",
+          "ptr_to": "Proto",
+          "arr": 1,
+          "name": "f"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "FuncState*",
+          "ptr_to": "FuncState",
+          "arr": 1,
+          "name": "prev"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "LexState*",
+          "ptr_to": "LexState",
+          "arr": 1,
+          "name": "ls"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "BlockCnt*",
+          "ptr_to": "BlockCnt",
+          "arr": 1,
+          "name": "bl"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "pc"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lasttarget"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "previousline"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nk"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "np"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nabslineinfo"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "firstlocal"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "firstlabel"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ndebugvars"
+        },
+        {
+          "off": "0x42",
+          "offset": 66,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nactvar"
+        },
+        {
+          "off": "0x43",
+          "offset": 67,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nups"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "freereg"
+        },
+        {
+          "off": "0x45",
+          "offset": 69,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "iwthabs"
+        },
+        {
+          "off": "0x46",
+          "offset": 70,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "needclose"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Proto*",
+          "ptr_to": "Proto",
+          "arr": 1,
+          "name": "f"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "FuncState*",
+          "ptr_to": "FuncState",
+          "arr": 1,
+          "name": "prev"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "LexState*",
+          "ptr_to": "LexState",
+          "arr": 1,
+          "name": "ls"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "BlockCnt*",
+          "ptr_to": "BlockCnt",
+          "arr": 1,
+          "name": "bl"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "pc"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lasttarget"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "previousline"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nk"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "np"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nabslineinfo"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "firstlocal"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "firstlabel"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ndebugvars"
+        },
+        {
+          "off": "0x42",
+          "offset": 66,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nactvar"
+        },
+        {
+          "off": "0x43",
+          "offset": 67,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nups"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "freereg"
+        },
+        {
+          "off": "0x45",
+          "offset": 69,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "iwthabs"
+        },
+        {
+          "off": "0x46",
+          "offset": 70,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "needclose"
+        }
+      ]
+    },
+    "GCObject": {
+      "name": "GCObject",
+      "size": 16,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        }
+      ]
+    },
+    "Labeldesc": {
+      "name": "Labeldesc",
+      "size": 24,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "name"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "pc"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "line"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nactvar"
+        },
+        {
+          "off": "0x11",
+          "offset": 17,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "close"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "name"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "pc"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "line"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nactvar"
+        },
+        {
+          "off": "0x11",
+          "offset": 17,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "close"
+        }
+      ]
+    },
+    "LexState": {
+      "name": "LexState",
+      "size": 112,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "current"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "linenumber"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lastline"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "Token",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "t"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "Token",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lookahead"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "FuncState*",
+          "ptr_to": "FuncState",
+          "arr": 1,
+          "name": "fs"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_State*",
+          "ptr_to": "lua_State",
+          "arr": 1,
+          "name": "L"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Zio*",
+          "ptr_to": "Zio",
+          "arr": 1,
+          "name": "z"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Mbuffer*",
+          "ptr_to": "Mbuffer",
+          "arr": 1,
+          "name": "buff"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Table*",
+          "ptr_to": "Table",
+          "arr": 1,
+          "name": "h"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Dyndata*",
+          "ptr_to": "Dyndata",
+          "arr": 1,
+          "name": "dyd"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "source"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "envn"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "current"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "linenumber"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lastline"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "t.token"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "SemInfo",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "t.seminfo"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lookahead.token"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "SemInfo",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lookahead.seminfo"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "FuncState*",
+          "ptr_to": "FuncState",
+          "arr": 1,
+          "name": "fs"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_State*",
+          "ptr_to": "lua_State",
+          "arr": 1,
+          "name": "L"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Zio*",
+          "ptr_to": "Zio",
+          "arr": 1,
+          "name": "z"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Mbuffer*",
+          "ptr_to": "Mbuffer",
+          "arr": 1,
+          "name": "buff"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Table*",
+          "ptr_to": "Table",
+          "arr": 1,
+          "name": "h"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Dyndata*",
+          "ptr_to": "Dyndata",
+          "arr": 1,
+          "name": "dyd"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "source"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "envn"
+        }
+      ]
+    },
+    "LocVar": {
+      "name": "LocVar",
+      "size": 16,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "varname"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "startpc"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "endpc"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "varname"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "startpc"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "endpc"
+        }
+      ]
+    },
+    "Mbuffer": {
+      "name": "Mbuffer",
+      "size": 24,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "buffer"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "n"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "buffsize"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "buffer"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "n"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "buffsize"
+        }
+      ]
+    },
+    "Node": {
+      "name": "Node",
+      "size": 24,
+      "is_union": true,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "TValue",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "i_val"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "NodeKey",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "i_val.value_.ub"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.value_.ub"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "i_val.value_.f"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "i_val.value_.gc"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "i_val.value_.i"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "double",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "i_val.value_.n"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "i_val.value_.p"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.value_.f"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "u.value_.gc"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.value_.i"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "double",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.value_.n"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.value_.p"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "i_val.tt_"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.tt_"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.key_tt"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.next"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.key_val.ub"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.key_val.f"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "u.key_val.gc"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.key_val.i"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "double",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.key_val.n"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u.key_val.p"
+        }
+      ]
+    },
+    "Proto": {
+      "name": "Proto",
+      "size": 128,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        },
+        {
+          "off": "0xa",
+          "offset": 10,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "numparams"
+        },
+        {
+          "off": "0xb",
+          "offset": 11,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "is_vararg"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "maxstacksize"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizeupvalues"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizek"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizecode"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizelineinfo"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizep"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizelocvars"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizeabslineinfo"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "linedefined"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lastlinedefined"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TValue*",
+          "ptr_to": "TValue",
+          "arr": 1,
+          "name": "k"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint32_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Proto**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "p"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Upvaldesc*",
+          "ptr_to": "Upvaldesc",
+          "arr": 1,
+          "name": "upvalues"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lineinfo"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "AbsLineInfo*",
+          "ptr_to": "AbsLineInfo",
+          "arr": 1,
+          "name": "abslineinfo"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "LocVar*",
+          "ptr_to": "LocVar",
+          "arr": 1,
+          "name": "locvars"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "source"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "gclist"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        },
+        {
+          "off": "0xa",
+          "offset": 10,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "numparams"
+        },
+        {
+          "off": "0xb",
+          "offset": 11,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "is_vararg"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "maxstacksize"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizeupvalues"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizek"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizecode"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizelineinfo"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizep"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizelocvars"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sizeabslineinfo"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "linedefined"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lastlinedefined"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TValue*",
+          "ptr_to": "TValue",
+          "arr": 1,
+          "name": "k"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "uint32_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "code"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Proto**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "p"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Upvaldesc*",
+          "ptr_to": "Upvaldesc",
+          "arr": 1,
+          "name": "upvalues"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lineinfo"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "AbsLineInfo*",
+          "ptr_to": "AbsLineInfo",
+          "arr": 1,
+          "name": "abslineinfo"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "LocVar*",
+          "ptr_to": "LocVar",
+          "arr": 1,
+          "name": "locvars"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "source"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "gclist"
+        }
+      ]
+    },
+    "StackValue": {
+      "name": "StackValue",
+      "size": 16,
+      "is_union": true,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "anon_3_1177",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tbclist"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "TValue",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "val"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "val.value_.ub"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "val.value_.f"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "val.value_.gc"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "val.value_.i"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "double",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "val.value_.n"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "val.value_.p"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "anon_3_1177",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tbclist"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "val.tt_"
+        }
+      ]
+    },
+    "TString": {
+      "name": "TString",
+      "size": 32,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        },
+        {
+          "off": "0xa",
+          "offset": 10,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "extra"
+        },
+        {
+          "off": "0xb",
+          "offset": 11,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "shrlen"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "hash"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "anon_3_2142",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "contents"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        },
+        {
+          "off": "0xa",
+          "offset": 10,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "extra"
+        },
+        {
+          "off": "0xb",
+          "offset": 11,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "shrlen"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "hash"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "anon_3_2142",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "contents"
+        }
+      ]
+    },
+    "TValue": {
+      "name": "TValue",
+      "size": 16,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "Value",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "value_"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt_"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "value_.ub"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "value_.f"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "value_.gc"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "value_.i"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "double",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "value_.n"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "value_.p"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt_"
+        }
+      ]
+    },
+    "Table": {
+      "name": "Table",
+      "size": 56,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        },
+        {
+          "off": "0xa",
+          "offset": 10,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flags"
+        },
+        {
+          "off": "0xb",
+          "offset": 11,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lsizenode"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "alimit"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TValue*",
+          "ptr_to": "TValue",
+          "arr": 1,
+          "name": "array"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Node*",
+          "ptr_to": "Node",
+          "arr": 1,
+          "name": "node"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Node*",
+          "ptr_to": "Node",
+          "arr": 1,
+          "name": "lastfree"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Table*",
+          "ptr_to": "Table",
+          "arr": 1,
+          "name": "metatable"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "gclist"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        },
+        {
+          "off": "0xa",
+          "offset": 10,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flags"
+        },
+        {
+          "off": "0xb",
+          "offset": 11,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lsizenode"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "alimit"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TValue*",
+          "ptr_to": "TValue",
+          "arr": 1,
+          "name": "array"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Node*",
+          "ptr_to": "Node",
+          "arr": 1,
+          "name": "node"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Node*",
+          "ptr_to": "Node",
+          "arr": 1,
+          "name": "lastfree"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Table*",
+          "ptr_to": "Table",
+          "arr": 1,
+          "name": "metatable"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "gclist"
+        }
+      ]
+    },
+    "UpVal": {
+      "name": "UpVal",
+      "size": 40,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "anon_3_375",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "v"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "anon_3_420",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "anon_3_375",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "v"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "anon_3_420",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u"
+        }
+      ]
+    },
+    "Upvaldesc": {
+      "name": "Upvaldesc",
+      "size": 16,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "name"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "instack"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "idx"
+        },
+        {
+          "off": "0xa",
+          "offset": 10,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "kind"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "name"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "instack"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "idx"
+        },
+        {
+          "off": "0xa",
+          "offset": 10,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "kind"
+        }
+      ]
+    },
+    "Zio": {
+      "name": "Zio",
+      "size": 40,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "n"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "p"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "reader"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "data"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_State*",
+          "ptr_to": "lua_State",
+          "arr": 1,
+          "name": "L"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "n"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "p"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "reader"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "data"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_State*",
+          "ptr_to": "lua_State",
+          "arr": 1,
+          "name": "L"
+        }
+      ]
+    },
+    "expdesc": {
+      "name": "expdesc",
+      "size": 24,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "k"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "anon_6_1612",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "t"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "f"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "k"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "anon_6_1612",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "u"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "t"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "f"
+        }
+      ]
+    },
+    "global_State": {
+      "name": "global_State",
+      "size": 1416,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "frealloc"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ud"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "totalbytes"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "GCdebt"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "GCestimate"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lastatomic"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "stringtable",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "strt"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "TValue",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "l_registry"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 16,
+          "kind": "struct",
+          "ty": "TValue",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nilvalue"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "seed"
+        },
+        {
+          "off": "0x64",
+          "offset": 100,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "currentwhite"
+        },
+        {
+          "off": "0x65",
+          "offset": 101,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcstate"
+        },
+        {
+          "off": "0x66",
+          "offset": 102,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gckind"
+        },
+        {
+          "off": "0x67",
+          "offset": 103,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcstopem"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "genminormul"
+        },
+        {
+          "off": "0x69",
+          "offset": 105,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "genmajormul"
+        },
+        {
+          "off": "0x6a",
+          "offset": 106,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcstp"
+        },
+        {
+          "off": "0x6b",
+          "offset": 107,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcemergency"
+        },
+        {
+          "off": "0x6c",
+          "offset": 108,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcpause"
+        },
+        {
+          "off": "0x6d",
+          "offset": 109,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcstepmul"
+        },
+        {
+          "off": "0x6e",
+          "offset": 110,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcstepsize"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "allgc"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sweepgc"
+        },
+        {
+          "off": "0x80",
+          "offset": 128,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "finobj"
+        },
+        {
+          "off": "0x88",
+          "offset": 136,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "gray"
+        },
+        {
+          "off": "0x90",
+          "offset": 144,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "grayagain"
+        },
+        {
+          "off": "0x98",
+          "offset": 152,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "weak"
+        },
+        {
+          "off": "0xa0",
+          "offset": 160,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "ephemeron"
+        },
+        {
+          "off": "0xa8",
+          "offset": 168,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "allweak"
+        },
+        {
+          "off": "0xb0",
+          "offset": 176,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "tobefnz"
+        },
+        {
+          "off": "0xb8",
+          "offset": 184,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "fixedgc"
+        },
+        {
+          "off": "0xc0",
+          "offset": 192,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "survival"
+        },
+        {
+          "off": "0xc8",
+          "offset": 200,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "old1"
+        },
+        {
+          "off": "0xd0",
+          "offset": 208,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "reallyold"
+        },
+        {
+          "off": "0xd8",
+          "offset": 216,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "firstold1"
+        },
+        {
+          "off": "0xe0",
+          "offset": 224,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "finobjsur"
+        },
+        {
+          "off": "0xe8",
+          "offset": 232,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "finobjold1"
+        },
+        {
+          "off": "0xf0",
+          "offset": 240,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "finobjrold"
+        },
+        {
+          "off": "0xf8",
+          "offset": 248,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_State*",
+          "ptr_to": "lua_State",
+          "arr": 1,
+          "name": "twups"
+        },
+        {
+          "off": "0x100",
+          "offset": 256,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "panic"
+        },
+        {
+          "off": "0x108",
+          "offset": 264,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_State*",
+          "ptr_to": "lua_State",
+          "arr": 1,
+          "name": "mainthread"
+        },
+        {
+          "off": "0x110",
+          "offset": 272,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "memerrmsg"
+        },
+        {
+          "off": "0x118",
+          "offset": 280,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 25,
+          "name": "tmname"
+        },
+        {
+          "off": "0x1e0",
+          "offset": 480,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Table*",
+          "ptr_to": "Table",
+          "arr": 9,
+          "name": "mt"
+        },
+        {
+          "off": "0x228",
+          "offset": 552,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 106,
+          "name": "strcache"
+        },
+        {
+          "off": "0x578",
+          "offset": 1400,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "warnf"
+        },
+        {
+          "off": "0x580",
+          "offset": 1408,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ud_warn"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "frealloc"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ud"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "totalbytes"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "GCdebt"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "GCestimate"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lastatomic"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "strt.hash"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "strt.nuse"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "strt.size"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "l_registry.value_.ub"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "l_registry.value_.f"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "l_registry.value_.gc"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "l_registry.value_.i"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "data",
+          "ty": "double",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "l_registry.value_.n"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "l_registry.value_.p"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "l_registry.tt_"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nilvalue.value_.ub"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nilvalue.value_.f"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "nilvalue.value_.gc"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nilvalue.value_.i"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "data",
+          "ty": "double",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nilvalue.value_.n"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nilvalue.value_.p"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nilvalue.tt_"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "seed"
+        },
+        {
+          "off": "0x64",
+          "offset": 100,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "currentwhite"
+        },
+        {
+          "off": "0x65",
+          "offset": 101,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcstate"
+        },
+        {
+          "off": "0x66",
+          "offset": 102,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gckind"
+        },
+        {
+          "off": "0x67",
+          "offset": 103,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcstopem"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "genminormul"
+        },
+        {
+          "off": "0x69",
+          "offset": 105,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "genmajormul"
+        },
+        {
+          "off": "0x6a",
+          "offset": 106,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcstp"
+        },
+        {
+          "off": "0x6b",
+          "offset": 107,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcemergency"
+        },
+        {
+          "off": "0x6c",
+          "offset": 108,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcpause"
+        },
+        {
+          "off": "0x6d",
+          "offset": 109,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcstepmul"
+        },
+        {
+          "off": "0x6e",
+          "offset": 110,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "gcstepsize"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "allgc"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "sweepgc"
+        },
+        {
+          "off": "0x80",
+          "offset": 128,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "finobj"
+        },
+        {
+          "off": "0x88",
+          "offset": 136,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "gray"
+        },
+        {
+          "off": "0x90",
+          "offset": 144,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "grayagain"
+        },
+        {
+          "off": "0x98",
+          "offset": 152,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "weak"
+        },
+        {
+          "off": "0xa0",
+          "offset": 160,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "ephemeron"
+        },
+        {
+          "off": "0xa8",
+          "offset": 168,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "allweak"
+        },
+        {
+          "off": "0xb0",
+          "offset": 176,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "tobefnz"
+        },
+        {
+          "off": "0xb8",
+          "offset": 184,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "fixedgc"
+        },
+        {
+          "off": "0xc0",
+          "offset": 192,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "survival"
+        },
+        {
+          "off": "0xc8",
+          "offset": 200,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "old1"
+        },
+        {
+          "off": "0xd0",
+          "offset": 208,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "reallyold"
+        },
+        {
+          "off": "0xd8",
+          "offset": 216,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "firstold1"
+        },
+        {
+          "off": "0xe0",
+          "offset": 224,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "finobjsur"
+        },
+        {
+          "off": "0xe8",
+          "offset": 232,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "finobjold1"
+        },
+        {
+          "off": "0xf0",
+          "offset": 240,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "finobjrold"
+        },
+        {
+          "off": "0xf8",
+          "offset": 248,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_State*",
+          "ptr_to": "lua_State",
+          "arr": 1,
+          "name": "twups"
+        },
+        {
+          "off": "0x100",
+          "offset": 256,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "panic"
+        },
+        {
+          "off": "0x108",
+          "offset": 264,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_State*",
+          "ptr_to": "lua_State",
+          "arr": 1,
+          "name": "mainthread"
+        },
+        {
+          "off": "0x110",
+          "offset": 272,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 1,
+          "name": "memerrmsg"
+        },
+        {
+          "off": "0x118",
+          "offset": 280,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 25,
+          "name": "tmname"
+        },
+        {
+          "off": "0x1e0",
+          "offset": 480,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "Table*",
+          "ptr_to": "Table",
+          "arr": 9,
+          "name": "mt"
+        },
+        {
+          "off": "0x228",
+          "offset": 552,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "TString*",
+          "ptr_to": "TString",
+          "arr": 106,
+          "name": "strcache"
+        },
+        {
+          "off": "0x578",
+          "offset": 1400,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "warnf"
+        },
+        {
+          "off": "0x580",
+          "offset": 1408,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ud_warn"
+        }
+      ]
+    },
+    "lua_Debug": {
+      "name": "lua_Debug",
+      "size": 136,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "event"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "name"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "namewhat"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "what"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "source"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "srclen"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "currentline"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "linedefined"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lastlinedefined"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nups"
+        },
+        {
+          "off": "0x3d",
+          "offset": 61,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nparams"
+        },
+        {
+          "off": "0x3e",
+          "offset": 62,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "isvararg"
+        },
+        {
+          "off": "0x3f",
+          "offset": 63,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "istailcall"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ftransfer"
+        },
+        {
+          "off": "0x42",
+          "offset": 66,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ntransfer"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "short_src"
+        },
+        {
+          "off": "0x80",
+          "offset": 128,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "CallInfo*",
+          "ptr_to": "CallInfo",
+          "arr": 1,
+          "name": "i_ci"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "event"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "name"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "namewhat"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "what"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "source"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "data",
+          "ty": "uint64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "srclen"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "currentline"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "linedefined"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lastlinedefined"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nups"
+        },
+        {
+          "off": "0x3d",
+          "offset": 61,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nparams"
+        },
+        {
+          "off": "0x3e",
+          "offset": 62,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "isvararg"
+        },
+        {
+          "off": "0x3f",
+          "offset": 63,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "istailcall"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ftransfer"
+        },
+        {
+          "off": "0x42",
+          "offset": 66,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "ntransfer"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "short_src"
+        },
+        {
+          "off": "0x80",
+          "offset": 128,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "CallInfo*",
+          "ptr_to": "CallInfo",
+          "arr": 1,
+          "name": "i_ci"
+        }
+      ]
+    },
+    "lua_State": {
+      "name": "lua_State",
+      "size": 200,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        },
+        {
+          "off": "0xa",
+          "offset": 10,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "status"
+        },
+        {
+          "off": "0xb",
+          "offset": 11,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allowhook"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nci"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "top"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "global_State*",
+          "ptr_to": "global_State",
+          "arr": 1,
+          "name": "l_G"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "CallInfo*",
+          "ptr_to": "CallInfo",
+          "arr": 1,
+          "name": "ci"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "stack_last"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "stack"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "UpVal*",
+          "ptr_to": "UpVal",
+          "arr": 1,
+          "name": "openupval"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tbclist"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "gclist"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_State*",
+          "ptr_to": "lua_State",
+          "arr": 1,
+          "name": "twups"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_longjmp*",
+          "ptr_to": "lua_longjmp",
+          "arr": 1,
+          "name": "errorJmp"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 64,
+          "kind": "struct",
+          "ty": "CallInfo",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "base_ci"
+        },
+        {
+          "off": "0xa0",
+          "offset": 160,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "hook"
+        },
+        {
+          "off": "0xa8",
+          "offset": 168,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "errfunc"
+        },
+        {
+          "off": "0xb0",
+          "offset": 176,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nCcalls"
+        },
+        {
+          "off": "0xb4",
+          "offset": 180,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "oldpc"
+        },
+        {
+          "off": "0xb8",
+          "offset": 184,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "basehookcount"
+        },
+        {
+          "off": "0xbc",
+          "offset": 188,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "hookcount"
+        },
+        {
+          "off": "0xc0",
+          "offset": 192,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "hookmask"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tt"
+        },
+        {
+          "off": "0x9",
+          "offset": 9,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "marked"
+        },
+        {
+          "off": "0xa",
+          "offset": 10,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "status"
+        },
+        {
+          "off": "0xb",
+          "offset": 11,
+          "sz": 1,
+          "kind": "data",
+          "ty": "uint8_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "allowhook"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nci"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "top"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "global_State*",
+          "ptr_to": "global_State",
+          "arr": 1,
+          "name": "l_G"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "CallInfo*",
+          "ptr_to": "CallInfo",
+          "arr": 1,
+          "name": "ci"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "stack_last"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "stack"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "UpVal*",
+          "ptr_to": "UpVal",
+          "arr": 1,
+          "name": "openupval"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "tbclist"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "GCObject*",
+          "ptr_to": "GCObject",
+          "arr": 1,
+          "name": "gclist"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_State*",
+          "ptr_to": "lua_State",
+          "arr": 1,
+          "name": "twups"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_longjmp*",
+          "ptr_to": "lua_longjmp",
+          "arr": 1,
+          "name": "errorJmp"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "base_ci.func"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 8,
+          "kind": "struct",
+          "ty": "StkIdRel",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "base_ci.top"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "CallInfo*",
+          "ptr_to": "CallInfo",
+          "arr": 1,
+          "name": "base_ci.previous"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "CallInfo*",
+          "ptr_to": "CallInfo",
+          "arr": 1,
+          "name": "base_ci.next"
+        },
+        {
+          "off": "0x80",
+          "offset": 128,
+          "sz": 24,
+          "kind": "struct",
+          "ty": "anon_3_2677",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "base_ci.u"
+        },
+        {
+          "off": "0x98",
+          "offset": 152,
+          "sz": 4,
+          "kind": "struct",
+          "ty": "anon_3_2800",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "base_ci.u2"
+        },
+        {
+          "off": "0x9c",
+          "offset": 156,
+          "sz": 2,
+          "kind": "data",
+          "ty": "int16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "base_ci.nresults"
+        },
+        {
+          "off": "0x9e",
+          "offset": 158,
+          "sz": 2,
+          "kind": "data",
+          "ty": "uint16_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "base_ci.callstatus"
+        },
+        {
+          "off": "0xa0",
+          "offset": 160,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "hook"
+        },
+        {
+          "off": "0xa8",
+          "offset": 168,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "errfunc"
+        },
+        {
+          "off": "0xb0",
+          "offset": 176,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "nCcalls"
+        },
+        {
+          "off": "0xb4",
+          "offset": 180,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "oldpc"
+        },
+        {
+          "off": "0xb8",
+          "offset": 184,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "basehookcount"
+        },
+        {
+          "off": "0xbc",
+          "offset": 188,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "hookcount"
+        },
+        {
+          "off": "0xc0",
+          "offset": 192,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "hookmask"
+        }
+      ]
+    },
+    "lua_longjmp": {
+      "name": "lua_longjmp",
+      "size": 360,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_longjmp*",
+          "ptr_to": "lua_longjmp",
+          "arr": 1,
+          "name": "previous"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 344,
+          "kind": "struct",
+          "ty": "__jmp_buf_tag",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "b"
+        },
+        {
+          "off": "0x160",
+          "offset": 352,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "status"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 8,
+          "kind": "ptr",
+          "ty": "lua_longjmp*",
+          "ptr_to": "lua_longjmp",
+          "arr": 1,
+          "name": "previous"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "b.__jmpbuf.__pc"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 12,
+          "name": "b.__jmpbuf.__regs"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "b.__jmpbuf.__sp"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "data",
+          "ty": "double",
+          "ptr_to": null,
+          "arr": 12,
+          "name": "b.__jmpbuf.__fpregs"
+        },
+        {
+          "off": "0xd8",
+          "offset": 216,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "b.__mask_was_saved"
+        },
+        {
+          "off": "0xe0",
+          "offset": 224,
+          "sz": 128,
+          "kind": "struct",
+          "ty": "__sigset_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "b.__saved_mask"
+        },
+        {
+          "off": "0x160",
+          "offset": 352,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "status"
+        }
+      ]
+    }
+  },
+  "functions": [
+    {
+      "va": "0x10134b2",
+      "rva": "0x134b2",
+      "size": 214,
+      "name": "luaL_argerror",
+      "demangled_name": "luaL_argerror",
+      "ret": "int32_t",
+      "ret_size": 4,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "arg",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "extramsg",
+          "ty": "char*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1013588",
+      "rva": "0x13588",
+      "size": 178,
+      "name": "luaL_error",
+      "demangled_name": "luaL_error",
+      "ret": "int32_t",
+      "ret_size": 4,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "fmt",
+          "ty": "char*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1013752",
+      "rva": "0x13752",
+      "size": 228,
+      "name": "luaL_typeerror",
+      "demangled_name": "luaL_typeerror",
+      "ret": "int32_t",
+      "ret_size": 4,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "arg",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "tname",
+          "ty": "char*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1017710",
+      "rva": "0x17710",
+      "size": 556,
+      "name": "luaK_storevar",
+      "demangled_name": "luaK_storevar",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "fs",
+          "ty": "FuncState*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "FuncState"
+        },
+        {
+          "index": 1,
+          "name": "var",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        },
+        {
+          "index": 2,
+          "name": "ex",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        }
+      ]
+    },
+    {
+      "va": "0x101793c",
+      "rva": "0x1793c",
+      "size": 378,
+      "name": "luaK_self",
+      "demangled_name": "luaK_self",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "fs",
+          "ty": "FuncState*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "FuncState"
+        },
+        {
+          "index": 1,
+          "name": "e",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        },
+        {
+          "index": 2,
+          "name": "key",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        }
+      ]
+    },
+    {
+      "va": "0x1017f1a",
+      "rva": "0x17f1a",
+      "size": 472,
+      "name": "luaK_indexed",
+      "demangled_name": "luaK_indexed",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "fs",
+          "ty": "FuncState*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "FuncState"
+        },
+        {
+          "index": 1,
+          "name": "t",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        },
+        {
+          "index": 2,
+          "name": "k",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        }
+      ]
+    },
+    {
+      "va": "0x10180f2",
+      "rva": "0x180f2",
+      "size": 1038,
+      "name": "luaK_prefix",
+      "demangled_name": "luaK_prefix",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "fs",
+          "ty": "FuncState*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "FuncState"
+        },
+        {
+          "index": 1,
+          "name": "opr",
+          "ty": "UnOpr",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "e",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        },
+        {
+          "index": 3,
+          "name": "line",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1018500",
+      "rva": "0x18500",
+      "size": 300,
+      "name": "constfolding",
+      "demangled_name": "constfolding",
+      "ret": "int32_t",
+      "ret_size": 4,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "fs",
+          "ty": "FuncState*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "FuncState"
+        },
+        {
+          "index": 1,
+          "name": "op",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "e1",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        },
+        {
+          "index": 3,
+          "name": "e2",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        }
+      ]
+    },
+    {
+      "va": "0x1018866",
+      "rva": "0x18866",
+      "size": 3088,
+      "name": "luaK_posfix",
+      "demangled_name": "luaK_posfix",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "fs",
+          "ty": "FuncState*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "FuncState"
+        },
+        {
+          "index": 1,
+          "name": "opr",
+          "ty": "BinOpr",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "e1",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        },
+        {
+          "index": 3,
+          "name": "e2",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        },
+        {
+          "index": 4,
+          "name": "line",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1019d2c",
+      "rva": "0x19d2c",
+      "size": 618,
+      "name": "finishbinexpval",
+      "demangled_name": "finishbinexpval",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "fs",
+          "ty": "FuncState*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "FuncState"
+        },
+        {
+          "index": 1,
+          "name": "e1",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        },
+        {
+          "index": 2,
+          "name": "e2",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        },
+        {
+          "index": 3,
+          "name": "op",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 4,
+          "name": "v2",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 5,
+          "name": "flip",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 6,
+          "name": "line",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 7,
+          "name": "mmop",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 8,
+          "name": "event",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x101b8d2",
+      "rva": "0x1b8d2",
+      "size": 1234,
+      "name": "lua_getinfo",
+      "demangled_name": "lua_getinfo",
+      "ret": "int32_t",
+      "ret_size": 4,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "what",
+          "ty": "char*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "ar",
+          "ty": "lua_Debug*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_Debug"
+        }
+      ]
+    },
+    {
+      "va": "0x101d302",
+      "rva": "0x1d302",
+      "size": 382,
+      "name": "luaD_pretailcall",
+      "demangled_name": "luaD_pretailcall",
+      "ret": "int32_t",
+      "ret_size": 4,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "ci",
+          "ty": "CallInfo*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "CallInfo"
+        },
+        {
+          "index": 2,
+          "name": "func",
+          "ty": "StackValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "StackValue"
+        },
+        {
+          "index": 3,
+          "name": "narg1",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 4,
+          "name": "delta",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x101e0f6",
+      "rva": "0x1e0f6",
+      "size": 1674,
+      "name": "dumpFunction",
+      "demangled_name": "dumpFunction",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "D",
+          "ty": "DumpState*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "DumpState"
+        },
+        {
+          "index": 1,
+          "name": "f",
+          "ty": "Proto*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "Proto"
+        },
+        {
+          "index": 2,
+          "name": "psource",
+          "ty": "TString*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TString"
+        }
+      ]
+    },
+    {
+      "va": "0x102064a",
+      "rva": "0x2064a",
+      "size": 508,
+      "name": "atomic2gen",
+      "demangled_name": "atomic2gen",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "g",
+          "ty": "global_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "global_State"
+        }
+      ]
+    },
+    {
+      "va": "0x1026d8e",
+      "rva": "0x26d8e",
+      "size": 510,
+      "name": "luaO_rawarith",
+      "demangled_name": "luaO_rawarith",
+      "ret": "int32_t",
+      "ret_size": 4,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "op",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "p1",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 3,
+          "name": "p2",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 4,
+          "name": "res",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        }
+      ]
+    },
+    {
+      "va": "0x102b65e",
+      "rva": "0x2b65e",
+      "size": 518,
+      "name": "singlevaraux",
+      "demangled_name": "singlevaraux",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "fs",
+          "ty": "FuncState*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "FuncState"
+        },
+        {
+          "index": 1,
+          "name": "n",
+          "ty": "TString*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TString"
+        },
+        {
+          "index": 2,
+          "name": "var",
+          "ty": "expdesc*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "expdesc"
+        },
+        {
+          "index": 3,
+          "name": "base",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x103119c",
+      "rva": "0x3119c",
+      "size": 1062,
+      "name": "luaH_newkey",
+      "demangled_name": "luaH_newkey",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "t",
+          "ty": "Table*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "Table"
+        },
+        {
+          "index": 2,
+          "name": "key",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 3,
+          "name": "value",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        }
+      ]
+    },
+    {
+      "va": "0x103294e",
+      "rva": "0x3294e",
+      "size": 108,
+      "name": "luaT_callTM",
+      "demangled_name": "luaT_callTM",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "f",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 2,
+          "name": "p1",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 3,
+          "name": "p2",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 4,
+          "name": "p3",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        }
+      ]
+    },
+    {
+      "va": "0x10329ba",
+      "rva": "0x329ba",
+      "size": 148,
+      "name": "luaT_callTMres",
+      "demangled_name": "luaT_callTMres",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "f",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 2,
+          "name": "p1",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 3,
+          "name": "p2",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 4,
+          "name": "res",
+          "ty": "StackValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "StackValue"
+        }
+      ]
+    },
+    {
+      "va": "0x1032ad6",
+      "rva": "0x32ad6",
+      "size": 342,
+      "name": "callbinTM",
+      "demangled_name": "callbinTM",
+      "ret": "int32_t",
+      "ret_size": 4,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "p1",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 2,
+          "name": "p2",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 3,
+          "name": "res",
+          "ty": "StackValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "StackValue"
+        },
+        {
+          "index": 4,
+          "name": "event",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x1033414",
+      "rva": "0x33414",
+      "size": 2852,
+      "name": "loadFunction",
+      "demangled_name": "loadFunction",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "S",
+          "ty": "LoadState*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "LoadState"
+        },
+        {
+          "index": 1,
+          "name": "f",
+          "ty": "Proto*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "Proto"
+        },
+        {
+          "index": 2,
+          "name": "psource",
+          "ty": "TString*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TString"
+        }
+      ]
+    },
+    {
+      "va": "0x1034c48",
+      "rva": "0x34c48",
+      "size": 282,
+      "name": "luaV_finishget",
+      "demangled_name": "luaV_finishget",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "t",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 2,
+          "name": "key",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 3,
+          "name": "val",
+          "ty": "StackValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "StackValue"
+        },
+        {
+          "index": 4,
+          "name": "slot",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        }
+      ]
+    },
+    {
+      "va": "0x1034d62",
+      "rva": "0x34d62",
+      "size": 432,
+      "name": "luaV_finishset",
+      "demangled_name": "luaV_finishset",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__sysv",
+      "has_this": false,
+      "params": [
+        {
+          "index": 0,
+          "name": "L",
+          "ty": "lua_State*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "lua_State"
+        },
+        {
+          "index": 1,
+          "name": "t",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 2,
+          "name": "key",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 3,
+          "name": "val",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        },
+        {
+          "index": 4,
+          "name": "slot",
+          "ty": "TValue*",
+          "size": 8,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "TValue"
+        }
+      ]
+    }
+  ]
+}

@@ -195,6 +195,15 @@ public class TypePatchExtract extends GhidraScript {
         if (proc.contains("arm")) {
             return ptrBytes == 8 ? "arm64" : "arm32";
         }
+        if (proc.contains("mips")) {
+            return ptrBytes == 8 ? "mips64" : "mips32";
+        }
+        if (proc.contains("powerpc") || proc.contains("ppc")) {
+            return ptrBytes == 8 ? "ppc64" : "ppc32";
+        }
+        if (proc.contains("riscv")) {
+            return ptrBytes == 8 ? "riscv64" : "riscv32";
+        }
         if (proc.contains("x86")) {
             return ptrBytes == 8 ? "x64" : "x86";
         }
@@ -212,6 +221,12 @@ public class TypePatchExtract extends GhidraScript {
         }
         if ("arm32".equals(arch)) {
             return "eabi";
+        }
+        if ("mips32".equals(arch)) {
+            return "o32";
+        }
+        if ("mips64".equals(arch)) {
+            return "n64";
         }
         return "sysv";
     }
@@ -345,17 +360,51 @@ public class TypePatchExtract extends GhidraScript {
                             String calleeHex = hexAddr(callee.getEntryPoint());
                             if (candidateAddrs.contains(calleeHex)) {
                                 for (int arg = 1; arg < op.getNumInputs(); arg++) {
-                                    String srcVar = resolveExactVar(op.getInput(arg), origToCanon, new HashSet<>());
+                                    Varnode argVn = op.getInput(arg);
+                                    String dstParam = "p" + (arg - 1);
+                                    String srcVar = resolveExactVar(argVn, origToCanon, new HashSet<>());
                                     if (srcVar != null) {
-                                        String dstParam = "p" + (arg - 1);
-                                        String bkey = fnAddr + "|" + calleeHex + "|" + srcVar + "|" + dstParam;
+                                        String bkey = fnAddr + "|" + calleeHex + "|var|" + srcVar + "|" + dstParam;
                                         if (seenBindings.add(bkey)) {
                                             JsonObject bObj = new JsonObject();
                                             bObj.addProperty("caller", fnAddr);
                                             bObj.addProperty("callee", calleeHex);
                                             bObj.addProperty("src_var", srcVar);
                                             bObj.addProperty("dst_param", dstParam);
+                                            bObj.addProperty("kind", "var");
                                             callerBindings.add(bObj);
+                                        }
+                                    } else {
+                                        BaseOffset fieldLoad = resolveLoadBaseOffset(argVn, origToCanon, new HashSet<>());
+                                        if (fieldLoad != null && fieldLoad.offset >= 0L && fieldLoad.offset <= 0x100000L) {
+                                            String bkey = fnAddr + "|" + calleeHex + "|field_load|" + fieldLoad.base + "|" + fieldLoad.offset + "|" + dstParam;
+                                            if (seenBindings.add(bkey)) {
+                                                JsonObject bObj = new JsonObject();
+                                                bObj.addProperty("caller", fnAddr);
+                                                bObj.addProperty("callee", calleeHex);
+                                                bObj.addProperty("src_var", "");
+                                                bObj.addProperty("dst_param", dstParam);
+                                                bObj.addProperty("kind", "field_load");
+                                                bObj.addProperty("src_base", fieldLoad.base);
+                                                bObj.addProperty("src_off", fieldLoad.offset);
+                                                callerBindings.add(bObj);
+                                            }
+                                        } else {
+                                            BaseOffset subObj = resolveBaseOffset(argVn, origToCanon, new HashSet<>());
+                                            if (subObj != null && subObj.offset > 0L && subObj.offset <= 0x100000L) {
+                                                String bkey = fnAddr + "|" + calleeHex + "|subobject_addr|" + subObj.base + "|" + subObj.offset + "|" + dstParam;
+                                                if (seenBindings.add(bkey)) {
+                                                    JsonObject bObj = new JsonObject();
+                                                    bObj.addProperty("caller", fnAddr);
+                                                    bObj.addProperty("callee", calleeHex);
+                                                    bObj.addProperty("src_var", "");
+                                                    bObj.addProperty("dst_param", dstParam);
+                                                    bObj.addProperty("kind", "subobject_addr");
+                                                    bObj.addProperty("src_base", subObj.base);
+                                                    bObj.addProperty("src_off", subObj.offset);
+                                                    callerBindings.add(bObj);
+                                                }
+                                            }
                                         }
                                     }
                                 }
@@ -593,6 +642,24 @@ public class TypePatchExtract extends GhidraScript {
             && def.getInput(1).isConstant()
             && def.getInput(1).getOffset() == 0L) {
             return resolveExactVar(def.getInput(0), origToCanon, seen);
+        }
+        return null;
+    }
+
+    private BaseOffset resolveLoadBaseOffset(Varnode vn, Map<String, String> origToCanon, Set<Varnode> seen) {
+        if (vn == null || !seen.add(vn)) {
+            return null;
+        }
+        PcodeOp def = vn.getDef();
+        if (def == null) {
+            return null;
+        }
+        int op = def.getOpcode();
+        if (op == PcodeOp.COPY || op == PcodeOp.CAST) {
+            return resolveLoadBaseOffset(def.getInput(0), origToCanon, seen);
+        }
+        if (op == PcodeOp.LOAD && def.getNumInputs() >= 2) {
+            return resolveBaseOffset(def.getInput(1), origToCanon, new HashSet<>());
         }
         return null;
     }

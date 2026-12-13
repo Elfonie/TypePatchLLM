@@ -25,10 +25,12 @@ from serving.schema import (
     ONE_SHOT_ASSISTANT,
     ONE_SHOT_USER,
     SYSTEM_PROMPT,
+    SYSTEM_PROMPT_V2,
     FunctionInput,
     TypePatchOutput,
     auto_struct_name,
     build_dynamic_json_schema,
+    extract_field_evidence_tags,
     format_function_prompt,
     has_semantic_clues,
     validate_patch,
@@ -40,6 +42,8 @@ CORPUS_BUILD_DIR = REPO_ROOT / "tools" / "corpus_build"
 BENCHMARK_DIRS = (
     REPO_ROOT / "benchmarks" / "heldout_o2_cpp_200",
     REPO_ROOT / "benchmarks" / "ghidra_full_suite",
+    REPO_ROOT / "benchmarks" / "mips32_suite",
+    REPO_ROOT / "benchmarks" / "embedded_suite",
 )
 BENCHMARK_DIR = BENCHMARK_DIRS[0]
 DEFAULT_OUT_DIR = REPO_ROOT / "tools" / "sft_dataset"
@@ -72,7 +76,7 @@ FORBIDDEN_TRAIN_SUBSTRS = (
     "pulldown_cmark",
     "miniz_oxide",
 )
-C_LANG_REPOS = {"sqlite3", "cjson", "zlib", "zstd"}
+C_LANG_REPOS = {"sqlite3", "cjson", "zlib", "zstd", "libpng", "yyjson", "c-ares", "cares"}
 RUST_WRAPPER_RE = re.compile(
     r"^(?:enum2?\$|ref_mut\$|ref\$|ptr_mut\$|ptr_const\$|slice2?\$|dyn\$)<(.+)>$"
 )
@@ -84,55 +88,18 @@ COPY_ALIAS_RE = re.compile(r"\b(v\d+)\s*=\s*(?:\([^)]+\)\s*)*([pv]\d+)\s*;")
 SUBSTRUCT_ADDR_RE = re.compile(
     r"\b(v\d+)\s*=\s*(?:\([^)]+\)\s*)*(?:&\s*)?\(?\s*([pv]\d+)\s*\+\s*(0x[0-9a-fA-F]+|\d+)\s*\)?\s*;"
 )
-PTR_LOAD_WITH_ZERO_RE = re.compile(
-    r"\b([pv]\d+)\s*=\s*(?:\([^)]+\)\s*)*\*\([^)]+\*\)\s*\(?\s*([pv]\d+)(?:\s*\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)?"
-)
-DIRECT_DEREF_RE = re.compile(
-    r"(?:\*\s*\([^)]+\*\)\s*\(?\s*([pv]\d+)\b|\b([pv]\d+)\s*\[)"
-)
-DOUBLE_DEREF_RE = re.compile(
-    r"\*\s*(?:\([^)]+\*\)\s*)?\(\s*\*\([^)]+\*\)\s*\(\s*([pv]\d+)(?:\s*\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)"
-)
-PTR_API_ARG_RE = re.compile(
-    r"\b(?:free|PTR_free[A-Za-z0-9_]*|operator_delete|memcpy|memmove|memset|memcmp|"
-    r"strlen|strcmp|strncmp|strcpy|strncpy|strchr|strstr|fclose|fread|fwrite|"
-    r"realloc|qsort|bsearch|delete)\s*\([^;)]*\b([pv]\d+)\b"
-)
-PTR_API_FIELD_RE = re.compile(
-    r"\b(?:free|PTR_free[A-Za-z0-9_]*|operator_delete|memcpy|memmove|memset|memcmp|"
-    r"strlen|strcmp|strncmp|strcpy|strncpy|strchr|strstr|fclose|fread|fwrite|"
-    r"realloc|qsort|bsearch|delete)\s*\([^;)]*"
-    r"(?:\*\s*\([^)]+\*\)\s*\(?\s*([pv]\d+)(?:\s*\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)?"
-    r"|\*\s*([pv]\d+)\b|\b([pv]\d+)\s*\[\s*(0x[0-9a-fA-F]+|\d+)\s*\])"
-)
-VTABLE_BASE_CALL_RE = re.compile(
-    r"\(\*\*\(code\s*\*\*\)\s*(?:\*\([^)]+\*\)\s*)?\(?\s*([pv]\d+)\b"
-)
-VTABLE_RHS_RE = re.compile(
-    r"(?:vftable|vtable|_ZTV|PTR_FUN_|PTR_LAB_|&PTR_|code\s*\*\*|undefined\s*\*\*\*)"
-)
-VAR_DECL_PTR_RE = re.compile(
-    r"(?<![A-Za-z0-9_])([A-Za-z_][A-Za-z0-9_]*(?:\s+[A-Za-z_][A-Za-z0-9_]*)*)\s*(\*+)\s*([pv]\d+)\b"
-)
-BARE_DEREF_LOAD_RE = re.compile(r"\b([pv]\d+)\s*=\s*(?:\([^)]+\)\s*)*\*\s*([pv]\d+)\s*;")
-INDEX_DEREF_LOAD_RE = re.compile(
-    r"\b([pv]\d+)\s*=\s*(?:\([^)]+\)\s*)*([pv]\d+)\s*\[\s*(0x[0-9a-fA-F]+|\d+)\s*\]\s*;"
-)
-DIRECT_STORE_FIELD_RE = re.compile(
-    r"(?:\*\s*\([^)]+\*\)\s*\(?\s*([pv]\d+)(?:\s*\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)?"
-    r"|\*\s*([pv]\d+)|\b([pv]\d+)\s*\[\s*(0x[0-9a-fA-F]+|\d+)\s*\])\s*=\s*([^;]+);"
-)
-ADDR_CMP_FIELD_RE = re.compile(
-    r"(?:\*\s*\([^)]+\*\)\s*\(?\s*([pv]\d+)(?:\s*\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)?"
-    r"|\*\s*([pv]\d+)|\b([pv]\d+)\s*\[\s*(0x[0-9a-fA-F]+|\d+)\s*\])\s*[!=]=\s*([^;)\n]+)"
-)
-PAREN_DOUBLE_DEREF_RE = re.compile(
-    r"\(\s*\*\s*\([^)]+\*\)\s*\(\s*([pv]\d+)(?:\s*\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)\s*\)\s*\["
-    r"|\(\s*\*([pv]\d+)\s*\)\s*\["
-    r"|\b([pv]\d+)\s*\[\s*(0x[0-9a-fA-F]+|\d+)\s*\]\s*\["
-)
-INLINE_PTR_ADDR_RHS_RE = re.compile(
-    r'(?:"[^"]*"|&\s*[A-Za-z_][A-Za-z0-9_]*|\b(?:malloc|calloc|realloc|operator_new|new|PTR_[A-Za-z0-9_]+)\b)'
+
+VTBL_OBSERVABLE_TAGS = frozenset({"vtbl_call", "vtbl_store"})
+PTR_OBSERVABLE_TAGS = frozenset(
+    {
+        "deref",
+        "ptr_api",
+        "addr_store",
+        "addr_cmp",
+        "ptr_ret",
+        "null_cmp",
+        "ptr_type",
+    }
 )
 
 
@@ -193,269 +160,24 @@ def _has_name_evidence(fn: FunctionInput, gt_name: str) -> bool:
     return bool(clues & name_tokens)
 
 
-def _parse_int_lit(raw: str | None) -> int:
-    if not raw:
-        return 0
-    s = raw.strip().lower()
-    return int(s, 16) if s.startswith("0x") else int(s, 10)
-
-
-def _parse_ghidra_var_types(code: str, ptr_bytes: int) -> tuple[set[str], dict[str, int]]:
-    """Return (ptr_typed_vars, elem_byte_stride) inferred from Ghidra parameter/local decls."""
-    ptr_vars: set[str] = set()
-    strides: dict[str, int] = {}
-    stride_map = {
-        "u64": 8,
-        "i64": 8,
-        "longlong": 8,
-        "ulonglong": 8,
-        "long long": 8,
-        "unsigned long long": 8,
-        "uint64_t": 8,
-        "int64_t": 8,
-        "f64": 8,
-        "double": 8,
-        "undefined8": 8,
-        "qword": 8,
-        "size_t": ptr_bytes,
-        "ssize_t": ptr_bytes,
-        "long": ptr_bytes,
-        "ulong": ptr_bytes,
-        "u32": 4,
-        "i32": 4,
-        "int": 4,
-        "uint": 4,
-        "uint32_t": 4,
-        "int32_t": 4,
-        "f32": 4,
-        "float": 4,
-        "undefined4": 4,
-        "dword": 4,
-        "u16": 2,
-        "i16": 2,
-        "short": 2,
-        "ushort": 2,
-        "uint16_t": 2,
-        "int16_t": 2,
-        "undefined2": 2,
-        "word": 2,
-        "u8": 1,
-        "i8": 1,
-        "char": 1,
-        "uchar": 1,
-        "uint8_t": 1,
-        "int8_t": 1,
-        "void": 1,
-        "code": 1,
-        "undefined": 1,
-        "undefined1": 1,
-        "byte": 1,
-    }
-    # Scan only header signature + leading local declarations (avoid cast expressions inside body).
-    header_chunk = code.split("{", 1)[0]
-    body_prefix = code.split("{", 1)[1][:1500] if "{" in code else ""
-    decl_lines = [header_chunk]
-    for ln in body_prefix.splitlines():
-        st = ln.strip()
-        if (
-            st
-            and ("=" in st or "(" in st or st.startswith(("if", "while", "for", "return")))
-            and not re.match(r"^[A-Za-z_][A-Za-z0-9_\s\*]+;\s*$", st)
-        ):
-            break
-        decl_lines.append(ln)
-    for m in VAR_DECL_PTR_RE.finditer("\n".join(decl_lines)):
-        base_ty, stars, var_id = m.group(1).strip().lower(), m.group(2), m.group(3)
-        if base_ty in {"return", "sizeof", "else", "case"}:
-            continue
-        ptr_vars.add(var_id)
-        if len(stars) >= 2:
-            strides[var_id] = ptr_bytes
-        elif base_ty in stride_map:
-            strides[var_id] = stride_map[base_ty]
-    return ptr_vars, strides
-
-
-def _scale_offset_candidates(
-    base: str, raw_off: str | None, strides: dict[str, int]
-) -> list[int]:
-    val = _parse_int_lit(raw_off)
-    out = [val]
-    st = strides.get(base, 1)
-    if st > 1 and val > 0:
-        out.append(val * st)
-    return out
-
-
 def compute_field_observability(fn: FunctionInput) -> dict[tuple[str, int], dict[str, bool]]:
-    """Compute per-field observability flags strictly from static function evidence."""
-    ptr_bytes = max(1, int(fn.bitness or 64) // 8)
-    ptr_typed_vars, var_strides = _parse_ghidra_var_types(fn.code, ptr_bytes)
-    first_line = fn.code.strip().splitlines()[0] if fn.code.strip() else ""
-    fn_returns_ptr = "*" in first_line.split("(", 1)[0]
-
-    ptr_var_links: dict[tuple[str, int], set[str]] = defaultdict(set)
-    for (src_base, off_int), dst_var in _extract_ptr_var_links(fn).items():
-        ptr_var_links[(src_base, off_int)].add(dst_var)
-        st = var_strides.get(src_base, 1)
-        if st > 1 and off_int > 0:
-            ptr_var_links[(src_base, off_int * st)].add(dst_var)
-    for m in PTR_LOAD_WITH_ZERO_RE.finditer(fn.code):
-        dst_var, src_base, raw_off = m.group(1), m.group(2), m.group(3)
-        for off_cand in _scale_offset_candidates(src_base, raw_off, var_strides):
-            ptr_var_links[(src_base, off_cand)].add(dst_var)
-    for m in BARE_DEREF_LOAD_RE.finditer(fn.code):
-        ptr_var_links[(m.group(2), 0)].add(m.group(1))
-    for m in INDEX_DEREF_LOAD_RE.finditer(fn.code):
-        dst_var, src_base, raw_k = m.group(1), m.group(2), m.group(3)
-        st = var_strides.get(src_base, ptr_bytes)
-        ptr_var_links[(src_base, _parse_int_lit(raw_k) * st)].add(dst_var)
-
-    deref_vars: set[str] = {acc.base for acc in fn.accesses}
-    for m in DIRECT_DEREF_RE.finditer(fn.code):
-        v = m.group(1) or m.group(2)
-        if v:
-            deref_vars.add(v)
-    for m in PTR_API_ARG_RE.finditer(fn.code):
-        deref_vars.add(m.group(1))
-    if fn_returns_ptr:
-        for rm in re.finditer(r"\breturn\s+(?:\([^)]+\)\s*)*([pv]\d+)\s*;", fn.code):
-            if rm.group(1) in ptr_typed_vars:
-                deref_vars.add(rm.group(1))
-
-    inline_double_derefs: set[tuple[str, int]] = set()
-    for m in DOUBLE_DEREF_RE.finditer(fn.code):
-        for off_cand in _scale_offset_candidates(m.group(1), m.group(2), var_strides):
-            inline_double_derefs.add((m.group(1), off_cand))
-    for m in PAREN_DOUBLE_DEREF_RE.finditer(fn.code):
-        if m.group(1):
-            for off_cand in _scale_offset_candidates(m.group(1), m.group(2), var_strides):
-                inline_double_derefs.add((m.group(1), off_cand))
-        elif m.group(3):
-            inline_double_derefs.add((m.group(3), 0))
-        elif m.group(4):
-            st = var_strides.get(m.group(4), ptr_bytes)
-            inline_double_derefs.add((m.group(4), _parse_int_lit(m.group(5)) * st))
-
-    for m in PTR_API_FIELD_RE.finditer(fn.code):
-        if m.group(1):
-            for off_cand in _scale_offset_candidates(m.group(1), m.group(2), var_strides):
-                inline_double_derefs.add((m.group(1), off_cand))
-        elif m.group(3):
-            inline_double_derefs.add((m.group(3), 0))
-        elif m.group(4):
-            st = var_strides.get(m.group(4), ptr_bytes)
-            inline_double_derefs.add((m.group(4), _parse_int_lit(m.group(5)) * st))
-
-    vtable_writes: set[str] = set()
-    direct_ptr_fields: set[tuple[str, int]] = set()
-    for m in DIRECT_STORE_FIELD_RE.finditer(fn.code):
-        rhs = m.group(6).strip()
-        if m.group(1):
-            base = m.group(1)
-            offs = _scale_offset_candidates(base, m.group(2), var_strides)
-        elif m.group(3):
-            base = m.group(3)
-            offs = [0]
-        else:
-            base = m.group(4)
-            offs = [_parse_int_lit(m.group(5)) * var_strides.get(base, ptr_bytes)]
-
-        if 0 in offs and VTABLE_RHS_RE.search(rhs):
-            vtable_writes.add(base)
-            direct_ptr_fields.add((base, 0))
-        rhs_no_zero_cast = re.fullmatch(r"(?:\([^)]+\)\s*)*(?:0x0+|0|NULL)", rhs, re.IGNORECASE)
-        if not rhs_no_zero_cast and (
-            INLINE_PTR_ADDR_RHS_RE.search(rhs)
-            or (
-                re.fullmatch(r"(?:\([^)]+\)\s*)*([pv]\d+)", rhs)
-                and re.fullmatch(r"(?:\([^)]+\)\s*)*([pv]\d+)", rhs).group(1) in ptr_typed_vars
-            )
-        ):
-            for off_cand in offs:
-                direct_ptr_fields.add((base, off_cand))
-
-    for m in ADDR_CMP_FIELD_RE.finditer(fn.code):
-        rhs = m.group(6).strip()
-        if not (
-            re.search(r"\b[pv]\d+\s*[+-]", rhs)
-            or re.search(r"(?:&\s*[A-Za-z_]|\"[^\"]*\")", rhs)
-            or (
-                re.fullmatch(r"(?:\([^)]+\)\s*)*([pv]\d+)", rhs)
-                and re.fullmatch(r"(?:\([^)]+\)\s*)*([pv]\d+)", rhs).group(1) in ptr_typed_vars
-            )
-        ):
-            continue
-        if m.group(1):
-            for off_cand in _scale_offset_candidates(m.group(1), m.group(2), var_strides):
-                direct_ptr_fields.add((m.group(1), off_cand))
-        elif m.group(3):
-            direct_ptr_fields.add((m.group(3), 0))
-        elif m.group(4):
-            st = var_strides.get(m.group(4), ptr_bytes)
-            direct_ptr_fields.add((m.group(4), _parse_int_lit(m.group(5)) * st))
-
-    vtable_bases: set[str] = {
-        m.group(1) for m in VTABLE_BASE_CALL_RE.finditer(fn.code)
-    } | vtable_writes
+    """Compute per-field observability flags strictly from shared static evidence tags."""
+    tags_map = extract_field_evidence_tags(fn)
     clue_bearing = has_semantic_clues(fn)
-
     obs_map: dict[tuple[str, int], dict[str, bool]] = {}
     for acc in fn.accesses:
         key = (acc.base, acc.offset)
-        raw_low = acc.raw_type.strip().lower()
-        is_ptr_raw = acc.size == ptr_bytes and (raw_low == "ptr" or "*" in raw_low)
-        has_vtbl = bool(
-            acc.offset == 0
-            and acc.size == ptr_bytes
-            and (
-                acc.base in vtable_writes
-                or (
-                    "vtable_slot_call" in fn.flags
-                    and (
-                        acc.base in vtable_bases
-                        or not vtable_bases
-                        and (not fn.params or acc.base == fn.params[0])
-                    )
-                )
-            )
-        )
-        linked_dsts = ptr_var_links.get(key, set())
-        has_deref = bool(
-            has_vtbl
-            or is_ptr_raw
-            or (
-                acc.size == ptr_bytes
-                and (
-                    key in inline_double_derefs
-                    or key in direct_ptr_fields
-                    or any(dst in deref_vars for dst in linked_dsts)
-                )
-            )
-        )
-        has_float = raw_low in {"f32", "f64", "float", "double"}
-        if not has_float:
-            off_hex = f"0x{acc.offset:x}"
-            off_pat = rf"(?:{re.escape(off_hex)}|{acc.offset})"
-            if acc.offset == 0:
-                flt_re = re.compile(
-                    rf"\*\(\s*(?:f32|f64|float|double)\s*\*\)\s*(?:\(\s*{re.escape(acc.base)}"
-                    rf"(?:\s*\+\s*(?:0x0+|0))?\s*\)|{re.escape(acc.base)}\b(?!\s*[+-]))"
-                )
-            else:
-                flt_re = re.compile(
-                    rf"\*\(\s*(?:f32|f64|float|double)\s*\*\)\s*\(\s*{re.escape(acc.base)}\s*\+\s*{off_pat}\s*\)"
-                )
-            has_float = bool(flt_re.search(fn.code))
-
+        tags_set = set(tags_map.get(key, ()))
+        has_vtbl = bool(tags_set & VTBL_OBSERVABLE_TAGS)
+        has_deref = bool(has_vtbl or (tags_set & PTR_OBSERVABLE_TAGS))
+        has_float = "float_op" in tags_set
         prev = obs_map.get(key)
-        flags = {
+        obs_map[key] = {
             "has_deref_chain": has_deref or (prev["has_deref_chain"] if prev else False),
             "has_vtable_call": has_vtbl or (prev["has_vtable_call"] if prev else False),
             "has_float_op": has_float or (prev["has_float_op"] if prev else False),
             "has_string_or_api_clue": clue_bearing,
         }
-        obs_map[key] = flags
     return obs_map
 
 
@@ -761,6 +483,10 @@ def synthesize_function_target(
             default_cc = "__aapcs64"
         elif abi == "eabi":
             default_cc = "__aapcs"
+        elif abi == "o32":
+            default_cc = "__o32"
+        elif abi == "n64":
+            default_cc = "__n64"
         else:
             default_cc = "__sysv"
 
@@ -935,6 +661,7 @@ def build_sft_dataset(
     min_msvc_ratio: float = 0.50,
     max_repo_ratio: float = 0.25,
     seed: int = 42,
+    include_hints: bool = False,
 ) -> dict[str, Any]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1018,7 +745,7 @@ def build_sft_dataset(
                 drop_reasons["synthesis_or_gate_reject"] += 1
                 continue
 
-            prompt = format_function_prompt(fn)
+            prompt = format_function_prompt(fn, include_hints=include_hints)
             target_json = json.dumps(target, separators=(",", ":"))
             if len(prompt) + len(target_json) > max_total_chars:
                 drop_reasons["over_char_budget"] += 1
@@ -1086,17 +813,22 @@ def build_sft_dataset(
     prompts_path = out_dir / "prompts.json"
     train_path.write_text("\n".join(json.dumps(r) for r in train_records) + "\n", encoding="utf-8")
     val_path.write_text("\n".join(json.dumps(r) for r in val_records) + "\n", encoding="utf-8")
-    prompts_path.write_text(
-        json.dumps(
-            {
-                "SYSTEM_PROMPT": SYSTEM_PROMPT,
-                "ONE_SHOT_USER": ONE_SHOT_USER,
-                "ONE_SHOT_ASSISTANT": ONE_SHOT_ASSISTANT,
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    prompts_payload: dict[str, Any]
+    if include_hints:
+        prompts_payload = {
+            "PROMPT_VERSION": "v2",
+            "SYSTEM_PROMPT": SYSTEM_PROMPT_V2,
+            "ONE_SHOT_USER": None,
+            "ONE_SHOT_ASSISTANT": None,
+        }
+    else:
+        prompts_payload = {
+            "PROMPT_VERSION": "v1",
+            "SYSTEM_PROMPT": SYSTEM_PROMPT,
+            "ONE_SHOT_USER": ONE_SHOT_USER,
+            "ONE_SHOT_ASSISTANT": ONE_SHOT_ASSISTANT,
+        }
+    prompts_path.write_text(json.dumps(prompts_payload, indent=2), encoding="utf-8")
 
     # Write val_calib_bench covering all available pugixml splits (ELF + MSVC PE).
     val_bench_dir = out_dir / "val_calib_bench"
@@ -1200,6 +932,9 @@ def main() -> int:
     parser.add_argument("--min-msvc-ratio", type=float, default=0.50)
     parser.add_argument("--max-repo-ratio", type=float, default=0.25)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--include-hints", action="store_true", help="Emit v2 [tags] + 0-shot prompts"
+    )
     args = parser.parse_args()
     stats = build_sft_dataset(
         manifest_path=args.manifest,
@@ -1210,6 +945,7 @@ def main() -> int:
         min_msvc_ratio=args.min_msvc_ratio,
         max_repo_ratio=args.max_repo_ratio,
         seed=args.seed,
+        include_hints=args.include_hints,
     )
     print(json.dumps(stats, indent=2))
     return 0

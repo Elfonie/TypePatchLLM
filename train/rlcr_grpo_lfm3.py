@@ -71,14 +71,15 @@ def strip_think_prefix(text: str) -> str:
     return THINK_BLOCK_RE.sub("", text).strip()
 
 
-def build_chat_prompt_text(tokenizer: Any, prompt: str, prompts_cfg: dict[str, str]) -> str:
-    """Format canonical 1-shot TypePatch chat prompt for LFM3."""
-    msgs = [
-        {"role": "system", "content": prompts_cfg["SYSTEM_PROMPT"]},
-        {"role": "user", "content": prompts_cfg["ONE_SHOT_USER"]},
-        {"role": "assistant", "content": prompts_cfg["ONE_SHOT_ASSISTANT"]},
-        {"role": "user", "content": prompt},
-    ]
+def build_chat_prompt_text(tokenizer: Any, prompt: str, prompts_cfg: dict[str, Any]) -> str:
+    """Format canonical 0-shot or 1-shot TypePatch chat prompt for LFM3."""
+    msgs: list[dict[str, str]] = [{"role": "system", "content": prompts_cfg["SYSTEM_PROMPT"]}]
+    one_u = prompts_cfg.get("ONE_SHOT_USER")
+    one_a = prompts_cfg.get("ONE_SHOT_ASSISTANT")
+    if one_u and one_a:
+        msgs.append({"role": "user", "content": str(one_u)})
+        msgs.append({"role": "assistant", "content": str(one_a)})
+    msgs.append({"role": "user", "content": prompt})
     try:
         return str(
             tokenizer.apply_chat_template(
@@ -648,10 +649,11 @@ def _run_smoke_test(args: argparse.Namespace) -> int:
         r_correct=1.0,
         r_honest_abstain=0.20,
         r_conservative_abstain=-0.25,
-        r_wrong_specific=-1.5,
+        r_wrong_specific=args.r_wrong_specific,
         r_invalid_patch=-2.0,
         brier_lambda=0.5,
         sig_weight=0.25,
+        r_correct_ptr_vtbl=args.r_correct_ptr_vtbl,
     )
 
     sample = val_recs[: min(8, len(val_recs))]
@@ -804,10 +806,11 @@ def _run_training(args: argparse.Namespace) -> int:
         r_correct=1.0,
         r_honest_abstain=0.20,
         r_conservative_abstain=-0.25,
-        r_wrong_specific=-1.5,
+        r_wrong_specific=args.r_wrong_specific,
         r_invalid_patch=-2.0,
         brier_lambda=0.5,
         sig_weight=0.25,
+        r_correct_ptr_vtbl=args.r_correct_ptr_vtbl,
     )
 
     val_sample_prompts = [
@@ -836,77 +839,83 @@ def _run_training(args: argparse.Namespace) -> int:
     # =========================================================================
     # Stage A: Corrective SFT Warmup on newly observable ptr/vtbl + multi-arch
     # =========================================================================
-    sft_ds = SftJsonlDataset(warmup_recs, tokenizer, prompts_cfg, max_len=2560, verify_mask=True)
-    micro_bs = 8 if vram_gb >= 70.0 else 4
-    grad_accum = max(1, 32 // micro_bs)
-    sampler = LengthGroupedBatchSampler(sft_ds.lengths, batch_size=micro_bs, seed=42)
-    loader = DataLoader(sft_ds, batch_sampler=sampler, collate_fn=make_collate_fn(pad_id))
+    if args.stage_a_epochs > 0:
+        sft_ds = SftJsonlDataset(
+            warmup_recs, tokenizer, prompts_cfg, max_len=2560, verify_mask=True
+        )
+        micro_bs = 8 if vram_gb >= 70.0 else 4
+        grad_accum = max(1, 32 // micro_bs)
+        sampler = LengthGroupedBatchSampler(sft_ds.lengths, batch_size=micro_bs, seed=42)
+        loader = DataLoader(sft_ds, batch_sampler=sampler, collate_fn=make_collate_fn(pad_id))
 
-    opt_a = torch.optim.AdamW(
-        model.parameters(), lr=args.stage_a_lr, betas=(0.9, 0.95), weight_decay=0.01
-    )
-    total_a_steps = max(1, (len(loader) + grad_accum - 1) // grad_accum) * args.stage_a_epochs
-    warmup_a_steps = max(1, int(0.10 * total_a_steps))
+        opt_a = torch.optim.AdamW(
+            model.parameters(), lr=args.stage_a_lr, betas=(0.9, 0.95), weight_decay=0.01
+        )
+        total_a_steps = max(1, (len(loader) + grad_accum - 1) // grad_accum) * args.stage_a_epochs
+        warmup_a_steps = max(1, int(0.10 * total_a_steps))
 
-    def _lr_a(step: int) -> float:
-        if step < warmup_a_steps:
-            return (step + 1) / warmup_a_steps
-        prog = (step - warmup_a_steps) / max(1, total_a_steps - warmup_a_steps)
-        return 0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * min(1.0, prog)))
+        def _lr_a(step: int) -> float:
+            if step < warmup_a_steps:
+                return (step + 1) / warmup_a_steps
+            prog = (step - warmup_a_steps) / max(1, total_a_steps - warmup_a_steps)
+            return 0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * min(1.0, prog)))
 
-    sched_a = torch.optim.lr_scheduler.LambdaLR(opt_a, _lr_a)
-    print(
-        f"[rlcr_grpo] Stage A start: epochs={args.stage_a_epochs}, total_steps={total_a_steps}, "
-        f"lr={args.stage_a_lr}, micro_bs={micro_bs}, grad_accum={grad_accum}",
-        flush=True,
-    )
-    step_a = 0
-    for ep in range(args.stage_a_epochs):
-        sampler.set_epoch(ep)
-        model.train()
-        opt_a.zero_grad(set_to_none=True)
-        run_loss = 0.0
-        for b_idx, batch in enumerate(loader):
-            batch_gpu = {k: v.to(device, non_blocking=True) for k, v in batch.items()}
-            with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-                raw_l = compute_masked_ce_loss(model, batch_gpu)
-                loss = raw_l / grad_accum
-            loss.backward()
-            run_loss += float(raw_l.item())
-            if (b_idx + 1) % grad_accum == 0 or (b_idx + 1) == len(loader):
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-                opt_a.step()
-                sched_a.step()
-                opt_a.zero_grad(set_to_none=True)
-                step_a += 1
-                if step_a % 50 == 0 or step_a == total_a_steps:
-                    print(
-                        f"[rlcr_grpo] StageA step={step_a}/{total_a_steps} "
-                        f"avg_ce={run_loss / max(1, b_idx + 1):.4f}",
-                        flush=True,
-                    )
+        sched_a = torch.optim.lr_scheduler.LambdaLR(opt_a, _lr_a)
+        print(
+            f"[rlcr_grpo] Stage A start: epochs={args.stage_a_epochs}, "
+            f"total_steps={total_a_steps}, lr={args.stage_a_lr}, "
+            f"micro_bs={micro_bs}, grad_accum={grad_accum}",
+            flush=True,
+        )
+        step_a = 0
+        for ep in range(args.stage_a_epochs):
+            sampler.set_epoch(ep)
+            model.train()
+            opt_a.zero_grad(set_to_none=True)
+            run_loss = 0.0
+            for b_idx, batch in enumerate(loader):
+                batch_gpu = {k: v.to(device, non_blocking=True) for k, v in batch.items()}
+                with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                    raw_l = compute_masked_ce_loss(model, batch_gpu)
+                    loss = raw_l / grad_accum
+                loss.backward()
+                run_loss += float(raw_l.item())
+                if (b_idx + 1) % grad_accum == 0 or (b_idx + 1) == len(loader):
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                    opt_a.step()
+                    sched_a.step()
+                    opt_a.zero_grad(set_to_none=True)
+                    step_a += 1
+                    if step_a % 50 == 0 or step_a == total_a_steps:
+                        print(
+                            f"[rlcr_grpo] StageA step={step_a}/{total_a_steps} "
+                            f"avg_ce={run_loss / max(1, b_idx + 1):.4f}",
+                            flush=True,
+                        )
 
-    del opt_a, sched_a
-    torch.cuda.empty_cache()
+        del opt_a, sched_a
+        torch.cuda.empty_cache()
 
-    stage_a_val = _evaluate_val(
-        model,
-        tokenizer,
-        val_recs,
-        prompts_cfg,
-        reward_cfg,
-        batch_size=eval_bs,
-        max_new_tokens=args.max_new_tokens,
-        device=device,
-        tag="post_stage_a",
-    )
-    val_history.append({"tag": "post_stage_a", **stage_a_val})
-    pa_pass, pa_score = selection_objective(stage_a_val)
-    if (pa_pass and not best_passes) or (pa_pass == best_passes and pa_score > best_score):
-        best_passes, best_score = pa_pass, pa_score
-        best_tag = "post_stage_a"
-        best_val_metrics = stage_a_val
-        best_cpu_state = _snapshot_cpu_state(model)
+        stage_a_val = _evaluate_val(
+            model,
+            tokenizer,
+            val_recs,
+            prompts_cfg,
+            reward_cfg,
+            batch_size=eval_bs,
+            max_new_tokens=args.max_new_tokens,
+            device=device,
+            tag="post_stage_a",
+        )
+        val_history.append({"tag": "post_stage_a", **stage_a_val})
+        pa_pass, pa_score = selection_objective(stage_a_val)
+        if (pa_pass and not best_passes) or (pa_pass == best_passes and pa_score > best_score):
+            best_passes, best_score = pa_pass, pa_score
+            best_tag = "post_stage_a"
+            best_val_metrics = stage_a_val
+            best_cpu_state = _snapshot_cpu_state(model)
+    else:
+        print("[rlcr_grpo] Skipping Stage A SFT warmup (stage_a_epochs=0).", flush=True)
 
     # =========================================================================
     # Stage B: RLCR / GRPO with frozen Stage-A reference & SFT format anchor
@@ -1187,6 +1196,8 @@ def main() -> int:
     parser.add_argument("--max-new-tokens", type=int, default=512)
     parser.add_argument("--eval-every", type=int, default=40)
     parser.add_argument("--max-mins", type=float, default=180.0)
+    parser.add_argument("--r-correct-ptr-vtbl", type=float, default=None)
+    parser.add_argument("--r-wrong-specific", type=float, default=-1.5)
     parser.add_argument("--smoke-test", action="store_true")
     args = parser.parse_args()
 

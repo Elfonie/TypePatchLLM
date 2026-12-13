@@ -713,6 +713,8 @@ impl<'a> DwarfCtx<'a> {
             "msvc" => "__fastcall",
             "aapcs64" => "__aapcs64",
             "eabi" => "__aapcs",
+            "o32" => "__o32",
+            "n64" => "__n64",
             _ => "__sysv",
         }
         .to_string();
@@ -1020,6 +1022,12 @@ pub fn extract_elf_dwarf(binary_path: &str, data: &[u8]) -> Result<GroundTruthBi
         Architecture::Aarch64 => ("arm64", "aapcs64", 64u8),
         Architecture::Arm => ("arm32", "eabi", 32u8),
         Architecture::I386 => ("x86", "sysv", 32u8),
+        Architecture::Mips => ("mips32", "o32", 32u8),
+        Architecture::Mips64 => ("mips64", "n64", 64u8),
+        Architecture::PowerPc => ("ppc32", "sysv", 32u8),
+        Architecture::PowerPc64 => ("ppc64", "sysv", 64u8),
+        Architecture::Riscv32 => ("riscv32", "sysv", 32u8),
+        Architecture::Riscv64 => ("riscv64", "sysv", 64u8),
         other => anyhow::bail!("Unsupported ELF architecture: {other:?}"),
     };
     let ptr_bytes = (bitness / 8) as u64;

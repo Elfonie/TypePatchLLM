@@ -162,6 +162,54 @@ def _extract_ptr_var_links(fn: FunctionInput) -> dict[tuple[str, int], str]:
     return links
 
 
+_VTBL_ZERO_STORE_RE = re.compile(
+    r"(?:\*\s*\([^)]+\*\)\s*\(?\s*([pv]\d+)(?:\s*\+\s*(?:0x0+|0))?\s*\)?"
+    r"|\*\s*([pv]\d+)|\b([pv]\d+)\s*\[\s*(?:0x0+|0)\s*\])\s*=\s*([^;]+);"
+)
+_EXPLICIT_VTBL_SYM_RE = re.compile(
+    r"\b(PTR_(?:FUN|LAB)_[0-9A-Za-z_]+|_ZTV[0-9A-Za-z_]+|(?:[A-Za-z_][A-Za-z0-9_]*::)+v[f]?table)\b"
+)
+_DAT_SYM_RE = re.compile(r"\b(DAT_[0-9a-fA-F]{5,})\b")
+
+
+def _extract_vtable_symbols(fn: FunctionInput) -> dict[str, tuple[str, bool]]:
+    """Map base -> (vtable_symbol, is_explicit) when exactly 1 vtable symbol writes to +0x0."""
+    vtbl_aliases: dict[str, tuple[str, bool]] = {}
+    for m in re.finditer(r"\b([pv]\d+)\s*=\s*([^;]+);", fn.code):
+        rhs = m.group(2)
+        em = _EXPLICIT_VTBL_SYM_RE.search(rhs)
+        if em:
+            vtbl_aliases[m.group(1)] = (em.group(1), True)
+        else:
+            dm = _DAT_SYM_RE.search(rhs)
+            if dm:
+                vtbl_aliases[m.group(1)] = (dm.group(1), False)
+
+    found_by_base: dict[str, set[tuple[str, bool]]] = defaultdict(set)
+    for m in _VTBL_ZERO_STORE_RE.finditer(fn.code):
+        base = m.group(1) or m.group(2) or m.group(3)
+        if not base:
+            continue
+        rhs = m.group(4).strip()
+        em = _EXPLICIT_VTBL_SYM_RE.search(rhs)
+        if em:
+            found_by_base[base].add((em.group(1), True))
+            continue
+        dm = _DAT_SYM_RE.search(rhs)
+        if dm:
+            found_by_base[base].add((dm.group(1), False))
+            continue
+        vm = re.fullmatch(r"(?:\([^)]+\)\s*)*([pv]\d+)", rhs)
+        if vm and vm.group(1) in vtbl_aliases:
+            found_by_base[base].add(vtbl_aliases[vm.group(1)])
+
+    out: dict[str, tuple[str, bool]] = {}
+    for base, syms in found_by_base.items():
+        if len(syms) == 1:
+            out[base] = next(iter(syms))
+    return out
+
+
 def stitch_binary(
     functions: list[FunctionInput],
     results: dict[str, InferenceResult],
@@ -186,12 +234,14 @@ def stitch_binary(
     all_struct_obs: list[_StructObs] = []
     obs_by_var_node: dict[str, _StructObs] = {}
     var_links_by_fn: dict[str, dict[tuple[str, int], str]] = {}
+    vtbl_syms_by_fn: dict[str, dict[str, tuple[str, bool]]] = {}
 
     for fn in functions:
         res = results.get(fn.addr)
         if res is None:
             continue
         var_links_by_fn[fn.addr] = _extract_ptr_var_links(fn)
+        vtbl_syms_by_fn[fn.addr] = _extract_vtable_symbols(fn)
         patch = res.patch.model_copy(deep=True)
         if res.validation_errors:
             confidence = 0.0
@@ -229,30 +279,36 @@ def stitch_binary(
     cross_function_merges = 0
 
     # 1. Inter-procedural caller_bindings edges (static graph + Pass-2 extracted calls).
-    all_bindings: list[tuple[str, str, str, str]] = []
+    all_bindings: list[Any] = []
     for fn in functions:
-        for binding in fn.graph.caller_bindings:
-            all_bindings.append(
-                (binding.caller, binding.callee, binding.src_var, binding.dst_param)
-            )
-    for binding in extra_bindings or []:
-        all_bindings.append(
-            (binding.caller, binding.callee, binding.src_var, binding.dst_param)
+        all_bindings.extend(fn.graph.caller_bindings)
+    all_bindings.extend(extra_bindings or [])
+
+    def _rec_eligible(addr: str) -> bool:
+        rec = records.get(addr)
+        return not (
+            rec is not None and (rec.confidence < confidence_threshold or rec.validation_errors)
         )
 
-    for caller_addr, callee_addr, src_var, dst_param in all_bindings:
-        caller_rec = records.get(caller_addr)
-        callee_rec = records.get(callee_addr)
-        if caller_rec and (
-            caller_rec.confidence < confidence_threshold or caller_rec.validation_errors
-        ):
+    pcode_field_ptr_links: dict[tuple[str, str, int], str] = {}
+    for b in all_bindings:
+        caller_addr = b.caller
+        callee_addr = b.callee
+        if not _rec_eligible(caller_addr) or not _rec_eligible(callee_addr):
             continue
-        if callee_rec and (
-            callee_rec.confidence < confidence_threshold or callee_rec.validation_errors
-        ):
+        b_kind = getattr(b, "kind", "var") or "var"
+        if b_kind == "field_load":
+            src_base = getattr(b, "src_base", None)
+            src_off = getattr(b, "src_off", None)
+            if src_base is not None and src_off is not None:
+                n_callee = _var_node(callee_addr, b.dst_param)
+                if n_callee in obs_by_var_node or n_callee in uf.parent:
+                    pcode_field_ptr_links[(caller_addr, src_base, int(src_off))] = n_callee
             continue
-        n_src = _var_node(caller_addr, src_var)
-        n_dst = _var_node(callee_addr, dst_param)
+        if b_kind != "var" or not b.src_var:
+            continue
+        n_src = _var_node(caller_addr, b.src_var)
+        n_dst = _var_node(callee_addr, b.dst_param)
         if n_src in obs_by_var_node or n_dst in obs_by_var_node:
             _, merged = uf.union(n_src, n_dst)
             if merged:
@@ -284,6 +340,32 @@ def stitch_binary(
                     if merged:
                         cross_function_merges += 1
 
+    # 2b. Vtable-symbol merging across constructors, destructors, and virtual methods.
+    obs_by_vtbl_sym: dict[str, list[_StructObs]] = defaultdict(list)
+    for obs in all_struct_obs:
+        sym_entry = vtbl_syms_by_fn.get(obs.fn_addr, {}).get(obs.base)
+        if not sym_entry:
+            continue
+        sym, is_explicit = sym_entry
+        has_zero_vtbl = any(f.off == "0x0" and f.kind == "vtbl" for f in obs.fields)
+        if is_explicit or has_zero_vtbl:
+            obs_by_vtbl_sym[sym].append(obs)
+
+    vtable_merges = 0
+    for group in obs_by_vtbl_sym.values():
+        if len(group) < 2:
+            continue
+        anchor = group[0]
+        anchor_node = _var_node(anchor.fn_addr, anchor.base)
+        merged_fields = list(anchor.fields)
+        for other in group[1:]:
+            if _layouts_compatible(merged_fields, other.fields):
+                _, merged = uf.union(anchor_node, _var_node(other.fn_addr, other.base))
+                if merged:
+                    cross_function_merges += 1
+                    vtable_merges += 1
+                    merged_fields.extend(other.fields)
+
     # 3. Record pointer edges (LinkDref) per struct observation.
     # ptr_edges[var_node][off_int] -> target_node
     raw_ptr_edges: dict[str, dict[int, str]] = defaultdict(dict)
@@ -298,7 +380,7 @@ def stitch_binary(
                 continue
             target_node: str | None = (extra_ptr_links or {}).get(
                 (obs.fn_addr, obs.base, off_int)
-            )
+            ) or pcode_field_ptr_links.get((obs.fn_addr, obs.base, off_int))
             if (
                 target_node is not None
                 and target_node not in obs_by_var_node
@@ -576,6 +658,7 @@ def stitch_binary(
         "raw_struct_patches": len(all_struct_obs),
         "stitched_structs": len(stitched_structs),
         "cross_function_merges": cross_function_merges,
+        "vtable_merges": vtable_merges,
         "conflicts": all_conflicts,
     }
 

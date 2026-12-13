@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "typepatch"
-version = "1.0.0"
+version = "2.0.0"
 description = "Non-destructive neuro-symbolic struct & type recovery engine for stripped binaries"
 readme = "README.md"
 license = "MIT"

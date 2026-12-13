@@ -28,6 +28,7 @@ from serving.go_guard import (
     detect_rust_in_payload,
 )
 from serving.model_hub import (
+    DEFAULT_HF_REPO,
     download_v1_artifacts,
     find_best_gguf,
     find_calibration_file,
@@ -116,6 +117,8 @@ def _launch_local_llama(
         "4",
         "-fa",
         "on",
+        "--cache-reuse",
+        "256",
         "--jinja",
     ]
     print(
@@ -466,9 +469,9 @@ def main(argv: list[str] | None = None) -> int:
 
     p_download = sub.add_parser(
         "download",
-        help="Download TypePatch v1.0 GGUF + calibration JSON from Hugging Face into cache",
+        help="Download TypePatch v2.0 GGUF + calibration JSON from Hugging Face into cache",
     )
-    p_download.add_argument("--repo", default="Elfonie/typepatch-lfm3-1.7b-v1")
+    p_download.add_argument("--repo", default=DEFAULT_HF_REPO)
     p_download.add_argument("--out-dir", type=Path, default=None)
     p_download.add_argument("--force", action="store_true")
     p_download.add_argument("--gguf-only", action="store_true")

@@ -89,4 +89,4 @@ A binary sweep imports a copy into a temporary Ghidra project, applies the propo
 - **Missing Ghidra scripts.** Use this source checkout. The v1.0 wheel alone lacks the headless Java scripts. Check the client’s `GHIDRA_HOME` and JDK installation.
 - **No MCP support.** An agent with shell access can use the [CLI instructions](skills/typepatch/SKILL.md) instead.
 
-[Agent tool reference](skills/typepatch/SKILL.md) · [Results and limitations](benchmarks/RESULTS.md) · [Model downloads](https://huggingface.co/Elfonie/typepatch-lfm3-1.7b-v1)
+[Agent tool reference](skills/typepatch/SKILL.md) · [Results and limitations](benchmarks/RESULTS.md) · [Model downloads](https://huggingface.co/Elfonie/typepatch-lfm3-1.7b-v2)

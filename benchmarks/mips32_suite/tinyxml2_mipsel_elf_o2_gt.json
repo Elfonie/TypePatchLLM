@@ -1,0 +1,6748 @@
+{
+  "binary_path": "C:\\Users\\Firefly\\Documents\\TypePatchLLM\\tools\\bench_build\\full_suite\\tinyxml2_mipsel_elf_o2\\tinyxml2_mipsel_elf_o2_dbg",
+  "format": "elf",
+  "arch": "mips32",
+  "abi": "o32",
+  "bitness": 32,
+  "image_base": 65536,
+  "is_pie": false,
+  "structs": {
+    "_IO_FILE": {
+      "name": "_IO_FILE",
+      "size": 144,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flags"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "rpos"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "rend"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "close"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "wend"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "wpos"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "mustbezero_1"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "wbase"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "read"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "write"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "seek"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "buf"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "buf_size"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "_IO_FILE*",
+          "ptr_to": "_IO_FILE",
+          "arr": 1,
+          "name": "prev"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "_IO_FILE*",
+          "ptr_to": "_IO_FILE",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "fd"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "pipe_pid"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lockcount"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "mode"
+        },
+        {
+          "off": "0x4c",
+          "offset": 76,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lock"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lbf"
+        },
+        {
+          "off": "0x54",
+          "offset": 84,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "cookie"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "off"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "getln_buf"
+        },
+        {
+          "off": "0x64",
+          "offset": 100,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "mustbezero_2"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "shend"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "shlim"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "shcnt"
+        },
+        {
+          "off": "0x80",
+          "offset": 128,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "_IO_FILE*",
+          "ptr_to": "_IO_FILE",
+          "arr": 1,
+          "name": "prev_locked"
+        },
+        {
+          "off": "0x84",
+          "offset": 132,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "_IO_FILE*",
+          "ptr_to": "_IO_FILE",
+          "arr": 1,
+          "name": "next_locked"
+        },
+        {
+          "off": "0x88",
+          "offset": 136,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "__locale_struct*",
+          "ptr_to": "__locale_struct",
+          "arr": 1,
+          "name": "locale"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "flags"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "rpos"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "rend"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "close"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "wend"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "wpos"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "mustbezero_1"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "wbase"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "read"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "write"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "seek"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "buf"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "buf_size"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "_IO_FILE*",
+          "ptr_to": "_IO_FILE",
+          "arr": 1,
+          "name": "prev"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "_IO_FILE*",
+          "ptr_to": "_IO_FILE",
+          "arr": 1,
+          "name": "next"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "fd"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "pipe_pid"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lockcount"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "mode"
+        },
+        {
+          "off": "0x4c",
+          "offset": 76,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lock"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "lbf"
+        },
+        {
+          "off": "0x54",
+          "offset": 84,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "cookie"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "off"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "getln_buf"
+        },
+        {
+          "off": "0x64",
+          "offset": 100,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "mustbezero_2"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "uint8_t*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "shend"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "shlim"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 8,
+          "kind": "data",
+          "ty": "int64_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "shcnt"
+        },
+        {
+          "off": "0x80",
+          "offset": 128,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "_IO_FILE*",
+          "ptr_to": "_IO_FILE",
+          "arr": 1,
+          "name": "prev_locked"
+        },
+        {
+          "off": "0x84",
+          "offset": 132,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "_IO_FILE*",
+          "ptr_to": "_IO_FILE",
+          "arr": 1,
+          "name": "next_locked"
+        },
+        {
+          "off": "0x88",
+          "offset": 136,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "__locale_struct*",
+          "ptr_to": "__locale_struct",
+          "arr": 1,
+          "name": "locale"
+        }
+      ]
+    },
+    "__locale_map": {
+      "name": "__locale_map",
+      "size": 36,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "map"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "map_size"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 24,
+          "name": "name"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "__locale_map*",
+          "ptr_to": "__locale_map",
+          "arr": 1,
+          "name": "next"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "map"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "map_size"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 24,
+          "name": "name"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "__locale_map*",
+          "ptr_to": "__locale_map",
+          "arr": 1,
+          "name": "next"
+        }
+      ]
+    },
+    "__locale_struct": {
+      "name": "__locale_struct",
+      "size": 24,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "__locale_map*",
+          "ptr_to": "__locale_map",
+          "arr": 6,
+          "name": "cat"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "__locale_map*",
+          "ptr_to": "__locale_map",
+          "arr": 6,
+          "name": "cat"
+        }
+      ]
+    },
+    "tinyxml2::MemPool": {
+      "name": "tinyxml2::MemPool",
+      "size": 4,
+      "is_union": false,
+      "has_vtable": true,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<40U>": {
+      "name": "tinyxml2::MemPoolT<40U>",
+      "size": 76,
+      "is_union": false,
+      "has_vtable": true,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 52,
+          "kind": "struct",
+          "ty": "tinyxml2::DynArray<tinyxml2::MemPoolT<40U>::Block *, 10U>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "_root"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_currentAllocs"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nAllocs"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_maxAllocs"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nUntracked"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Block**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._mem"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Block*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Block",
+          "arr": 10,
+          "name": "_blockPtrs._pool"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._allocated"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._size"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "_root"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_currentAllocs"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nAllocs"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_maxAllocs"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nUntracked"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<40U>::Block": {
+      "name": "tinyxml2::MemPoolT<40U>::Block",
+      "size": 4080,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 40,
+          "kind": "struct",
+          "ty": "tinyxml2::MemPoolT<40U>::Item",
+          "ptr_to": null,
+          "arr": 102,
+          "name": "items"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[0].itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[0].next"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[1].itemData"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[1].next"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[2].itemData"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[2].next"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[3].itemData"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[3].next"
+        },
+        {
+          "off": "0xa0",
+          "offset": 160,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[4].itemData"
+        },
+        {
+          "off": "0xa0",
+          "offset": 160,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[4].next"
+        },
+        {
+          "off": "0xc8",
+          "offset": 200,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[5].itemData"
+        },
+        {
+          "off": "0xc8",
+          "offset": 200,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[5].next"
+        },
+        {
+          "off": "0xf0",
+          "offset": 240,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[6].itemData"
+        },
+        {
+          "off": "0xf0",
+          "offset": 240,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[6].next"
+        },
+        {
+          "off": "0x118",
+          "offset": 280,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[7].itemData"
+        },
+        {
+          "off": "0x118",
+          "offset": 280,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[7].next"
+        },
+        {
+          "off": "0x140",
+          "offset": 320,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[8].itemData"
+        },
+        {
+          "off": "0x140",
+          "offset": 320,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[8].next"
+        },
+        {
+          "off": "0x168",
+          "offset": 360,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[9].itemData"
+        },
+        {
+          "off": "0x168",
+          "offset": 360,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[9].next"
+        },
+        {
+          "off": "0x190",
+          "offset": 400,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[10].itemData"
+        },
+        {
+          "off": "0x190",
+          "offset": 400,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[10].next"
+        },
+        {
+          "off": "0x1b8",
+          "offset": 440,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[11].itemData"
+        },
+        {
+          "off": "0x1b8",
+          "offset": 440,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[11].next"
+        },
+        {
+          "off": "0x1e0",
+          "offset": 480,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[12].itemData"
+        },
+        {
+          "off": "0x1e0",
+          "offset": 480,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[12].next"
+        },
+        {
+          "off": "0x208",
+          "offset": 520,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[13].itemData"
+        },
+        {
+          "off": "0x208",
+          "offset": 520,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[13].next"
+        },
+        {
+          "off": "0x230",
+          "offset": 560,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[14].itemData"
+        },
+        {
+          "off": "0x230",
+          "offset": 560,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[14].next"
+        },
+        {
+          "off": "0x258",
+          "offset": 600,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "items[15].itemData"
+        },
+        {
+          "off": "0x258",
+          "offset": 600,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "items[15].next"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<40U>::Item": {
+      "name": "tinyxml2::MemPoolT<40U>::Item",
+      "size": 40,
+      "is_union": true,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "next"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 40,
+          "name": "itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "next"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<52U>": {
+      "name": "tinyxml2::MemPoolT<52U>",
+      "size": 76,
+      "is_union": false,
+      "has_vtable": true,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 52,
+          "kind": "struct",
+          "ty": "tinyxml2::DynArray<tinyxml2::MemPoolT<52U>::Block *, 10U>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "_root"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_currentAllocs"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nAllocs"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_maxAllocs"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nUntracked"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Block**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._mem"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Block*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Block",
+          "arr": 10,
+          "name": "_blockPtrs._pool"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._allocated"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._size"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "_root"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_currentAllocs"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nAllocs"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_maxAllocs"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nUntracked"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<52U>::Block": {
+      "name": "tinyxml2::MemPoolT<52U>::Block",
+      "size": 4056,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 52,
+          "kind": "struct",
+          "ty": "tinyxml2::MemPoolT<52U>::Item",
+          "ptr_to": null,
+          "arr": 78,
+          "name": "items"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[0].itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[0].next"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[1].itemData"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[1].next"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[2].itemData"
+        },
+        {
+          "off": "0x68",
+          "offset": 104,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[2].next"
+        },
+        {
+          "off": "0x9c",
+          "offset": 156,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[3].itemData"
+        },
+        {
+          "off": "0x9c",
+          "offset": 156,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[3].next"
+        },
+        {
+          "off": "0xd0",
+          "offset": 208,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[4].itemData"
+        },
+        {
+          "off": "0xd0",
+          "offset": 208,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[4].next"
+        },
+        {
+          "off": "0x104",
+          "offset": 260,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[5].itemData"
+        },
+        {
+          "off": "0x104",
+          "offset": 260,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[5].next"
+        },
+        {
+          "off": "0x138",
+          "offset": 312,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[6].itemData"
+        },
+        {
+          "off": "0x138",
+          "offset": 312,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[6].next"
+        },
+        {
+          "off": "0x16c",
+          "offset": 364,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[7].itemData"
+        },
+        {
+          "off": "0x16c",
+          "offset": 364,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[7].next"
+        },
+        {
+          "off": "0x1a0",
+          "offset": 416,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[8].itemData"
+        },
+        {
+          "off": "0x1a0",
+          "offset": 416,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[8].next"
+        },
+        {
+          "off": "0x1d4",
+          "offset": 468,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[9].itemData"
+        },
+        {
+          "off": "0x1d4",
+          "offset": 468,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[9].next"
+        },
+        {
+          "off": "0x208",
+          "offset": 520,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[10].itemData"
+        },
+        {
+          "off": "0x208",
+          "offset": 520,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[10].next"
+        },
+        {
+          "off": "0x23c",
+          "offset": 572,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[11].itemData"
+        },
+        {
+          "off": "0x23c",
+          "offset": 572,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[11].next"
+        },
+        {
+          "off": "0x270",
+          "offset": 624,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[12].itemData"
+        },
+        {
+          "off": "0x270",
+          "offset": 624,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[12].next"
+        },
+        {
+          "off": "0x2a4",
+          "offset": 676,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[13].itemData"
+        },
+        {
+          "off": "0x2a4",
+          "offset": 676,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[13].next"
+        },
+        {
+          "off": "0x2d8",
+          "offset": 728,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[14].itemData"
+        },
+        {
+          "off": "0x2d8",
+          "offset": 728,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[14].next"
+        },
+        {
+          "off": "0x30c",
+          "offset": 780,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "items[15].itemData"
+        },
+        {
+          "off": "0x30c",
+          "offset": 780,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "items[15].next"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<52U>::Item": {
+      "name": "tinyxml2::MemPoolT<52U>::Item",
+      "size": 52,
+      "is_union": true,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "next"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 52,
+          "name": "itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "next"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<56U>": {
+      "name": "tinyxml2::MemPoolT<56U>",
+      "size": 76,
+      "is_union": false,
+      "has_vtable": true,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 52,
+          "kind": "struct",
+          "ty": "tinyxml2::DynArray<tinyxml2::MemPoolT<56U>::Block *, 10U>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "_root"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_currentAllocs"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nAllocs"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_maxAllocs"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nUntracked"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Block**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._mem"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Block*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Block",
+          "arr": 10,
+          "name": "_blockPtrs._pool"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._allocated"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._size"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "_root"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_currentAllocs"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nAllocs"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_maxAllocs"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nUntracked"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<56U>::Block": {
+      "name": "tinyxml2::MemPoolT<56U>::Block",
+      "size": 4088,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 56,
+          "kind": "struct",
+          "ty": "tinyxml2::MemPoolT<56U>::Item",
+          "ptr_to": null,
+          "arr": 73,
+          "name": "items"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[0].itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[0].next"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[1].itemData"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[1].next"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[2].itemData"
+        },
+        {
+          "off": "0x70",
+          "offset": 112,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[2].next"
+        },
+        {
+          "off": "0xa8",
+          "offset": 168,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[3].itemData"
+        },
+        {
+          "off": "0xa8",
+          "offset": 168,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[3].next"
+        },
+        {
+          "off": "0xe0",
+          "offset": 224,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[4].itemData"
+        },
+        {
+          "off": "0xe0",
+          "offset": 224,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[4].next"
+        },
+        {
+          "off": "0x118",
+          "offset": 280,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[5].itemData"
+        },
+        {
+          "off": "0x118",
+          "offset": 280,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[5].next"
+        },
+        {
+          "off": "0x150",
+          "offset": 336,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[6].itemData"
+        },
+        {
+          "off": "0x150",
+          "offset": 336,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[6].next"
+        },
+        {
+          "off": "0x188",
+          "offset": 392,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[7].itemData"
+        },
+        {
+          "off": "0x188",
+          "offset": 392,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[7].next"
+        },
+        {
+          "off": "0x1c0",
+          "offset": 448,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[8].itemData"
+        },
+        {
+          "off": "0x1c0",
+          "offset": 448,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[8].next"
+        },
+        {
+          "off": "0x1f8",
+          "offset": 504,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[9].itemData"
+        },
+        {
+          "off": "0x1f8",
+          "offset": 504,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[9].next"
+        },
+        {
+          "off": "0x230",
+          "offset": 560,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[10].itemData"
+        },
+        {
+          "off": "0x230",
+          "offset": 560,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[10].next"
+        },
+        {
+          "off": "0x268",
+          "offset": 616,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[11].itemData"
+        },
+        {
+          "off": "0x268",
+          "offset": 616,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[11].next"
+        },
+        {
+          "off": "0x2a0",
+          "offset": 672,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[12].itemData"
+        },
+        {
+          "off": "0x2a0",
+          "offset": 672,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[12].next"
+        },
+        {
+          "off": "0x2d8",
+          "offset": 728,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[13].itemData"
+        },
+        {
+          "off": "0x2d8",
+          "offset": 728,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[13].next"
+        },
+        {
+          "off": "0x310",
+          "offset": 784,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[14].itemData"
+        },
+        {
+          "off": "0x310",
+          "offset": 784,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[14].next"
+        },
+        {
+          "off": "0x348",
+          "offset": 840,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "items[15].itemData"
+        },
+        {
+          "off": "0x348",
+          "offset": 840,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "items[15].next"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<56U>::Item": {
+      "name": "tinyxml2::MemPoolT<56U>::Item",
+      "size": 56,
+      "is_union": true,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "next"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 56,
+          "name": "itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "next"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<60U>": {
+      "name": "tinyxml2::MemPoolT<60U>",
+      "size": 76,
+      "is_union": false,
+      "has_vtable": true,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 52,
+          "kind": "struct",
+          "ty": "tinyxml2::DynArray<tinyxml2::MemPoolT<60U>::Block *, 10U>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "_root"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_currentAllocs"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nAllocs"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_maxAllocs"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nUntracked"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Block**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._mem"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Block*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Block",
+          "arr": 10,
+          "name": "_blockPtrs._pool"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._allocated"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_blockPtrs._size"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "_root"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_currentAllocs"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nAllocs"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_maxAllocs"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_nUntracked"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<60U>::Block": {
+      "name": "tinyxml2::MemPoolT<60U>::Block",
+      "size": 4080,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 60,
+          "kind": "struct",
+          "ty": "tinyxml2::MemPoolT<60U>::Item",
+          "ptr_to": null,
+          "arr": 68,
+          "name": "items"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[0].itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[0].next"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[1].itemData"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[1].next"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[2].itemData"
+        },
+        {
+          "off": "0x78",
+          "offset": 120,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[2].next"
+        },
+        {
+          "off": "0xb4",
+          "offset": 180,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[3].itemData"
+        },
+        {
+          "off": "0xb4",
+          "offset": 180,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[3].next"
+        },
+        {
+          "off": "0xf0",
+          "offset": 240,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[4].itemData"
+        },
+        {
+          "off": "0xf0",
+          "offset": 240,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[4].next"
+        },
+        {
+          "off": "0x12c",
+          "offset": 300,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[5].itemData"
+        },
+        {
+          "off": "0x12c",
+          "offset": 300,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[5].next"
+        },
+        {
+          "off": "0x168",
+          "offset": 360,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[6].itemData"
+        },
+        {
+          "off": "0x168",
+          "offset": 360,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[6].next"
+        },
+        {
+          "off": "0x1a4",
+          "offset": 420,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[7].itemData"
+        },
+        {
+          "off": "0x1a4",
+          "offset": 420,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[7].next"
+        },
+        {
+          "off": "0x1e0",
+          "offset": 480,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[8].itemData"
+        },
+        {
+          "off": "0x1e0",
+          "offset": 480,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[8].next"
+        },
+        {
+          "off": "0x21c",
+          "offset": 540,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[9].itemData"
+        },
+        {
+          "off": "0x21c",
+          "offset": 540,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[9].next"
+        },
+        {
+          "off": "0x258",
+          "offset": 600,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[10].itemData"
+        },
+        {
+          "off": "0x258",
+          "offset": 600,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[10].next"
+        },
+        {
+          "off": "0x294",
+          "offset": 660,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[11].itemData"
+        },
+        {
+          "off": "0x294",
+          "offset": 660,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[11].next"
+        },
+        {
+          "off": "0x2d0",
+          "offset": 720,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[12].itemData"
+        },
+        {
+          "off": "0x2d0",
+          "offset": 720,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[12].next"
+        },
+        {
+          "off": "0x30c",
+          "offset": 780,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[13].itemData"
+        },
+        {
+          "off": "0x30c",
+          "offset": 780,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[13].next"
+        },
+        {
+          "off": "0x348",
+          "offset": 840,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[14].itemData"
+        },
+        {
+          "off": "0x348",
+          "offset": 840,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[14].next"
+        },
+        {
+          "off": "0x384",
+          "offset": 900,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "items[15].itemData"
+        },
+        {
+          "off": "0x384",
+          "offset": 900,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "items[15].next"
+        }
+      ]
+    },
+    "tinyxml2::MemPoolT<60U>::Item": {
+      "name": "tinyxml2::MemPoolT<60U>::Item",
+      "size": 60,
+      "is_union": true,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "next"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 60,
+          "name": "itemData"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "next"
+        }
+      ]
+    },
+    "tinyxml2::StrPair": {
+      "name": "tinyxml2::StrPair",
+      "size": 12,
+      "is_union": false,
+      "has_vtable": false,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_flags"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_start"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_end"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_flags"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_start"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_end"
+        }
+      ]
+    },
+    "tinyxml2::XMLAttribute": {
+      "name": "tinyxml2::XMLAttribute",
+      "size": 40,
+      "is_union": false,
+      "has_vtable": true,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 12,
+          "kind": "struct",
+          "ty": "tinyxml2::StrPair",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_name"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 12,
+          "kind": "struct",
+          "ty": "tinyxml2::StrPair",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseLineNum"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLAttribute*",
+          "ptr_to": "tinyxml2::XMLAttribute",
+          "arr": 1,
+          "name": "_next"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPool*",
+          "ptr_to": "tinyxml2::MemPool",
+          "arr": 1,
+          "name": "_memPool"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_name._flags"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_name._start"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_name._end"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._flags"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._start"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._end"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseLineNum"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLAttribute*",
+          "ptr_to": "tinyxml2::XMLAttribute",
+          "arr": 1,
+          "name": "_next"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPool*",
+          "ptr_to": "tinyxml2::MemPool",
+          "arr": 1,
+          "name": "_memPool"
+        }
+      ]
+    },
+    "tinyxml2::XMLDocument": {
+      "name": "tinyxml2::XMLDocument",
+      "size": 448,
+      "is_union": false,
+      "has_vtable": true,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 19,
+          "name": "_errorNames"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLDocument*",
+          "ptr_to": "tinyxml2::XMLDocument",
+          "arr": 1,
+          "name": "_document"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_parent"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 12,
+          "kind": "struct",
+          "ty": "tinyxml2::StrPair",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseLineNum"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_firstChild"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_lastChild"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_prev"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_next"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_userData"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPool*",
+          "ptr_to": "tinyxml2::MemPool",
+          "arr": 1,
+          "name": "_memPool"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_writeBOM"
+        },
+        {
+          "off": "0x35",
+          "offset": 53,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_processEntities"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "data",
+          "ty": "tinyxml2::XMLError",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_errorID"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "tinyxml2::Whitespace",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_whitespaceMode"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 12,
+          "kind": "struct",
+          "ty": "tinyxml2::StrPair",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_errorStr"
+        },
+        {
+          "off": "0x4c",
+          "offset": 76,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_errorLineNum"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_charBuffer"
+        },
+        {
+          "off": "0x54",
+          "offset": 84,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseCurLineNum"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parsingDepth"
+        },
+        {
+          "off": "0x5c",
+          "offset": 92,
+          "sz": 52,
+          "kind": "struct",
+          "ty": "tinyxml2::DynArray<tinyxml2::XMLNode *, 10U>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_unlinked"
+        },
+        {
+          "off": "0x90",
+          "offset": 144,
+          "sz": 76,
+          "kind": "struct",
+          "ty": "tinyxml2::MemPoolT<60U>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementPool"
+        },
+        {
+          "off": "0xdc",
+          "offset": 220,
+          "sz": 76,
+          "kind": "struct",
+          "ty": "tinyxml2::MemPoolT<40U>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_attributePool"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 76,
+          "kind": "struct",
+          "ty": "tinyxml2::MemPoolT<56U>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textPool"
+        },
+        {
+          "off": "0x174",
+          "offset": 372,
+          "sz": 76,
+          "kind": "struct",
+          "ty": "tinyxml2::MemPoolT<52U>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_commentPool"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 19,
+          "name": "_errorNames"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLDocument*",
+          "ptr_to": "tinyxml2::XMLDocument",
+          "arr": 1,
+          "name": "_document"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_parent"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._flags"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._start"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._end"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseLineNum"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_firstChild"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_lastChild"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_prev"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_next"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_userData"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPool*",
+          "ptr_to": "tinyxml2::MemPool",
+          "arr": 1,
+          "name": "_memPool"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_writeBOM"
+        },
+        {
+          "off": "0x35",
+          "offset": 53,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_processEntities"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "data",
+          "ty": "tinyxml2::XMLError",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_errorID"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 4,
+          "kind": "data",
+          "ty": "tinyxml2::Whitespace",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_whitespaceMode"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_errorStr._flags"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_errorStr._start"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_errorStr._end"
+        },
+        {
+          "off": "0x4c",
+          "offset": 76,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_errorLineNum"
+        },
+        {
+          "off": "0x50",
+          "offset": 80,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_charBuffer"
+        },
+        {
+          "off": "0x54",
+          "offset": 84,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseCurLineNum"
+        },
+        {
+          "off": "0x58",
+          "offset": 88,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parsingDepth"
+        },
+        {
+          "off": "0x5c",
+          "offset": 92,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_unlinked._mem"
+        },
+        {
+          "off": "0x60",
+          "offset": 96,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 10,
+          "name": "_unlinked._pool"
+        },
+        {
+          "off": "0x88",
+          "offset": 136,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_unlinked._allocated"
+        },
+        {
+          "off": "0x8c",
+          "offset": 140,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_unlinked._size"
+        },
+        {
+          "off": "0x90",
+          "offset": 144,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementPool._vtable$"
+        },
+        {
+          "off": "0x90",
+          "offset": 144,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementPool._vtable$"
+        },
+        {
+          "off": "0x90",
+          "offset": 144,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementPool.vptr"
+        },
+        {
+          "off": "0x94",
+          "offset": 148,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Block**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementPool._blockPtrs._mem"
+        },
+        {
+          "off": "0x98",
+          "offset": 152,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Block*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Block",
+          "arr": 10,
+          "name": "_elementPool._blockPtrs._pool"
+        },
+        {
+          "off": "0xc0",
+          "offset": 192,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementPool._blockPtrs._allocated"
+        },
+        {
+          "off": "0xc4",
+          "offset": 196,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementPool._blockPtrs._size"
+        },
+        {
+          "off": "0xc8",
+          "offset": 200,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<60U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<60U>::Item",
+          "arr": 1,
+          "name": "_elementPool._root"
+        },
+        {
+          "off": "0xcc",
+          "offset": 204,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementPool._currentAllocs"
+        },
+        {
+          "off": "0xd0",
+          "offset": 208,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementPool._nAllocs"
+        },
+        {
+          "off": "0xd4",
+          "offset": 212,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementPool._maxAllocs"
+        },
+        {
+          "off": "0xd8",
+          "offset": 216,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementPool._nUntracked"
+        },
+        {
+          "off": "0xdc",
+          "offset": 220,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_attributePool._vtable$"
+        },
+        {
+          "off": "0xdc",
+          "offset": 220,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_attributePool._vtable$"
+        },
+        {
+          "off": "0xdc",
+          "offset": 220,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_attributePool.vptr"
+        },
+        {
+          "off": "0xe0",
+          "offset": 224,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Block**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_attributePool._blockPtrs._mem"
+        },
+        {
+          "off": "0xe4",
+          "offset": 228,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Block*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Block",
+          "arr": 10,
+          "name": "_attributePool._blockPtrs._pool"
+        },
+        {
+          "off": "0x10c",
+          "offset": 268,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_attributePool._blockPtrs._allocated"
+        },
+        {
+          "off": "0x110",
+          "offset": 272,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_attributePool._blockPtrs._size"
+        },
+        {
+          "off": "0x114",
+          "offset": 276,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<40U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<40U>::Item",
+          "arr": 1,
+          "name": "_attributePool._root"
+        },
+        {
+          "off": "0x118",
+          "offset": 280,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_attributePool._currentAllocs"
+        },
+        {
+          "off": "0x11c",
+          "offset": 284,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_attributePool._nAllocs"
+        },
+        {
+          "off": "0x120",
+          "offset": 288,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_attributePool._maxAllocs"
+        },
+        {
+          "off": "0x124",
+          "offset": 292,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_attributePool._nUntracked"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textPool._vtable$"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textPool._vtable$"
+        },
+        {
+          "off": "0x128",
+          "offset": 296,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textPool.vptr"
+        },
+        {
+          "off": "0x12c",
+          "offset": 300,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Block**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textPool._blockPtrs._mem"
+        },
+        {
+          "off": "0x130",
+          "offset": 304,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Block*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Block",
+          "arr": 10,
+          "name": "_textPool._blockPtrs._pool"
+        },
+        {
+          "off": "0x158",
+          "offset": 344,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textPool._blockPtrs._allocated"
+        },
+        {
+          "off": "0x15c",
+          "offset": 348,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textPool._blockPtrs._size"
+        },
+        {
+          "off": "0x160",
+          "offset": 352,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<56U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<56U>::Item",
+          "arr": 1,
+          "name": "_textPool._root"
+        },
+        {
+          "off": "0x164",
+          "offset": 356,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textPool._currentAllocs"
+        },
+        {
+          "off": "0x168",
+          "offset": 360,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textPool._nAllocs"
+        },
+        {
+          "off": "0x16c",
+          "offset": 364,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textPool._maxAllocs"
+        },
+        {
+          "off": "0x170",
+          "offset": 368,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textPool._nUntracked"
+        },
+        {
+          "off": "0x174",
+          "offset": 372,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_commentPool._vtable$"
+        },
+        {
+          "off": "0x174",
+          "offset": 372,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_commentPool._vtable$"
+        },
+        {
+          "off": "0x174",
+          "offset": 372,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_commentPool.vptr"
+        },
+        {
+          "off": "0x178",
+          "offset": 376,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Block**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_commentPool._blockPtrs._mem"
+        },
+        {
+          "off": "0x17c",
+          "offset": 380,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Block*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Block",
+          "arr": 10,
+          "name": "_commentPool._blockPtrs._pool"
+        },
+        {
+          "off": "0x1a4",
+          "offset": 420,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_commentPool._blockPtrs._allocated"
+        },
+        {
+          "off": "0x1a8",
+          "offset": 424,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_commentPool._blockPtrs._size"
+        },
+        {
+          "off": "0x1ac",
+          "offset": 428,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPoolT<52U>::Item*",
+          "ptr_to": "tinyxml2::MemPoolT<52U>::Item",
+          "arr": 1,
+          "name": "_commentPool._root"
+        },
+        {
+          "off": "0x1b0",
+          "offset": 432,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_commentPool._currentAllocs"
+        },
+        {
+          "off": "0x1b4",
+          "offset": 436,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_commentPool._nAllocs"
+        },
+        {
+          "off": "0x1b8",
+          "offset": 440,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_commentPool._maxAllocs"
+        },
+        {
+          "off": "0x1bc",
+          "offset": 444,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_commentPool._nUntracked"
+        }
+      ]
+    },
+    "tinyxml2::XMLElement": {
+      "name": "tinyxml2::XMLElement",
+      "size": 60,
+      "is_union": false,
+      "has_vtable": true,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLDocument*",
+          "ptr_to": "tinyxml2::XMLDocument",
+          "arr": 1,
+          "name": "_document"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_parent"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 12,
+          "kind": "struct",
+          "ty": "tinyxml2::StrPair",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseLineNum"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_firstChild"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_lastChild"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_prev"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_next"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_userData"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPool*",
+          "ptr_to": "tinyxml2::MemPool",
+          "arr": 1,
+          "name": "_memPool"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "tinyxml2::XMLElement::ElementClosingType",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_closingType"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLAttribute*",
+          "ptr_to": "tinyxml2::XMLAttribute",
+          "arr": 1,
+          "name": "_rootAttribute"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLDocument*",
+          "ptr_to": "tinyxml2::XMLDocument",
+          "arr": 1,
+          "name": "_document"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_parent"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._flags"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._start"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._end"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseLineNum"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_firstChild"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_lastChild"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_prev"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_next"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_userData"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPool*",
+          "ptr_to": "tinyxml2::MemPool",
+          "arr": 1,
+          "name": "_memPool"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "tinyxml2::XMLElement::ElementClosingType",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_closingType"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLAttribute*",
+          "ptr_to": "tinyxml2::XMLAttribute",
+          "arr": 1,
+          "name": "_rootAttribute"
+        }
+      ]
+    },
+    "tinyxml2::XMLNode": {
+      "name": "tinyxml2::XMLNode",
+      "size": 52,
+      "is_union": false,
+      "has_vtable": true,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLDocument*",
+          "ptr_to": "tinyxml2::XMLDocument",
+          "arr": 1,
+          "name": "_document"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_parent"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 12,
+          "kind": "struct",
+          "ty": "tinyxml2::StrPair",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseLineNum"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_firstChild"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_lastChild"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_prev"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_next"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_userData"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPool*",
+          "ptr_to": "tinyxml2::MemPool",
+          "arr": 1,
+          "name": "_memPool"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLDocument*",
+          "ptr_to": "tinyxml2::XMLDocument",
+          "arr": 1,
+          "name": "_document"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_parent"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._flags"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._start"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._end"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseLineNum"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_firstChild"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_lastChild"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_prev"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_next"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_userData"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPool*",
+          "ptr_to": "tinyxml2::MemPool",
+          "arr": 1,
+          "name": "_memPool"
+        }
+      ]
+    },
+    "tinyxml2::XMLPrinter": {
+      "name": "tinyxml2::XMLPrinter",
+      "size": 240,
+      "is_union": false,
+      "has_vtable": true,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementJustOpened"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 52,
+          "kind": "struct",
+          "ty": "tinyxml2::DynArray<const char *, 10U>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_stack"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_firstElement"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "_IO_FILE*",
+          "ptr_to": "_IO_FILE",
+          "arr": 1,
+          "name": "_fp"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_depth"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textDepth"
+        },
+        {
+          "off": "0x4c",
+          "offset": 76,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_processEntities"
+        },
+        {
+          "off": "0x4d",
+          "offset": 77,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_compactMode"
+        },
+        {
+          "off": "0x4e",
+          "offset": 78,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 64,
+          "name": "_entityFlag"
+        },
+        {
+          "off": "0x8e",
+          "offset": 142,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 64,
+          "name": "_restrictedEntityFlag"
+        },
+        {
+          "off": "0xd0",
+          "offset": 208,
+          "sz": 32,
+          "kind": "struct",
+          "ty": "tinyxml2::DynArray<char, 20U>",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_buffer"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_elementJustOpened"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_stack._mem"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 10,
+          "name": "_stack._pool"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_stack._allocated"
+        },
+        {
+          "off": "0x38",
+          "offset": 56,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_stack._size"
+        },
+        {
+          "off": "0x3c",
+          "offset": 60,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_firstElement"
+        },
+        {
+          "off": "0x40",
+          "offset": 64,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "_IO_FILE*",
+          "ptr_to": "_IO_FILE",
+          "arr": 1,
+          "name": "_fp"
+        },
+        {
+          "off": "0x44",
+          "offset": 68,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_depth"
+        },
+        {
+          "off": "0x48",
+          "offset": 72,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_textDepth"
+        },
+        {
+          "off": "0x4c",
+          "offset": 76,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_processEntities"
+        },
+        {
+          "off": "0x4d",
+          "offset": 77,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_compactMode"
+        },
+        {
+          "off": "0x4e",
+          "offset": 78,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 64,
+          "name": "_entityFlag"
+        },
+        {
+          "off": "0x8e",
+          "offset": 142,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 64,
+          "name": "_restrictedEntityFlag"
+        },
+        {
+          "off": "0xd0",
+          "offset": 208,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_buffer._mem"
+        },
+        {
+          "off": "0xd4",
+          "offset": 212,
+          "sz": 1,
+          "kind": "data",
+          "ty": "char",
+          "ptr_to": null,
+          "arr": 20,
+          "name": "_buffer._pool"
+        },
+        {
+          "off": "0xe8",
+          "offset": 232,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_buffer._allocated"
+        },
+        {
+          "off": "0xec",
+          "offset": 236,
+          "sz": 4,
+          "kind": "data",
+          "ty": "uint32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_buffer._size"
+        }
+      ]
+    },
+    "tinyxml2::XMLText": {
+      "name": "tinyxml2::XMLText",
+      "size": 56,
+      "is_union": false,
+      "has_vtable": true,
+      "fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLDocument*",
+          "ptr_to": "tinyxml2::XMLDocument",
+          "arr": 1,
+          "name": "_document"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_parent"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 12,
+          "kind": "struct",
+          "ty": "tinyxml2::StrPair",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseLineNum"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_firstChild"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_lastChild"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_prev"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_next"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_userData"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPool*",
+          "ptr_to": "tinyxml2::MemPool",
+          "arr": 1,
+          "name": "_memPool"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_isCData"
+        }
+      ],
+      "flat_fields": [
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_vtable$"
+        },
+        {
+          "off": "0x0",
+          "offset": 0,
+          "sz": 4,
+          "kind": "vtbl",
+          "ty": "void**",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "vptr"
+        },
+        {
+          "off": "0x4",
+          "offset": 4,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLDocument*",
+          "ptr_to": "tinyxml2::XMLDocument",
+          "arr": 1,
+          "name": "_document"
+        },
+        {
+          "off": "0x8",
+          "offset": 8,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_parent"
+        },
+        {
+          "off": "0xc",
+          "offset": 12,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._flags"
+        },
+        {
+          "off": "0x10",
+          "offset": 16,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._start"
+        },
+        {
+          "off": "0x14",
+          "offset": 20,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "char*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_value._end"
+        },
+        {
+          "off": "0x18",
+          "offset": 24,
+          "sz": 4,
+          "kind": "data",
+          "ty": "int32_t",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_parseLineNum"
+        },
+        {
+          "off": "0x1c",
+          "offset": 28,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_firstChild"
+        },
+        {
+          "off": "0x20",
+          "offset": 32,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_lastChild"
+        },
+        {
+          "off": "0x24",
+          "offset": 36,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_prev"
+        },
+        {
+          "off": "0x28",
+          "offset": 40,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::XMLNode*",
+          "ptr_to": "tinyxml2::XMLNode",
+          "arr": 1,
+          "name": "_next"
+        },
+        {
+          "off": "0x2c",
+          "offset": 44,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "void*",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_userData"
+        },
+        {
+          "off": "0x30",
+          "offset": 48,
+          "sz": 4,
+          "kind": "ptr",
+          "ty": "tinyxml2::MemPool*",
+          "ptr_to": "tinyxml2::MemPool",
+          "arr": 1,
+          "name": "_memPool"
+        },
+        {
+          "off": "0x34",
+          "offset": 52,
+          "sz": 1,
+          "kind": "data",
+          "ty": "bool",
+          "ptr_to": null,
+          "arr": 1,
+          "name": "_isCData"
+        }
+      ]
+    }
+  },
+  "functions": [
+    {
+      "va": "0x2fe40",
+      "rva": "0x1fe40",
+      "size": 1508,
+      "name": "_ZN8tinyxml211XMLDocument8IdentifyEPcPPNS_7XMLNodeEb",
+      "demangled_name": "tinyxml2::XMLDocument::Identify(char*, tinyxml2::XMLNode**, bool)",
+      "ret": "char*",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        },
+        {
+          "index": 1,
+          "name": "p",
+          "ty": "char*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "node",
+          "ty": "tinyxml2::XMLNode**",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "first",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x30c50",
+      "rva": "0x20c50",
+      "size": 336,
+      "name": "_ZN8tinyxml27XMLNode14InsertEndChildEPS0_",
+      "demangled_name": "tinyxml2::XMLNode::InsertEndChild(tinyxml2::XMLNode*)",
+      "ret": "tinyxml2::XMLNode*",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLNode*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLNode"
+        },
+        {
+          "index": 1,
+          "name": "addThis",
+          "ty": "tinyxml2::XMLNode*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "tinyxml2::XMLNode"
+        }
+      ]
+    },
+    {
+      "va": "0x30df4",
+      "rva": "0x20df4",
+      "size": 304,
+      "name": "_ZN8tinyxml27XMLNode11DeleteChildEPS0_",
+      "demangled_name": "tinyxml2::XMLNode::DeleteChild(tinyxml2::XMLNode*)",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLNode*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLNode"
+        },
+        {
+          "index": 1,
+          "name": "node",
+          "ty": "tinyxml2::XMLNode*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "tinyxml2::XMLNode"
+        }
+      ]
+    },
+    {
+      "va": "0x31024",
+      "rva": "0x21024",
+      "size": 336,
+      "name": "_ZN8tinyxml27XMLNode16InsertFirstChildEPS0_",
+      "demangled_name": "tinyxml2::XMLNode::InsertFirstChild(tinyxml2::XMLNode*)",
+      "ret": "tinyxml2::XMLNode*",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLNode*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLNode"
+        },
+        {
+          "index": 1,
+          "name": "addThis",
+          "ty": "tinyxml2::XMLNode*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "tinyxml2::XMLNode"
+        }
+      ]
+    },
+    {
+      "va": "0x31574",
+      "rva": "0x21574",
+      "size": 1844,
+      "name": "_ZN8tinyxml27XMLNode9ParseDeepEPcPNS_7StrPairEPi",
+      "demangled_name": "tinyxml2::XMLNode::ParseDeep(char*, tinyxml2::StrPair*, int*)",
+      "ret": "char*",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLNode*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLNode"
+        },
+        {
+          "index": 1,
+          "name": "p",
+          "ty": "char*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "parentEndTag",
+          "ty": "tinyxml2::StrPair*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "tinyxml2::StrPair"
+        },
+        {
+          "index": 3,
+          "name": "curLineNumPtr",
+          "ty": "int32_t*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x31db0",
+      "rva": "0x21db0",
+      "size": 404,
+      "name": "_ZN8tinyxml211XMLDocument8SetErrorENS_8XMLErrorEiPKcz",
+      "demangled_name": "tinyxml2::XMLDocument::SetError(tinyxml2::XMLError, int, char const*, ...)",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        },
+        {
+          "index": 1,
+          "name": "error",
+          "ty": "tinyxml2::XMLError",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "lineNum",
+          "ty": "int32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "format",
+          "ty": "char*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x3223c",
+      "rva": "0x2223c",
+      "size": 476,
+      "name": "_ZN8tinyxml211XMLDocument7NewTextEPKc",
+      "demangled_name": "tinyxml2::XMLDocument::NewText(char const*)",
+      "ret": "tinyxml2::XMLText*",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        },
+        {
+          "index": 1,
+          "name": "str",
+          "ty": "char*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x32418",
+      "rva": "0x22418",
+      "size": 232,
+      "name": "_ZNK8tinyxml27XMLText12ShallowEqualEPKNS_7XMLNodeE",
+      "demangled_name": "tinyxml2::XMLText::ShallowEqual(tinyxml2::XMLNode const*) const",
+      "ret": "bool",
+      "ret_size": 1,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLText*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLText"
+        },
+        {
+          "index": 1,
+          "name": "compare",
+          "ty": "tinyxml2::XMLNode*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "tinyxml2::XMLNode"
+        }
+      ]
+    },
+    {
+      "va": "0x32c54",
+      "rva": "0x22c54",
+      "size": 484,
+      "name": "_ZN8tinyxml211XMLDocument14NewDeclarationEPKc",
+      "demangled_name": "tinyxml2::XMLDocument::NewDeclaration(char const*)",
+      "ret": "tinyxml2::XMLDeclaration*",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        },
+        {
+          "index": 1,
+          "name": "str",
+          "ty": "char*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x334ac",
+      "rva": "0x234ac",
+      "size": 556,
+      "name": "_ZN8tinyxml212XMLAttribute9ParseDeepEPcbPi",
+      "demangled_name": "tinyxml2::XMLAttribute::ParseDeep(char*, bool, int*)",
+      "ret": "char*",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLAttribute*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLAttribute"
+        },
+        {
+          "index": 1,
+          "name": "p",
+          "ty": "char*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "processEntities",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 3,
+          "name": "curLineNumPtr",
+          "ty": "int32_t*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x35d04",
+      "rva": "0x25d04",
+      "size": 912,
+      "name": "_ZN8tinyxml210XMLElement15ParseAttributesEPcPi",
+      "demangled_name": "tinyxml2::XMLElement::ParseAttributes(char*, int*)",
+      "ret": "char*",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLElement*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLElement"
+        },
+        {
+          "index": 1,
+          "name": "p",
+          "ty": "char*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "curLineNumPtr",
+          "ty": "int32_t*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x36910",
+      "rva": "0x26910",
+      "size": 380,
+      "name": "_ZN8tinyxml211XMLDocumentC2EbNS_10WhitespaceE",
+      "demangled_name": "tinyxml2::XMLDocument::XMLDocument(bool, tinyxml2::Whitespace)",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        },
+        {
+          "index": 1,
+          "name": "processEntities",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "whitespaceMode",
+          "ty": "tinyxml2::Whitespace",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x36a8c",
+      "rva": "0x26a8c",
+      "size": 716,
+      "name": "_ZN8tinyxml211XMLDocumentD2Ev",
+      "demangled_name": "tinyxml2::XMLDocument::~XMLDocument()",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        }
+      ]
+    },
+    {
+      "va": "0x36d58",
+      "rva": "0x26d58",
+      "size": 424,
+      "name": "_ZN8tinyxml211XMLDocument5ClearEv",
+      "demangled_name": "tinyxml2::XMLDocument::Clear()",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        }
+      ]
+    },
+    {
+      "va": "0x37280",
+      "rva": "0x27280",
+      "size": 336,
+      "name": "_ZN8tinyxml211XMLDocument5ParseEv",
+      "demangled_name": "tinyxml2::XMLDocument::Parse()",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        }
+      ]
+    },
+    {
+      "va": "0x37498",
+      "rva": "0x27498",
+      "size": 388,
+      "name": "_ZN8tinyxml211XMLDocument8SaveFileEP8_IO_FILEb",
+      "demangled_name": "tinyxml2::XMLDocument::SaveFile(_IO_FILE*, bool)",
+      "ret": "tinyxml2::XMLError",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        },
+        {
+          "index": 1,
+          "name": "fp",
+          "ty": "_IO_FILE*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "_IO_FILE"
+        },
+        {
+          "index": 2,
+          "name": "compact",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x37780",
+      "rva": "0x27780",
+      "size": 632,
+      "name": "_ZN8tinyxml211XMLDocument5ParseEPKcj",
+      "demangled_name": "tinyxml2::XMLDocument::Parse(char const*, unsigned int)",
+      "ret": "tinyxml2::XMLError",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        },
+        {
+          "index": 1,
+          "name": "xml",
+          "ty": "char*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "nBytes",
+          "ty": "uint32_t",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x38270",
+      "rva": "0x28270",
+      "size": 308,
+      "name": "_ZN8tinyxml210XMLPrinter10PushHeaderEbb",
+      "demangled_name": "tinyxml2::XMLPrinter::PushHeader(bool, bool)",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLPrinter*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLPrinter"
+        },
+        {
+          "index": 1,
+          "name": "writeBOM",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "writeDec",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x385b0",
+      "rva": "0x285b0",
+      "size": 436,
+      "name": "_ZN8tinyxml210XMLPrinter11OpenElementEPKcb",
+      "demangled_name": "tinyxml2::XMLPrinter::OpenElement(char const*, bool)",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLPrinter*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLPrinter"
+        },
+        {
+          "index": 1,
+          "name": "name",
+          "ty": "char*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": null
+        },
+        {
+          "index": 2,
+          "name": "compactMode",
+          "ty": "bool",
+          "size": 1,
+          "reg_class": "int",
+          "is_ptr": false,
+          "is_this": false,
+          "points_to_struct": null
+        }
+      ]
+    },
+    {
+      "va": "0x39c94",
+      "rva": "0x29c94",
+      "size": 424,
+      "name": "_ZN8tinyxml27XMLNodeD2Ev",
+      "demangled_name": "tinyxml2::XMLNode::~XMLNode()",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLNode*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLNode"
+        }
+      ]
+    },
+    {
+      "va": "0x39e3c",
+      "rva": "0x29e3c",
+      "size": 308,
+      "name": "_ZN8tinyxml211XMLDocument18CreateUnlinkedNodeINS_7XMLTextELj56EEEPT_RNS_8MemPoolTIXT0_EEE",
+      "demangled_name": "tinyxml2::XMLText* tinyxml2::XMLDocument::CreateUnlinkedNode<tinyxml2::XMLText, (unsigned int)56>(tinyxml2::MemPoolT<(unsigned int)56>&)",
+      "ret": "tinyxml2::XMLText*",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        },
+        {
+          "index": 1,
+          "name": "pool",
+          "ty": "tinyxml2::MemPoolT<56U>*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "tinyxml2::MemPoolT<56U>"
+        }
+      ]
+    },
+    {
+      "va": "0x39f70",
+      "rva": "0x29f70",
+      "size": 312,
+      "name": "_ZN8tinyxml211XMLDocument18CreateUnlinkedNodeINS_10XMLElementELj60EEEPT_RNS_8MemPoolTIXT0_EEE",
+      "demangled_name": "tinyxml2::XMLElement* tinyxml2::XMLDocument::CreateUnlinkedNode<tinyxml2::XMLElement, (unsigned int)60>(tinyxml2::MemPoolT<(unsigned int)60>&)",
+      "ret": "tinyxml2::XMLElement*",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLDocument*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLDocument"
+        },
+        {
+          "index": 1,
+          "name": "pool",
+          "ty": "tinyxml2::MemPoolT<60U>*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": false,
+          "points_to_struct": "tinyxml2::MemPoolT<60U>"
+        }
+      ]
+    },
+    {
+      "va": "0x3a350",
+      "rva": "0x2a350",
+      "size": 356,
+      "name": "_ZN8tinyxml28MemPoolTILj40EE5AllocEv",
+      "demangled_name": "tinyxml2::MemPoolT<(unsigned int)40>::Alloc()",
+      "ret": "void*",
+      "ret_size": 4,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::MemPoolT<40U>*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::MemPoolT<40U>"
+        }
+      ]
+    },
+    {
+      "va": "0x3a4b4",
+      "rva": "0x2a4b4",
+      "size": 184,
+      "name": "_ZN8tinyxml28MemPoolTILj52EED2Ev",
+      "demangled_name": "tinyxml2::MemPoolT<(unsigned int)52>::~MemPoolT()",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::MemPoolT<52U>*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::MemPoolT<52U>"
+        }
+      ]
+    },
+    {
+      "va": "0x3ad40",
+      "rva": "0x2ad40",
+      "size": 156,
+      "name": "_ZN8tinyxml212XMLAttributeD2Ev",
+      "demangled_name": "tinyxml2::XMLAttribute::~XMLAttribute()",
+      "ret": "void",
+      "ret_size": 0,
+      "cc": "__o32",
+      "has_this": true,
+      "params": [
+        {
+          "index": 0,
+          "name": "this",
+          "ty": "tinyxml2::XMLAttribute*",
+          "size": 4,
+          "reg_class": "int",
+          "is_ptr": true,
+          "is_this": true,
+          "points_to_struct": "tinyxml2::XMLAttribute"
+        }
+      ]
+    }
+  ]
+}

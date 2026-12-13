@@ -19,6 +19,7 @@ from serving.schema import (
     ONE_SHOT_ASSISTANT,
     ONE_SHOT_USER,
     SYSTEM_PROMPT,
+    SYSTEM_PROMPT_V2,
     AccessEntry,
     FunctionInput,
     FunctionSignature,
@@ -458,6 +459,7 @@ class LlamaServerBackend:
         temperature: float = 0.0,
         max_tokens: int = 4096,
         max_code_chars: int = 12000,
+        prompt_version: str = "auto",
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
@@ -465,10 +467,18 @@ class LlamaServerBackend:
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.max_code_chars = max_code_chars
+        self.prompt_version = prompt_version
         self.session = requests.Session()
         adapter = HTTPAdapter(pool_connections=64, pool_maxsize=64)
         self.session.mount("http://", adapter)
         self.session.mount("https://", adapter)
+
+    def _effective_prompt_version(self) -> str:
+        if self.prompt_version == "v2":
+            return "v2"
+        if self.prompt_version == "v1":
+            return "v1"
+        return "v2" if "v2" in self.model.lower() else "v1"
 
     def infer_one(self, fn: FunctionInput) -> InferenceResult:
         t0 = time.perf_counter()
@@ -481,17 +491,28 @@ class LlamaServerBackend:
             if pair not in attempts:
                 attempts.append(pair)
 
+        use_v2 = self._effective_prompt_version() == "v2"
         data: dict[str, Any] | None = None
         for idx, (budget, req_max_tokens) in enumerate(attempts):
             prompt_fn = _truncate_function_for_ctx(fn, budget)
-            payload = {
-                "model": self.model,
-                "messages": [
+            if use_v2:
+                messages = [
+                    {"role": "system", "content": SYSTEM_PROMPT_V2},
+                    {
+                        "role": "user",
+                        "content": format_function_prompt(prompt_fn, include_hints=True),
+                    },
+                ]
+            else:
+                messages = [
                     {"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": ONE_SHOT_USER},
                     {"role": "assistant", "content": ONE_SHOT_ASSISTANT},
                     {"role": "user", "content": format_function_prompt(prompt_fn)},
-                ],
+                ]
+            payload = {
+                "model": self.model,
+                "messages": messages,
                 "chat_template_kwargs": {"enable_thinking": False},
                 "response_format": {
                     "type": "json_schema",
@@ -501,6 +522,7 @@ class LlamaServerBackend:
                         "schema": dynamic_schema,
                     },
                 },
+                "cache_prompt": True,
                 "temperature": self.temperature,
                 "max_tokens": req_max_tokens,
                 "logprobs": True,
@@ -627,6 +649,10 @@ def _default_cc(abi: str, arch: str, bitness: int = 64, has_this: bool = False) 
         return "__aapcs64"
     if "arm32" in arch.lower() or "eabi" in low_abi or "aapcs" in low_abi:
         return "__aapcs"
+    if "mips32" in arch.lower() or "o32" in low_abi:
+        return "__o32"
+    if "mips64" in arch.lower() or "n64" in low_abi:
+        return "__n64"
     return "__sysv"
 
 

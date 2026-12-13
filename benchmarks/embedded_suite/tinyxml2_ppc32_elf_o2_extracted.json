@@ -1,0 +1,4441 @@
+{
+  "arch": "ppc32",
+  "abi": "sysv",
+  "bitness": 32,
+  "functions": [
+    {
+      "addr": "0x32d7c",
+      "name": "FUN_00032d7c",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "char * FUN_00032d7c(int param_1,char *param_2,undefined4 *param_3,int param_4);",
+      "before_c": "\r\nchar * FUN_00032d7c(int param_1,char *param_2,undefined4 *param_3,int param_4)\r\n\r\n{\r\n  int *piVar1;\r\n  bool bVar2;\r\n  char *pcVar3;\r\n  int iVar4;\r\n  ulonglong uVar5;\r\n  int iVar6;\r\n  undefined4 *puVar7;\r\n  undefined *puVar8;\r\n  int iVar9;\r\n  undefined4 uVar10;\r\n  uint uVar11;\r\n  ulonglong uVar12;\r\n  uint uVar13;\r\n  int iVar14;\r\n  char *pcVar15;\r\n  byte bVar16;\r\n  \r\n  iVar14 = *(int *)(param_1 + 0x54);\r\n  uVar12 = (ulonglong)*param_2;\r\n  pcVar15 = param_2;\r\n  if (-1 < (longlong)uVar12) {\r\n    iVar9 = iVar14;\r\n    do {\r\n      uVar5 = uVar12 & 0xff;\r\n      iVar6 = FUN_00070e98((int)uVar5);\r\n      if (iVar6 == 0) {\r\n        if (uVar5 == 0) {\r\n          puVar7 = (undefined4 *)0x0;\r\n          goto LAB_000330bc;\r\n        }\r\n        break;\r\n      }\r\n      if (uVar5 == 10) {\r\n        iVar9 = iVar9 + 1;\r\n        *(int *)(param_1 + 0x54) = iVar9;\r\n      }\r\n      pcVar3 = pcVar15 + 1;\r\n      pcVar15 = pcVar15 + 1;\r\n      uVar12 = (ulonglong)*pcVar3;\r\n    } while (-1 < (longlong)uVar12);\r\n  }\r\n  if ((pcVar15 == \"<?\") ||\r\n     ((bVar2 = (uVar12 & 0xff) == 0x3c, bVar16 = bVar2 << 1, bVar2 && (pcVar15[1] == '?')))) {\r\n    puVar7 = (undefined4 *)(**(code **)(*(int *)(param_1 + 0x174) + 0xc))((int *)(param_1 + 0x174));\r\n    puVar7[1] = param_1;\r\n    FUN_00073868(puVar7 + 2,0,0x28);\r\n    iVar14 = *(int *)(param_1 + 0x8c);\r\n    uVar11 = *(uint *)(param_1 + 0x88);\r\n    puVar8 = &UNK_000860d4;\r\nLAB_00032ea8:\r\n    uVar13 = iVar14 + 1;\r\n    *puVar7 = puVar8 + 8;\r\n    puVar7[0xc] = param_1 + 0x174;\r\n    if (uVar11 < uVar13) {\r\n      iVar9 = -1;\r\n      if ((uVar13 >> 0x1d & 3) == 0) {\r\n        iVar9 = uVar13 * 8;\r\n      }\r\n      iVar4 = uVar13 * 2;\r\n      iVar9 = FUN_00075ed4(iVar9);\r\n      iVar6 = *(int *)(param_1 + 0x5c);\r\n      FUN_00073a68(iVar9,iVar6,iVar14 << 2);\r\n      if ((iVar6 != param_1 + 0x60) && (iVar6 != 0)) {\r\n        FUN_0003ec98(iVar6);\r\n        iVar14 = *(int *)(param_1 + 0x8c);\r\n        uVar13 = iVar14 + 1;\r\n      }\r\n      *(int *)(param_1 + 0x5c) = iVar9;\r\n      *(int *)(param_1 + 0x88) = iVar4;\r\n    }\r\n    else {\r\n      iVar9 = *(int *)(param_1 + 0x5c);\r\n    }\r\n    uVar10 = *(undefined4 *)(param_1 + 0x54);\r\n    *(uint *)(param_1 + 0x8c) = uVar13;\r\n    pcVar15 = pcVar15 + 2;\r\n  }\r\n  else {\r\n    if ((pcVar15 != \"<!--\") && (iVar9 = FUN_00070fe0(pcVar15,&DAT_00086317,4), iVar9 != 0)) {\r\n      if ((pcVar15 == \"<![CDATA[\") || (iVar9 = FUN_00070fe0(pcVar15,&DAT_00086343,9), iVar9 == 0)) {\r\n        piVar1 = (int *)(param_1 + 0x128);\r\n        puVar7 = (undefined4 *)(**(code **)(*piVar1 + 0xc))(piVar1);\r\n        puVar7[1] = param_1;\r\n        FUN_00073868(puVar7 + 2,0,0x28);\r\n        iVar14 = *(int *)(param_1 + 0x8c);\r\n        *puVar7 = &PTR_LAB_00086264;\r\n        uVar11 = *(uint *)(param_1 + 0x88);\r\n        uVar13 = iVar14 + 1;\r\n        *(undefined1 *)(puVar7 + 0xd) = 0;\r\n        puVar7[0xc] = piVar1;\r\n        if (uVar11 < uVar13) {\r\n          iVar9 = -1;\r\n          if ((uVar13 >> 0x1d & 3) == 0) {\r\n            iVar9 = uVar13 * 8;\r\n          }\r\n          iVar4 = uVar13 * 2;\r\n          iVar9 = FUN_00075ed4(iVar9);\r\n          iVar6 = *(int *)(param_1 + 0x5c);\r\n          FUN_00073a68(iVar9,iVar6,iVar14 << 2);\r\n          if ((iVar6 != param_1 + 0x60) && (iVar6 != 0)) {\r\n            FUN_0003ec98(iVar6);\r\n            iVar14 = *(int *)(param_1 + 0x8c);\r\n            uVar13 = iVar14 + 1;\r\n          }\r\n          *(int *)(param_1 + 0x5c) = iVar9;\r\n          *(int *)(param_1 + 0x88) = iVar4;\r\n        }\r\n        else {\r\n          iVar9 = *(int *)(param_1 + 0x5c);\r\n        }\r\n        *(uint *)(param_1 + 0x8c) = uVar13;\r\n        pcVar15 = pcVar15 + 9;\r\n        puVar7[6] = *(undefined4 *)(param_1 + 0x54);\r\n        *(undefined4 **)(iVar9 + iVar14 * 4) = puVar7;\r\n        *(undefined1 *)(puVar7 + 0xd) = 1;\r\n        goto LAB_000330bc;\r\n      }\r\n      if (pcVar15 != \"<!\") {\r\n        if ((bool)(bVar16 >> 1 & 1)) {\r\n          if (pcVar15[1] == '!') goto LAB_00032f90;\r\nLAB_00033228:\r\n          if ((((pcVar15 == param_2) || (param_4 == 0)) || (*(int *)(param_1 + 0x3c) != 2)) ||\r\n             (pcVar15[1] != '/')) {\r\n            puVar7 = (undefined4 *)FUN_0003d484(param_1,param_1 + 0x90);\r\n            pcVar15 = pcVar15 + 1;\r\n            puVar7[6] = *(undefined4 *)(param_1 + 0x54);\r\n            goto LAB_000330bc;\r\n          }\r\n          puVar7 = (undefined4 *)FUN_0003d350(param_1,param_1 + 0x128);\r\n          *(int *)(param_1 + 0x54) = iVar14;\r\n          puVar7[6] = iVar14;\r\n        }\r\n        else {\r\n          if (pcVar15 == \"<\") goto LAB_00033228;\r\n          puVar7 = (undefined4 *)FUN_0003d350(param_1,param_1 + 0x128);\r\n          uVar10 = *(undefined4 *)(param_1 + 0x54);\r\n          *(int *)(param_1 + 0x54) = iVar14;\r\n          puVar7[6] = uVar10;\r\n        }\r\n        pcVar15 = param_2;\r\n        goto LAB_000330bc;\r\n      }\r\nLAB_00032f90:\r\n      puVar7 = (undefined4 *)\r\n               (**(code **)(*(int *)(param_1 + 0x174) + 0xc))((int *)(param_1 + 0x174));\r\n      puVar7[1] = param_1;\r\n      FUN_00073868(puVar7 + 2,0,0x28);\r\n      iVar14 = *(int *)(param_1 + 0x8c);\r\n      uVar11 = *(uint *)(param_1 + 0x88);\r\n      puVar8 = &UNK_00086124;\r\n      goto LAB_00032ea8;\r\n    }\r\n    piVar1 = (int *)(param_1 + 0x174);\r\n    puVar7 = (undefined4 *)(**(code **)(*piVar1 + 0xc))(piVar1);\r\n    puVar7[1] = param_1;\r\n    FUN_00073868(puVar7 + 2,0,0x28);\r\n    iVar14 = *(int *)(param_1 + 0x8c);\r\n    uVar11 = *(uint *)(param_1 + 0x88);\r\n    uVar13 = iVar14 + 1;\r\n    *puVar7 = &PTR_LAB_0008608c;\r\n    puVar7[0xc] = piVar1;\r\n    if (uVar11 < uVar13) {\r\n      iVar9 = -1;\r\n      if ((uVar13 >> 0x1d & 3) == 0) {\r\n        iVar9 = uVar13 * 8;\r\n      }\r\n      iVar4 = uVar13 * 2;\r\n      iVar9 = FUN_00075ed4(iVar9);\r\n      iVar6 = *(int *)(param_1 + 0x5c);\r\n      FUN_00073a68(iVar9,iVar6,iVar14 << 2);\r\n      if ((iVar6 != param_1 + 0x60) && (iVar6 != 0)) {\r\n        FUN_0003ec98(iVar6);\r\n        iVar14 = *(int *)(param_1 + 0x8c);\r\n        uVar13 = iVar14 + 1;\r\n      }\r\n      *(int *)(param_1 + 0x5c) = iVar9;\r\n      *(int *)(param_1 + 0x88) = iVar4;\r\n    }\r\n    else {\r\n      iVar9 = *(int *)(param_1 + 0x5c);\r\n    }\r\n    uVar10 = *(undefined4 *)(param_1 + 0x54);\r\n    *(uint *)(param_1 + 0x8c) = uVar13;\r\n    pcVar15 = pcVar15 + 4;\r\n  }\r\n  *(undefined4 **)(iVar9 + iVar14 * 4) = puVar7;\r\n  puVar7[6] = uVar10;\r\nLAB_000330bc:\r\n  *param_3 = puVar7;\r\n  return pcVar15;\r\n}\r\n\r\n",
+      "code": "char * fn_32d7c(int p0,char *p1,u32 *p2,int p3)\r\n\r\n{\r\n  int *v8;\r\n  bool v1;\r\n  char *v7;\r\n  int v3;\r\n  u64 v15;\r\n  int v4;\r\n  u32 *v9;\r\n  u8 *v10;\r\n  int v5;\r\n  u32 v11;\r\n  u32 v12;\r\n  u64 v13;\r\n  u32 v14;\r\n  int v2;\r\n  char *v6;\r\n  u8 v0;\r\n  \r\n  v2 = *(int *)(p0 + 0x54);\r\n  v13 = (u64)*p1;\r\n  v6 = p1;\r\n  if (-1 < (longlong)v13) {\r\n    v5 = v2;\r\n    do {\r\n      v15 = v13 & 0xff;\r\n      v4 = FUN_00070e98((int)v15);\r\n      if (v4 == 0) {\r\n        if (v15 == 0) {\r\n          v9 = (u32 *)0x0;\r\n          goto LAB_000330bc;\r\n        }\r\n        break;\r\n      }\r\n      if (v15 == 10) {\r\n        v5 = v5 + 1;\r\n        *(int *)(p0 + 0x54) = v5;\r\n      }\r\n      v7 = v6 + 1;\r\n      v6 = v6 + 1;\r\n      v13 = (u64)*v7;\r\n    } while (-1 < (longlong)v13);\r\n  }\r\n  if ((v6 == \"<?\") ||\r\n     ((v1 = (v13 & 0xff) == 0x3c, v0 = v1 << 1, v1 && (v6[1] == '?')))) {\r\n    v9 = (u32 *)(**(code **)(*(int *)(p0 + 0x174) + 0xc))((int *)(p0 + 0x174));\r\n    v9[1] = p0;\r\n    FUN_00073868(v9 + 2,0,0x28);\r\n    v2 = *(int *)(p0 + 0x8c);\r\n    v12 = *(u32 *)(p0 + 0x88);\r\n    v10 = &UNK_000860d4;\r\nLAB_00032ea8:\r\n    v14 = v2 + 1;\r\n    *v9 = v10 + 8;\r\n    v9[0xc] = p0 + 0x174;\r\n    if (v12 < v14) {\r\n      v5 = -1;\r\n      if ((v14 >> 0x1d & 3) == 0) {\r\n        v5 = v14 * 8;\r\n      }\r\n      v3 = v14 * 2;\r\n      v5 = FUN_00075ed4(v5);\r\n      v4 = *(int *)(p0 + 0x5c);\r\n      FUN_00073a68(v5,v4,v2 << 2);\r\n      if ((v4 != p0 + 0x60) && (v4 != 0)) {\r\n        FUN_0003ec98(v4);\r\n        v2 = *(int *)(p0 + 0x8c);\r\n        v14 = v2 + 1;\r\n      }\r\n      *(int *)(p0 + 0x5c) = v5;\r\n      *(int *)(p0 + 0x88) = v3;\r\n    }\r\n    else {\r\n      v5 = *(int *)(p0 + 0x5c);\r\n    }\r\n    v11 = *(u32 *)(p0 + 0x54);\r\n    *(u32 *)(p0 + 0x8c) = v14;\r\n    v6 = v6 + 2;\r\n  }\r\n  else {\r\n    if ((v6 != \"<!--\") && (v5 = FUN_00070fe0(v6,&DAT_00086317,4), v5 != 0)) {\r\n      if ((v6 == \"<![CDATA[\") || (v5 = FUN_00070fe0(v6,&DAT_00086343,9), v5 == 0)) {\r\n        v8 = (int *)(p0 + 0x128);\r\n        v9 = (u32 *)(**(code **)(*v8 + 0xc))(v8);\r\n        v9[1] = p0;\r\n        FUN_00073868(v9 + 2,0,0x28);\r\n        v2 = *(int *)(p0 + 0x8c);\r\n        *v9 = &PTR_LAB_00086264;\r\n        v12 = *(u32 *)(p0 + 0x88);\r\n        v14 = v2 + 1;\r\n        *(u8 *)(v9 + 0xd) = 0;\r\n        v9[0xc] = v8;\r\n        if (v12 < v14) {\r\n          v5 = -1;\r\n          if ((v14 >> 0x1d & 3) == 0) {\r\n            v5 = v14 * 8;\r\n          }\r\n          v3 = v14 * 2;\r\n          v5 = FUN_00075ed4(v5);\r\n          v4 = *(int *)(p0 + 0x5c);\r\n          FUN_00073a68(v5,v4,v2 << 2);\r\n          if ((v4 != p0 + 0x60) && (v4 != 0)) {\r\n            FUN_0003ec98(v4);\r\n            v2 = *(int *)(p0 + 0x8c);\r\n            v14 = v2 + 1;\r\n          }\r\n          *(int *)(p0 + 0x5c) = v5;\r\n          *(int *)(p0 + 0x88) = v3;\r\n        }\r\n        else {\r\n          v5 = *(int *)(p0 + 0x5c);\r\n        }\r\n        *(u32 *)(p0 + 0x8c) = v14;\r\n        v6 = v6 + 9;\r\n        v9[6] = *(u32 *)(p0 + 0x54);\r\n        *(u32 **)(v5 + v2 * 4) = v9;\r\n        *(u8 *)(v9 + 0xd) = 1;\r\n        goto LAB_000330bc;\r\n      }\r\n      if (v6 != \"<!\") {\r\n        if ((bool)(v0 >> 1 & 1)) {\r\n          if (v6[1] == '!') goto LAB_00032f90;\r\nLAB_00033228:\r\n          if ((((v6 == p1) || (p3 == 0)) || (*(int *)(p0 + 0x3c) != 2)) ||\r\n             (v6[1] != '/')) {\r\n            v9 = (u32 *)FUN_0003d484(p0,p0 + 0x90);\r\n            v6 = v6 + 1;\r\n            v9[6] = *(u32 *)(p0 + 0x54);\r\n            goto LAB_000330bc;\r\n          }\r\n          v9 = (u32 *)FUN_0003d350(p0,p0 + 0x128);\r\n          *(int *)(p0 + 0x54) = v2;\r\n          v9[6] = v2;\r\n        }\r\n        else {\r\n          if (v6 == \"<\") goto LAB_00033228;\r\n          v9 = (u32 *)FUN_0003d350(p0,p0 + 0x128);\r\n          v11 = *(u32 *)(p0 + 0x54);\r\n          *(int *)(p0 + 0x54) = v2;\r\n          v9[6] = v11;\r\n        }\r\n        v6 = p1;\r\n        goto LAB_000330bc;\r\n      }\r\nLAB_00032f90:\r\n      v9 = (u32 *)\r\n               (**(code **)(*(int *)(p0 + 0x174) + 0xc))((int *)(p0 + 0x174));\r\n      v9[1] = p0;\r\n      FUN_00073868(v9 + 2,0,0x28);\r\n      v2 = *(int *)(p0 + 0x8c);\r\n      v12 = *(u32 *)(p0 + 0x88);\r\n      v10 = &UNK_00086124;\r\n      goto LAB_00032ea8;\r\n    }\r\n    v8 = (int *)(p0 + 0x174);\r\n    v9 = (u32 *)(**(code **)(*v8 + 0xc))(v8);\r\n    v9[1] = p0;\r\n    FUN_00073868(v9 + 2,0,0x28);\r\n    v2 = *(int *)(p0 + 0x8c);\r\n    v12 = *(u32 *)(p0 + 0x88);\r\n    v14 = v2 + 1;\r\n    *v9 = &PTR_LAB_0008608c;\r\n    v9[0xc] = v8;\r\n    if (v12 < v14) {\r\n      v5 = -1;\r\n      if ((v14 >> 0x1d & 3) == 0) {\r\n        v5 = v14 * 8;\r\n      }\r\n      v3 = v14 * 2;\r\n      v5 = FUN_00075ed4(v5);\r\n      v4 = *(int *)(p0 + 0x5c);\r\n      FUN_00073a68(v5,v4,v2 << 2);\r\n      if ((v4 != p0 + 0x60) && (v4 != 0)) {\r\n        FUN_0003ec98(v4);\r\n        v2 = *(int *)(p0 + 0x8c);\r\n        v14 = v2 + 1;\r\n      }\r\n      *(int *)(p0 + 0x5c) = v5;\r\n      *(int *)(p0 + 0x88) = v3;\r\n    }\r\n    else {\r\n      v5 = *(int *)(p0 + 0x5c);\r\n    }\r\n    v11 = *(u32 *)(p0 + 0x54);\r\n    *(u32 *)(p0 + 0x8c) = v14;\r\n    v6 = v6 + 4;\r\n  }\r\n  *(u32 **)(v5 + v2 * 4) = v9;\r\n  v9[6] = v11;\r\nLAB_000330bc:\r\n  *p2 = v9;\r\n  return v6;\r\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v12",
+        "v13",
+        "v14",
+        "v15"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 60,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 84,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 136,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 296,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 372,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 0,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p2",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "v6",
+          "offset": 1,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "v9",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "v9",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v9",
+          "offset": 13,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "v9",
+          "offset": 24,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v9",
+          "offset": 48,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v9",
+          "offset": 52,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "W"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call",
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_00034430(0x34430)"
+        ],
+        "callees": [
+          "FUN_00070e98",
+          "FUN_0003d484",
+          "FUN_00073868",
+          "FUN_0003ec98",
+          "FUN_00070fe0",
+          "FUN_00075ed4",
+          "FUN_00073a68",
+          "FUN_0003d350"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x32d7c",
+            "callee": "0x73868",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "subobject_addr",
+            "src_base": "v9",
+            "src_off": 8
+          },
+          {
+            "caller": "0x32d7c",
+            "callee": "0x75ed4",
+            "src_var": "v5",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x32d7c",
+            "callee": "0x73a68",
+            "src_var": "v5",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x32d7c",
+            "callee": "0x73a68",
+            "src_var": "v4",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x32d7c",
+            "callee": "0x3ec98",
+            "src_var": "v4",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x32d7c",
+            "callee": "0x70fe0",
+            "src_var": "v6",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x32d7c",
+            "callee": "0x3d350",
+            "src_var": "p0",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x32d7c",
+            "callee": "0x3d350",
+            "src_var": "",
+            "dst_param": "p1",
+            "kind": "subobject_addr",
+            "src_base": "p0",
+            "src_off": 296
+          },
+          {
+            "caller": "0x32d7c",
+            "callee": "0x3d484",
+            "src_var": "p0",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x32d7c",
+            "callee": "0x3d484",
+            "src_var": "",
+            "dst_param": "p1",
+            "kind": "subobject_addr",
+            "src_base": "p0",
+            "src_off": 144
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3",
+        "p3": "param_4",
+        "v0": "bVar16",
+        "v1": "bVar2",
+        "v2": "iVar14",
+        "v3": "iVar4",
+        "v4": "iVar6",
+        "v5": "iVar9",
+        "v6": "pcVar15",
+        "v7": "pcVar3",
+        "v8": "piVar1",
+        "v9": "puVar7",
+        "v10": "puVar8",
+        "v11": "uVar10",
+        "v12": "uVar11",
+        "v13": "uVar12",
+        "v14": "uVar13",
+        "v15": "uVar5"
+      }
+    },
+    {
+      "addr": "0x33b10",
+      "name": "FUN_00033b10",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "int FUN_00033b10(int param_1,int param_2);",
+      "before_c": "\r\nint FUN_00033b10(int param_1,int param_2)\r\n\r\n{\r\n  int iVar1;\r\n  uint uVar2;\r\n  ulonglong uVar3;\r\n  int iVar4;\r\n  int *piVar5;\r\n  \r\n  iVar1 = *(int *)(param_2 + 4);\r\n  iVar4 = 0;\r\n  if (iVar1 == *(int *)(param_1 + 4)) {\r\n    iVar4 = *(int *)(param_2 + 8);\r\n    if (iVar4 == 0) {\r\n      uVar2 = *(uint *)(iVar1 + 0x8c);\r\n      uVar3 = (ulonglong)uVar2;\r\n      if (uVar3 != 0) {\r\n        piVar5 = (int *)(*(int *)(iVar1 + 0x5c) + -4);\r\n        do {\r\n          piVar5 = piVar5 + 1;\r\n          if (param_2 == *piVar5) {\r\n            iVar4 = *(int *)(*(int *)(iVar1 + 0x5c) + uVar2 * 4 + -4);\r\n            *(uint *)(iVar1 + 0x8c) = uVar2 - 1;\r\n            *piVar5 = iVar4;\r\n            break;\r\n          }\r\n          uVar3 = uVar3 - 1;\r\n        } while (uVar3 != 0);\r\n      }\r\n      (**(code **)(**(int **)(param_2 + 0x30) + 0x14))();\r\n    }\r\n    else {\r\n      if (param_2 == *(int *)(iVar4 + 0x1c)) {\r\n        *(undefined4 *)(iVar4 + 0x1c) = *(undefined4 *)(*(int *)(iVar4 + 0x1c) + 0x28);\r\n      }\r\n      if (param_2 == *(int *)(iVar4 + 0x20)) {\r\n        *(undefined4 *)(iVar4 + 0x20) = *(undefined4 *)(*(int *)(iVar4 + 0x20) + 0x24);\r\n      }\r\n      iVar1 = *(int *)(param_2 + 0x24);\r\n      iVar4 = *(int *)(param_2 + 0x28);\r\n      if (iVar1 != 0) {\r\n        *(int *)(iVar1 + 0x28) = iVar4;\r\n      }\r\n      if (iVar4 != 0) {\r\n        *(int *)(iVar4 + 0x24) = iVar1;\r\n      }\r\n    }\r\n    iVar1 = *(int *)(param_1 + 0x20);\r\n    if (iVar1 == 0) {\r\n      *(int *)(param_1 + 0x1c) = param_2;\r\n    }\r\n    else {\r\n      *(int *)(iVar1 + 0x28) = param_2;\r\n    }\r\n    *(int *)(param_2 + 0x24) = iVar1;\r\n    *(undefined4 *)(param_2 + 0x28) = 0;\r\n    *(int *)(param_1 + 0x20) = param_2;\r\n    *(int *)(param_2 + 8) = param_1;\r\n    iVar4 = param_2;\r\n  }\r\n  return iVar4;\r\n}\r\n\r\n",
+      "code": "int fn_33b10(int p0,int p1)\r\n\r\n{\r\n  int v0;\r\n  u32 v3;\r\n  u64 v4;\r\n  int v1;\r\n  int *v2;\r\n  \r\n  v0 = *(int *)(p1 + 4);\r\n  v1 = 0;\r\n  if (v0 == *(int *)(p0 + 4)) {\r\n    v1 = *(int *)(p1 + 8);\r\n    if (v1 == 0) {\r\n      v3 = *(u32 *)(v0 + 0x8c);\r\n      v4 = (u64)v3;\r\n      if (v4 != 0) {\r\n        v2 = (int *)(*(int *)(v0 + 0x5c) + -4);\r\n        do {\r\n          v2 = v2 + 1;\r\n          if (p1 == *v2) {\r\n            v1 = *(int *)(*(int *)(v0 + 0x5c) + v3 * 4 + -4);\r\n            *(u32 *)(v0 + 0x8c) = v3 - 1;\r\n            *v2 = v1;\r\n            break;\r\n          }\r\n          v4 = v4 - 1;\r\n        } while (v4 != 0);\r\n      }\r\n      (**(code **)(**(int **)(p1 + 0x30) + 0x14))();\r\n    }\r\n    else {\r\n      if (p1 == *(int *)(v1 + 0x1c)) {\r\n        *(u32 *)(v1 + 0x1c) = *(u32 *)(*(int *)(v1 + 0x1c) + 0x28);\r\n      }\r\n      if (p1 == *(int *)(v1 + 0x20)) {\r\n        *(u32 *)(v1 + 0x20) = *(u32 *)(*(int *)(v1 + 0x20) + 0x24);\r\n      }\r\n      v0 = *(int *)(p1 + 0x24);\r\n      v1 = *(int *)(p1 + 0x28);\r\n      if (v0 != 0) {\r\n        *(int *)(v0 + 0x28) = v1;\r\n      }\r\n      if (v1 != 0) {\r\n        *(int *)(v1 + 0x24) = v0;\r\n      }\r\n    }\r\n    v0 = *(int *)(p0 + 0x20);\r\n    if (v0 == 0) {\r\n      *(int *)(p0 + 0x1c) = p1;\r\n    }\r\n    else {\r\n      *(int *)(v0 + 0x28) = p1;\r\n    }\r\n    *(int *)(p1 + 0x24) = v0;\r\n    *(u32 *)(p1 + 0x28) = 0;\r\n    *(int *)(p0 + 0x20) = p1;\r\n    *(int *)(p1 + 8) = p0;\r\n    v1 = p1;\r\n  }\r\n  return v1;\r\n}",
+      "params": [
+        "p0",
+        "p1"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 28,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 32,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 48,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "R"
+        },
+        {
+          "base": "v0",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v0",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v0",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 28,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 32,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v2",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call",
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_0003a1a4(0x3a1a4)",
+          "FUN_00034430(0x34430)",
+          "FUN_00039508(0x39508)",
+          "FUN_00033a74(0x33a74)",
+          "FUN_00039440(0x39440)",
+          "FUN_00034008(0x34008)",
+          "FUN_0003920c(0x3920c)",
+          "FUN_000394a4(0x394a4)"
+        ],
+        "callees": [],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "v0": "iVar1",
+        "v1": "iVar4",
+        "v2": "piVar5",
+        "v3": "uVar2",
+        "v4": "uVar3"
+      }
+    },
+    {
+      "addr": "0x33cb0",
+      "name": "FUN_00033cb0",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_00033cb0(int param_1,int *param_2);",
+      "before_c": "\r\nvoid FUN_00033cb0(int param_1,int *param_2)\r\n\r\n{\r\n  int iVar1;\r\n  int *piVar2;\r\n  uint uVar3;\r\n  undefined4 uVar4;\r\n  int iVar5;\r\n  ulonglong uVar6;\r\n  undefined4 *puVar7;\r\n  \r\n  if (param_2 == *(int **)(param_1 + 0x1c)) {\r\n    *(int *)(param_1 + 0x1c) = (*(int **)(param_1 + 0x1c))[10];\r\n  }\r\n  if (param_2 == *(int **)(param_1 + 0x20)) {\r\n    *(int *)(param_1 + 0x20) = (*(int **)(param_1 + 0x20))[9];\r\n  }\r\n  iVar5 = param_2[9];\r\n  iVar1 = param_2[10];\r\n  if (iVar5 != 0) {\r\n    *(int *)(iVar5 + 0x28) = iVar1;\r\n  }\r\n  if (iVar1 != 0) {\r\n    *(int *)(iVar1 + 0x24) = iVar5;\r\n  }\r\n  param_2[10] = 0;\r\n  param_2[9] = 0;\r\n  param_2[2] = 0;\r\n  iVar5 = (**(code **)(*param_2 + 0xc))(param_2);\r\n  if (iVar5 == 0) {\r\n    iVar5 = param_2[1];\r\n    uVar3 = *(uint *)(iVar5 + 0x8c);\r\n    uVar6 = (ulonglong)uVar3;\r\n    if (uVar6 != 0) {\r\n      puVar7 = (undefined4 *)(*(int *)(iVar5 + 0x5c) + -4);\r\n      do {\r\n        puVar7 = puVar7 + 1;\r\n        if (param_2 == (int *)*puVar7) {\r\n          uVar4 = *(undefined4 *)(*(int *)(iVar5 + 0x5c) + uVar3 * 4 + -4);\r\n          *(uint *)(iVar5 + 0x8c) = uVar3 - 1;\r\n          *puVar7 = uVar4;\r\n          break;\r\n        }\r\n        uVar6 = uVar6 - 1;\r\n      } while (uVar6 != 0);\r\n    }\r\n  }\r\n  piVar2 = (int *)param_2[0xc];\r\n  (**(code **)(*param_2 + 0x3c))(param_2);\r\n  (**(code **)(*piVar2 + 0x10))(piVar2,param_2);\r\n  return;\r\n}\r\n\r\n",
+      "code": "void fn_33cb0(int p0,int *p1)\r\n\r\n{\r\n  int v0;\r\n  int *v2;\r\n  u32 v4;\r\n  u32 v5;\r\n  int v1;\r\n  u64 v6;\r\n  u32 *v3;\r\n  \r\n  if (p1 == *(int **)(p0 + 0x1c)) {\r\n    *(int *)(p0 + 0x1c) = (*(int **)(p0 + 0x1c))[10];\r\n  }\r\n  if (p1 == *(int **)(p0 + 0x20)) {\r\n    *(int *)(p0 + 0x20) = (*(int **)(p0 + 0x20))[9];\r\n  }\r\n  v1 = p1[9];\r\n  v0 = p1[10];\r\n  if (v1 != 0) {\r\n    *(int *)(v1 + 0x28) = v0;\r\n  }\r\n  if (v0 != 0) {\r\n    *(int *)(v0 + 0x24) = v1;\r\n  }\r\n  p1[10] = 0;\r\n  p1[9] = 0;\r\n  p1[2] = 0;\r\n  v1 = (**(code **)(*p1 + 0xc))(p1);\r\n  if (v1 == 0) {\r\n    v1 = p1[1];\r\n    v4 = *(u32 *)(v1 + 0x8c);\r\n    v6 = (u64)v4;\r\n    if (v6 != 0) {\r\n      v3 = (u32 *)(*(int *)(v1 + 0x5c) + -4);\r\n      do {\r\n        v3 = v3 + 1;\r\n        if (p1 == (int *)*v3) {\r\n          v5 = *(u32 *)(*(int *)(v1 + 0x5c) + v4 * 4 + -4);\r\n          *(u32 *)(v1 + 0x8c) = v4 - 1;\r\n          *v3 = v5;\r\n          break;\r\n        }\r\n        v6 = v6 - 1;\r\n      } while (v6 != 0);\r\n    }\r\n  }\r\n  v2 = (int *)p1[0xc];\r\n  (**(code **)(*p1 + 0x3c))(p1);\r\n  (**(code **)(*v2 + 0x10))(v2,p1);\r\n  return;\r\n}",
+      "params": [
+        "p0",
+        "p1"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 28,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 32,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p1",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 48,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v0",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v1",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v1",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v1",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v2",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v3",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call",
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_00034b34(0x34b34)",
+          "FUN_00039f38(0x39f38)",
+          "FUN_00034430(0x34430)",
+          "FUN_00033c50(0x33c50)",
+          "FUN_0003a92c(0x3a92c)"
+        ],
+        "callees": [],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "v0": "iVar1",
+        "v1": "iVar5",
+        "v2": "piVar2",
+        "v3": "puVar7",
+        "v4": "uVar3",
+        "v5": "uVar4",
+        "v6": "uVar6"
+      }
+    },
+    {
+      "addr": "0x33ec8",
+      "name": "FUN_00033ec8",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "int FUN_00033ec8(int param_1,int param_2);",
+      "before_c": "\r\nint FUN_00033ec8(int param_1,int param_2)\r\n\r\n{\r\n  int iVar1;\r\n  uint uVar2;\r\n  ulonglong uVar3;\r\n  int iVar4;\r\n  int *piVar5;\r\n  \r\n  iVar1 = *(int *)(param_2 + 4);\r\n  iVar4 = 0;\r\n  if (iVar1 == *(int *)(param_1 + 4)) {\r\n    iVar4 = *(int *)(param_2 + 8);\r\n    if (iVar4 == 0) {\r\n      uVar2 = *(uint *)(iVar1 + 0x8c);\r\n      uVar3 = (ulonglong)uVar2;\r\n      if (uVar3 != 0) {\r\n        piVar5 = (int *)(*(int *)(iVar1 + 0x5c) + -4);\r\n        do {\r\n          piVar5 = piVar5 + 1;\r\n          if (param_2 == *piVar5) {\r\n            iVar4 = *(int *)(*(int *)(iVar1 + 0x5c) + uVar2 * 4 + -4);\r\n            *(uint *)(iVar1 + 0x8c) = uVar2 - 1;\r\n            *piVar5 = iVar4;\r\n            break;\r\n          }\r\n          uVar3 = uVar3 - 1;\r\n        } while (uVar3 != 0);\r\n      }\r\n      (**(code **)(**(int **)(param_2 + 0x30) + 0x14))();\r\n    }\r\n    else {\r\n      if (param_2 == *(int *)(iVar4 + 0x1c)) {\r\n        *(undefined4 *)(iVar4 + 0x1c) = *(undefined4 *)(*(int *)(iVar4 + 0x1c) + 0x28);\r\n      }\r\n      if (param_2 == *(int *)(iVar4 + 0x20)) {\r\n        *(undefined4 *)(iVar4 + 0x20) = *(undefined4 *)(*(int *)(iVar4 + 0x20) + 0x24);\r\n      }\r\n      iVar1 = *(int *)(param_2 + 0x24);\r\n      iVar4 = *(int *)(param_2 + 0x28);\r\n      if (iVar1 != 0) {\r\n        *(int *)(iVar1 + 0x28) = iVar4;\r\n      }\r\n      if (iVar4 != 0) {\r\n        *(int *)(iVar4 + 0x24) = iVar1;\r\n      }\r\n    }\r\n    iVar1 = *(int *)(param_1 + 0x1c);\r\n    if (iVar1 == 0) {\r\n      *(int *)(param_1 + 0x20) = param_2;\r\n    }\r\n    else {\r\n      *(int *)(iVar1 + 0x24) = param_2;\r\n    }\r\n    *(int *)(param_2 + 0x28) = iVar1;\r\n    *(undefined4 *)(param_2 + 0x24) = 0;\r\n    *(int *)(param_1 + 0x1c) = param_2;\r\n    *(int *)(param_2 + 8) = param_1;\r\n    iVar4 = param_2;\r\n  }\r\n  return iVar4;\r\n}\r\n\r\n",
+      "code": "int fn_33ec8(int p0,int p1)\r\n\r\n{\r\n  int v0;\r\n  u32 v3;\r\n  u64 v4;\r\n  int v1;\r\n  int *v2;\r\n  \r\n  v0 = *(int *)(p1 + 4);\r\n  v1 = 0;\r\n  if (v0 == *(int *)(p0 + 4)) {\r\n    v1 = *(int *)(p1 + 8);\r\n    if (v1 == 0) {\r\n      v3 = *(u32 *)(v0 + 0x8c);\r\n      v4 = (u64)v3;\r\n      if (v4 != 0) {\r\n        v2 = (int *)(*(int *)(v0 + 0x5c) + -4);\r\n        do {\r\n          v2 = v2 + 1;\r\n          if (p1 == *v2) {\r\n            v1 = *(int *)(*(int *)(v0 + 0x5c) + v3 * 4 + -4);\r\n            *(u32 *)(v0 + 0x8c) = v3 - 1;\r\n            *v2 = v1;\r\n            break;\r\n          }\r\n          v4 = v4 - 1;\r\n        } while (v4 != 0);\r\n      }\r\n      (**(code **)(**(int **)(p1 + 0x30) + 0x14))();\r\n    }\r\n    else {\r\n      if (p1 == *(int *)(v1 + 0x1c)) {\r\n        *(u32 *)(v1 + 0x1c) = *(u32 *)(*(int *)(v1 + 0x1c) + 0x28);\r\n      }\r\n      if (p1 == *(int *)(v1 + 0x20)) {\r\n        *(u32 *)(v1 + 0x20) = *(u32 *)(*(int *)(v1 + 0x20) + 0x24);\r\n      }\r\n      v0 = *(int *)(p1 + 0x24);\r\n      v1 = *(int *)(p1 + 0x28);\r\n      if (v0 != 0) {\r\n        *(int *)(v0 + 0x28) = v1;\r\n      }\r\n      if (v1 != 0) {\r\n        *(int *)(v1 + 0x24) = v0;\r\n      }\r\n    }\r\n    v0 = *(int *)(p0 + 0x1c);\r\n    if (v0 == 0) {\r\n      *(int *)(p0 + 0x20) = p1;\r\n    }\r\n    else {\r\n      *(int *)(v0 + 0x24) = p1;\r\n    }\r\n    *(int *)(p1 + 0x28) = v0;\r\n    *(u32 *)(p1 + 0x24) = 0;\r\n    *(int *)(p0 + 0x1c) = p1;\r\n    *(int *)(p1 + 8) = p0;\r\n    v1 = p1;\r\n  }\r\n  return v1;\r\n}",
+      "params": [
+        "p0",
+        "p1"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 28,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 32,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p1",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 48,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "R"
+        },
+        {
+          "base": "v0",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v0",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v0",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v0",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 28,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 32,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v2",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call",
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_00037c44(0x37c44)"
+        ],
+        "callees": [],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "v0": "iVar1",
+        "v1": "iVar4",
+        "v2": "piVar5",
+        "v3": "uVar2",
+        "v4": "uVar3"
+      }
+    },
+    {
+      "addr": "0x34008",
+      "name": "FUN_00034008",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "int FUN_00034008(int param_1,int param_2,int param_3);",
+      "before_c": "\r\nint FUN_00034008(int param_1,int param_2,int param_3)\r\n\r\n{\r\n  uint uVar1;\r\n  int iVar3;\r\n  ulonglong uVar2;\r\n  int *piVar4;\r\n  int iVar5;\r\n  \r\n  iVar3 = *(int *)(param_3 + 4);\r\n  iVar5 = 0;\r\n  if ((iVar3 == *(int *)(param_1 + 4)) && (*(int *)(param_2 + 8) == param_1)) {\r\n    if (param_2 != param_3) {\r\n      if (*(int *)(param_2 + 0x28) == 0) {\r\n        iVar3 = FUN_00033b10();\r\n        return iVar3;\r\n      }\r\n      iVar5 = *(int *)(param_3 + 8);\r\n      if (iVar5 == 0) {\r\n        uVar1 = *(uint *)(iVar3 + 0x8c);\r\n        uVar2 = (ulonglong)uVar1;\r\n        if (uVar2 != 0) {\r\n          piVar4 = (int *)(*(int *)(iVar3 + 0x5c) + -4);\r\n          do {\r\n            piVar4 = piVar4 + 1;\r\n            if (param_3 == *piVar4) {\r\n              iVar5 = *(int *)(*(int *)(iVar3 + 0x5c) + uVar1 * 4 + -4);\r\n              *(uint *)(iVar3 + 0x8c) = uVar1 - 1;\r\n              *piVar4 = iVar5;\r\n              break;\r\n            }\r\n            uVar2 = uVar2 - 1;\r\n          } while (uVar2 != 0);\r\n        }\r\n        (**(code **)(**(int **)(param_3 + 0x30) + 0x14))();\r\n      }\r\n      else {\r\n        if (param_3 == *(int *)(iVar5 + 0x1c)) {\r\n          *(undefined4 *)(iVar5 + 0x1c) = *(undefined4 *)(*(int *)(iVar5 + 0x1c) + 0x28);\r\n        }\r\n        if (param_3 == *(int *)(iVar5 + 0x20)) {\r\n          *(undefined4 *)(iVar5 + 0x20) = *(undefined4 *)(*(int *)(iVar5 + 0x20) + 0x24);\r\n        }\r\n        iVar3 = *(int *)(param_3 + 0x24);\r\n        iVar5 = *(int *)(param_3 + 0x28);\r\n        if (iVar3 != 0) {\r\n          *(int *)(iVar3 + 0x28) = iVar5;\r\n        }\r\n        if (iVar5 != 0) {\r\n          *(int *)(iVar5 + 0x24) = iVar3;\r\n        }\r\n        *(undefined4 *)(param_3 + 0x28) = 0;\r\n      }\r\n      iVar3 = *(int *)(param_2 + 0x28);\r\n      *(int *)(param_3 + 0x24) = param_2;\r\n      *(int *)(param_3 + 0x28) = iVar3;\r\n      *(int *)(iVar3 + 0x24) = param_3;\r\n      *(int *)(param_2 + 0x28) = param_3;\r\n      *(int *)(param_3 + 8) = param_1;\r\n    }\r\n    iVar5 = param_3;\r\n  }\r\n  return iVar5;\r\n}\r\n\r\n",
+      "code": "int fn_34008(int p0,int p1,int p2)\r\n\r\n{\r\n  u32 v3;\r\n  int v0;\r\n  u64 v4;\r\n  int *v2;\r\n  int v1;\r\n  \r\n  v0 = *(int *)(p2 + 4);\r\n  v1 = 0;\r\n  if ((v0 == *(int *)(p0 + 4)) && (*(int *)(p1 + 8) == p0)) {\r\n    if (p1 != p2) {\r\n      if (*(int *)(p1 + 0x28) == 0) {\r\n        v0 = FUN_00033b10();\r\n        return v0;\r\n      }\r\n      v1 = *(int *)(p2 + 8);\r\n      if (v1 == 0) {\r\n        v3 = *(u32 *)(v0 + 0x8c);\r\n        v4 = (u64)v3;\r\n        if (v4 != 0) {\r\n          v2 = (int *)(*(int *)(v0 + 0x5c) + -4);\r\n          do {\r\n            v2 = v2 + 1;\r\n            if (p2 == *v2) {\r\n              v1 = *(int *)(*(int *)(v0 + 0x5c) + v3 * 4 + -4);\r\n              *(u32 *)(v0 + 0x8c) = v3 - 1;\r\n              *v2 = v1;\r\n              break;\r\n            }\r\n            v4 = v4 - 1;\r\n          } while (v4 != 0);\r\n        }\r\n        (**(code **)(**(int **)(p2 + 0x30) + 0x14))();\r\n      }\r\n      else {\r\n        if (p2 == *(int *)(v1 + 0x1c)) {\r\n          *(u32 *)(v1 + 0x1c) = *(u32 *)(*(int *)(v1 + 0x1c) + 0x28);\r\n        }\r\n        if (p2 == *(int *)(v1 + 0x20)) {\r\n          *(u32 *)(v1 + 0x20) = *(u32 *)(*(int *)(v1 + 0x20) + 0x24);\r\n        }\r\n        v0 = *(int *)(p2 + 0x24);\r\n        v1 = *(int *)(p2 + 0x28);\r\n        if (v0 != 0) {\r\n          *(int *)(v0 + 0x28) = v1;\r\n        }\r\n        if (v1 != 0) {\r\n          *(int *)(v1 + 0x24) = v0;\r\n        }\r\n        *(u32 *)(p2 + 0x28) = 0;\r\n      }\r\n      v0 = *(int *)(p1 + 0x28);\r\n      *(int *)(p2 + 0x24) = p1;\r\n      *(int *)(p2 + 0x28) = v0;\r\n      *(int *)(v0 + 0x24) = p2;\r\n      *(int *)(p1 + 0x28) = p2;\r\n      *(int *)(p2 + 8) = p0;\r\n    }\r\n    v1 = p2;\r\n  }\r\n  return v1;\r\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p2",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p2",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p2",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p2",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p2",
+          "offset": 48,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "R"
+        },
+        {
+          "base": "v0",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v0",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v0",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v0",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 28,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 32,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v2",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call",
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [],
+        "callees": [
+          "FUN_00033b10"
+        ],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3",
+        "v0": "iVar3",
+        "v1": "iVar5",
+        "v2": "piVar4",
+        "v3": "uVar1",
+        "v4": "uVar2"
+      }
+    },
+    {
+      "addr": "0x34430",
+      "name": "FUN_00034430",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "char * FUN_00034430(int *param_1,char *param_2,int *param_3,undefined4 param_4);",
+      "before_c": "\r\nchar * FUN_00034430(int *param_1,char *param_2,int *param_3,undefined4 param_4)\r\n\r\n{\r\n  int iVar1;\r\n  uint uVar2;\r\n  int *piVar3;\r\n  undefined4 uVar4;\r\n  int *piVar5;\r\n  int iVar6;\r\n  int iVar7;\r\n  int iVar8;\r\n  int iVar9;\r\n  ulonglong uVar10;\r\n  undefined4 *puVar11;\r\n  char *unaff__r15;\r\n  char *pcVar12;\r\n  byte in_cr0;\r\n  byte in_cr1;\r\n  byte in_cr2;\r\n  byte bVar13;\r\n  byte in_cr3;\r\n  byte unaff_cr4;\r\n  byte in_cr5;\r\n  byte in_cr6;\r\n  byte in_cr7;\r\n  uint local_58;\r\n  int local_54;\r\n  int local_50;\r\n  int *local_4c;\r\n  uint local_48;\r\n  \r\n  local_48 = (uint)(in_cr0 & 0xf) << 0x1c | (uint)(in_cr1 & 0xf) << 0x18 |\r\n             (uint)(in_cr2 & 0xf) << 0x14 | (uint)(in_cr3 & 0xf) << 0x10 |\r\n             (uint)(unaff_cr4 & 0xf) << 0xc | (uint)(in_cr5 & 0xf) << 8 | (uint)(in_cr6 & 0xf) << 4\r\n             | (uint)(in_cr7 & 0xf);\r\n  iVar1 = param_1[1];\r\n  iVar6 = *(int *)(iVar1 + 0x58) + 1;\r\n  *(int *)(iVar1 + 0x58) = iVar6;\r\n  iVar7 = iVar1;\r\n  if (iVar6 == 500) {\r\n    FUN_00034c38(iVar1,0x12,*(undefined4 *)(iVar1 + 0x54),\"Element nesting is too deep.\");\r\n    iVar7 = param_1[1];\r\n  }\r\n  pcVar12 = (char *)0x0;\r\n  if (*(int *)(iVar7 + 0x38) == 0) {\r\n    uVar4 = 1;\r\n    bVar13 = (param_3 == (int *)0x0) << 1;\r\nLAB_00034588:\r\n    if ((param_2 != (char *)0x0) && (*param_2 != '\\0')) {\r\n      local_4c = (int *)0x0;\r\n      uVar4 = FUN_00032d7c(param_1[1],param_2,&local_4c,uVar4);\r\n      if (local_4c != (int *)0x0) {\r\n        iVar7 = local_4c[6];\r\n        local_58 = 0;\r\n        local_54 = 0;\r\n        local_50 = 0;\r\n        param_2 = (char *)(**(code **)(*local_4c + 0x44))(local_4c,uVar4,&local_58,param_4);\r\n        piVar3 = local_4c;\r\n        if (param_2 != (char *)0x0) {\r\n          piVar5 = (int *)(**(code **)(*local_4c + 0x10))(local_4c);\r\n          if ((piVar5 == (int *)0x0) ||\r\n             ((iVar6 = (**(code **)(*param_1 + 0xc))(param_1), iVar6 != 0 &&\r\n              (((int *)param_1[7] == (int *)0x0 ||\r\n               (((iVar6 = (**(code **)(*(int *)param_1[7] + 0x10))(), iVar6 != 0 &&\r\n                 ((int *)param_1[8] != (int *)0x0)) &&\r\n                (iVar6 = (**(code **)(*(int *)param_1[8] + 0x10))(), iVar6 != 0)))))))) {\r\n            piVar5 = (int *)(**(code **)*piVar3)(piVar3);\r\n            if (piVar5 == (int *)0x0) {\r\nLAB_000349dc:\r\n              FUN_00033b10(param_1,piVar3);\r\n              iVar6 = 0;\r\n            }\r\n            else {\r\n              iVar6 = piVar5[0xd];\r\n              if (iVar6 != 2) {\r\n                if (local_54 == local_50) {\r\n                  if (iVar6 != 0) goto LAB_000349dc;\r\n                }\r\n                else if (iVar6 == 0) {\r\n                  iVar6 = FUN_00031d08(&local_58);\r\n                  iVar8 = (**(code **)(*piVar5 + 0x24))(piVar5);\r\n                  iVar9 = 0;\r\n                  if (iVar8 == 0) {\r\n                    iVar9 = FUN_00031d08(piVar5 + 3);\r\n                  }\r\n                  if ((iVar6 == iVar9) || (iVar6 = FUN_00070fe0(iVar6,iVar9,0x7fffffff), iVar6 == 0)\r\n                     ) goto LAB_000349dc;\r\n                }\r\n                iVar6 = param_1[1];\r\n                iVar8 = (**(code **)(*piVar5 + 0x24))(piVar5);\r\n                uVar4 = 0;\r\n                if (iVar8 == 0) {\r\n                  uVar4 = FUN_00031d08(piVar5 + 3);\r\n                }\r\n                FUN_00034c38(iVar6,0xe,iVar7,\"XMLElement name=%s\",uVar4);\r\n                iVar7 = piVar3[2];\r\n                if (iVar7 == 0) {\r\n                  (**(code **)(*(int *)piVar3[0xc] + 0x14))();\r\n                  iVar7 = (**(code **)(*piVar3 + 0xc))(piVar3);\r\n                  if (iVar7 == 0) {\r\n                    iVar6 = piVar3[1];\r\n                    iVar7 = *(int *)(iVar6 + 0x8c);\r\n                    if (iVar7 != 0) {\r\n                      iVar8 = *(int *)(iVar6 + 0x5c);\r\n                      puVar11 = (undefined4 *)(iVar8 + -4);\r\n                      iVar9 = iVar7;\r\n                      do {\r\n                        puVar11 = puVar11 + 1;\r\n                        if (piVar3 == (int *)*puVar11) goto LAB_00034a80;\r\n                        iVar9 = iVar9 + -1;\r\n                      } while (iVar9 != 0);\r\n                    }\r\n                  }\r\n                  goto LAB_00034a98;\r\n                }\r\n                goto LAB_00034910;\r\n              }\r\n              if ((!(bool)(bVar13 >> 1 & 1)) && (piVar5 + 3 != param_3)) {\r\n                if (((*param_3 & 0x200) != 0) && (param_3[1] != 0)) {\r\n                  FUN_0003ec98();\r\n                }\r\n                *param_3 = 0;\r\n                iVar7 = piVar5[3];\r\n                param_3[1] = 0;\r\n                param_3[2] = 0;\r\n                iVar6 = piVar5[4];\r\n                *param_3 = iVar7;\r\n                iVar7 = piVar5[5];\r\n                param_3[1] = iVar6;\r\n                param_3[2] = iVar7;\r\n                piVar5[3] = 0;\r\n                piVar5[4] = 0;\r\n                piVar5[5] = 0;\r\n              }\r\n              (**(code **)(*(int *)piVar3[0xc] + 0x14))();\r\n              iVar7 = (**(code **)(*piVar3 + 0xc))(piVar3);\r\n              if (iVar7 == 0) {\r\n                iVar7 = piVar3[1];\r\n                uVar2 = *(uint *)(iVar7 + 0x8c);\r\n                uVar10 = (ulonglong)uVar2;\r\n                if (uVar10 != 0) {\r\n                  puVar11 = (undefined4 *)(*(int *)(iVar7 + 0x5c) + -4);\r\n                  do {\r\n                    puVar11 = puVar11 + 1;\r\n                    if (piVar3 == (int *)*puVar11) {\r\n                      uVar4 = *(undefined4 *)(*(int *)(iVar7 + 0x5c) + uVar2 * 4 + -4);\r\n                      *(uint *)(iVar7 + 0x8c) = uVar2 - 1;\r\n                      *puVar11 = uVar4;\r\n                      break;\r\n                    }\r\n                    uVar10 = uVar10 - 1;\r\n                  } while (uVar10 != 0);\r\n                }\r\n              }\r\n              piVar5 = (int *)piVar3[0xc];\r\n              (**(code **)(*piVar3 + 0x3c))(piVar3);\r\n              (**(code **)(*piVar5 + 0x10))(piVar5,piVar3);\r\n              iVar6 = 1;\r\n              unaff__r15 = param_2;\r\n            }\r\n            goto LAB_00034acc;\r\n          }\r\n          iVar6 = param_1[1];\r\n          iVar8 = (**(code **)(*piVar5 + 0x24))(piVar5);\r\n          uVar4 = 0;\r\n          if (iVar8 == 0) {\r\n            uVar4 = FUN_00031d08(piVar5 + 3);\r\n          }\r\n          FUN_00034c38(iVar6,0xb,iVar7,\"XMLDeclaration value=%s\",uVar4);\r\n          iVar7 = piVar3[2];\r\n          if (iVar7 == 0) {\r\n            (**(code **)(*(int *)piVar3[0xc] + 0x14))();\r\n            iVar7 = (**(code **)(*piVar3 + 0xc))(piVar3);\r\n            if (iVar7 == 0) {\r\n              iVar6 = piVar3[1];\r\n              iVar7 = *(int *)(iVar6 + 0x8c);\r\n              if (iVar7 != 0) {\r\n                iVar8 = *(int *)(iVar6 + 0x5c);\r\n                puVar11 = (undefined4 *)(iVar8 + -4);\r\n                iVar9 = iVar7;\r\n                do {\r\n                  puVar11 = puVar11 + 1;\r\n                  if (piVar3 == (int *)*puVar11) goto LAB_00034a80;\r\n                  iVar9 = iVar9 + -1;\r\n                } while (iVar9 != 0);\r\n              }\r\n            }\r\n            goto LAB_00034a98;\r\n          }\r\nLAB_00034910:\r\n          FUN_00033cb0(iVar7,piVar3);\r\n          goto LAB_00034ac8;\r\n        }\r\n        if (local_4c != (int *)0x0) {\r\n          if (local_4c[2] == 0) {\r\n            (**(code **)(*(int *)local_4c[0xc] + 0x14))();\r\n            iVar6 = (**(code **)(*piVar3 + 0xc))(piVar3);\r\n            if (iVar6 == 0) {\r\n              iVar6 = piVar3[1];\r\n              uVar2 = *(uint *)(iVar6 + 0x8c);\r\n              uVar10 = (ulonglong)uVar2;\r\n              if (uVar10 != 0) {\r\n                puVar11 = (undefined4 *)(*(int *)(iVar6 + 0x5c) + -4);\r\n                do {\r\n                  puVar11 = puVar11 + 1;\r\n                  if (piVar3 == (int *)*puVar11) {\r\n                    uVar4 = *(undefined4 *)(*(int *)(iVar6 + 0x5c) + uVar2 * 4 + -4);\r\n                    *(uint *)(iVar6 + 0x8c) = uVar2 - 1;\r\n                    *puVar11 = uVar4;\r\n                    break;\r\n                  }\r\n                  uVar10 = uVar10 - 1;\r\n                } while (uVar10 != 0);\r\n              }\r\n            }\r\n            piVar5 = (int *)piVar3[0xc];\r\n            (**(code **)(*piVar3 + 0x3c))(piVar3);\r\n            (**(code **)(*piVar5 + 0x10))(piVar5,piVar3);\r\n          }\r\n          else {\r\n            FUN_00033cb0(local_4c[2],local_4c);\r\n          }\r\n        }\r\n        iVar6 = 3;\r\n        if (*(int *)(param_1[1] + 0x38) == 0) {\r\n          FUN_00034c38(param_1[1],0xf,iVar7,0);\r\n        }\r\n        goto LAB_00034acc;\r\n      }\r\n    }\r\n  }\r\nLAB_000344ec:\r\n  *(int *)(iVar1 + 0x58) = *(int *)(iVar1 + 0x58) + -1;\r\n  return pcVar12;\r\nLAB_00034a80:\r\n  uVar4 = *(undefined4 *)(iVar8 + iVar7 * 4 + -4);\r\n  *(int *)(iVar6 + 0x8c) = iVar7 + -1;\r\n  *puVar11 = uVar4;\r\nLAB_00034a98:\r\n  piVar5 = (int *)piVar3[0xc];\r\n  (**(code **)(*piVar3 + 0x3c))(piVar3);\r\n  (**(code **)(*piVar5 + 0x10))(piVar5,piVar3);\r\nLAB_00034ac8:\r\n  iVar6 = 3;\r\nLAB_00034acc:\r\n  if (((local_58 & 0x200) != 0) && (local_54 != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  uVar4 = 0;\r\n  if (iVar6 != 0) goto LAB_00034b24;\r\n  goto LAB_00034588;\r\nLAB_00034b24:\r\n  if (iVar6 != 3) {\r\n    pcVar12 = unaff__r15;\r\n  }\r\n  goto LAB_000344ec;\r\n}\r\n\r\n",
+      "code": "char * fn_34430(int *p0,char *p1,int *p2,u32 p3)\r\n\r\n{\r\n  int v1;\r\n  u32 v23;\r\n  int *v19;\r\n  u32 v24;\r\n  int *v20;\r\n  int v2;\r\n  int v3;\r\n  int v4;\r\n  int v5;\r\n  u64 v22;\r\n  u32 *v21;\r\n  char *v25;\r\n  char *v18;\r\n  u8 v6;\r\n  u8 v7;\r\n  u8 v8;\r\n  u8 v0;\r\n  u8 v9;\r\n  u8 v26;\r\n  u8 v10;\r\n  u8 v11;\r\n  u8 v12;\r\n  u32 v17;\r\n  int v16;\r\n  int v15;\r\n  int *v14;\r\n  u32 v13;\r\n  \r\n  v13 = (u32)(v6 & 0xf) << 0x1c | (u32)(v7 & 0xf) << 0x18 |\r\n             (u32)(v8 & 0xf) << 0x14 | (u32)(v9 & 0xf) << 0x10 |\r\n             (u32)(v26 & 0xf) << 0xc | (u32)(v10 & 0xf) << 8 | (u32)(v11 & 0xf) << 4\r\n             | (u32)(v12 & 0xf);\r\n  v1 = p0[1];\r\n  v2 = *(int *)(v1 + 0x58) + 1;\r\n  *(int *)(v1 + 0x58) = v2;\r\n  v3 = v1;\r\n  if (v2 == 500) {\r\n    FUN_00034c38(v1,0x12,*(u32 *)(v1 + 0x54),\"Element nesting is too deep.\");\r\n    v3 = p0[1];\r\n  }\r\n  v18 = (char *)0x0;\r\n  if (*(int *)(v3 + 0x38) == 0) {\r\n    v24 = 1;\r\n    v0 = (p2 == (int *)0x0) << 1;\r\nLAB_00034588:\r\n    if ((p1 != (char *)0x0) && (*p1 != '\\0')) {\r\n      v14 = (int *)0x0;\r\n      v24 = FUN_00032d7c(p0[1],p1,&v14,v24);\r\n      if (v14 != (int *)0x0) {\r\n        v3 = v14[6];\r\n        v17 = 0;\r\n        v16 = 0;\r\n        v15 = 0;\r\n        p1 = (char *)(**(code **)(*v14 + 0x44))(v14,v24,&v17,p3);\r\n        v19 = v14;\r\n        if (p1 != (char *)0x0) {\r\n          v20 = (int *)(**(code **)(*v14 + 0x10))(v14);\r\n          if ((v20 == (int *)0x0) ||\r\n             ((v2 = (**(code **)(*p0 + 0xc))(p0), v2 != 0 &&\r\n              (((int *)p0[7] == (int *)0x0 ||\r\n               (((v2 = (**(code **)(*(int *)p0[7] + 0x10))(), v2 != 0 &&\r\n                 ((int *)p0[8] != (int *)0x0)) &&\r\n                (v2 = (**(code **)(*(int *)p0[8] + 0x10))(), v2 != 0)))))))) {\r\n            v20 = (int *)(**(code **)*v19)(v19);\r\n            if (v20 == (int *)0x0) {\r\nLAB_000349dc:\r\n              FUN_00033b10(p0,v19);\r\n              v2 = 0;\r\n            }\r\n            else {\r\n              v2 = v20[0xd];\r\n              if (v2 != 2) {\r\n                if (v16 == v15) {\r\n                  if (v2 != 0) goto LAB_000349dc;\r\n                }\r\n                else if (v2 == 0) {\r\n                  v2 = FUN_00031d08(&v17);\r\n                  v4 = (**(code **)(*v20 + 0x24))(v20);\r\n                  v5 = 0;\r\n                  if (v4 == 0) {\r\n                    v5 = FUN_00031d08(v20 + 3);\r\n                  }\r\n                  if ((v2 == v5) || (v2 = FUN_00070fe0(v2,v5,0x7fffffff), v2 == 0)\r\n                     ) goto LAB_000349dc;\r\n                }\r\n                v2 = p0[1];\r\n                v4 = (**(code **)(*v20 + 0x24))(v20);\r\n                v24 = 0;\r\n                if (v4 == 0) {\r\n                  v24 = FUN_00031d08(v20 + 3);\r\n                }\r\n                FUN_00034c38(v2,0xe,v3,\"XMLElement name=%s\",v24);\r\n                v3 = v19[2];\r\n                if (v3 == 0) {\r\n                  (**(code **)(*(int *)v19[0xc] + 0x14))();\r\n                  v3 = (**(code **)(*v19 + 0xc))(v19);\r\n                  if (v3 == 0) {\r\n                    v2 = v19[1];\r\n                    v3 = *(int *)(v2 + 0x8c);\r\n                    if (v3 != 0) {\r\n                      v4 = *(int *)(v2 + 0x5c);\r\n                      v21 = (u32 *)(v4 + -4);\r\n                      v5 = v3;\r\n                      do {\r\n                        v21 = v21 + 1;\r\n                        if (v19 == (int *)*v21) goto LAB_00034a80;\r\n                        v5 = v5 + -1;\r\n                      } while (v5 != 0);\r\n                    }\r\n                  }\r\n                  goto LAB_00034a98;\r\n                }\r\n                goto LAB_00034910;\r\n              }\r\n              if ((!(bool)(v0 >> 1 & 1)) && (v20 + 3 != p2)) {\r\n                if (((*p2 & 0x200) != 0) && (p2[1] != 0)) {\r\n                  FUN_0003ec98();\r\n                }\r\n                *p2 = 0;\r\n                v3 = v20[3];\r\n                p2[1] = 0;\r\n                p2[2] = 0;\r\n                v2 = v20[4];\r\n                *p2 = v3;\r\n                v3 = v20[5];\r\n                p2[1] = v2;\r\n                p2[2] = v3;\r\n                v20[3] = 0;\r\n                v20[4] = 0;\r\n                v20[5] = 0;\r\n              }\r\n              (**(code **)(*(int *)v19[0xc] + 0x14))();\r\n              v3 = (**(code **)(*v19 + 0xc))(v19);\r\n              if (v3 == 0) {\r\n                v3 = v19[1];\r\n                v23 = *(u32 *)(v3 + 0x8c);\r\n                v22 = (u64)v23;\r\n                if (v22 != 0) {\r\n                  v21 = (u32 *)(*(int *)(v3 + 0x5c) + -4);\r\n                  do {\r\n                    v21 = v21 + 1;\r\n                    if (v19 == (int *)*v21) {\r\n                      v24 = *(u32 *)(*(int *)(v3 + 0x5c) + v23 * 4 + -4);\r\n                      *(u32 *)(v3 + 0x8c) = v23 - 1;\r\n                      *v21 = v24;\r\n                      break;\r\n                    }\r\n                    v22 = v22 - 1;\r\n                  } while (v22 != 0);\r\n                }\r\n              }\r\n              v20 = (int *)v19[0xc];\r\n              (**(code **)(*v19 + 0x3c))(v19);\r\n              (**(code **)(*v20 + 0x10))(v20,v19);\r\n              v2 = 1;\r\n              v25 = p1;\r\n            }\r\n            goto LAB_00034acc;\r\n          }\r\n          v2 = p0[1];\r\n          v4 = (**(code **)(*v20 + 0x24))(v20);\r\n          v24 = 0;\r\n          if (v4 == 0) {\r\n            v24 = FUN_00031d08(v20 + 3);\r\n          }\r\n          FUN_00034c38(v2,0xb,v3,\"XMLDeclaration value=%s\",v24);\r\n          v3 = v19[2];\r\n          if (v3 == 0) {\r\n            (**(code **)(*(int *)v19[0xc] + 0x14))();\r\n            v3 = (**(code **)(*v19 + 0xc))(v19);\r\n            if (v3 == 0) {\r\n              v2 = v19[1];\r\n              v3 = *(int *)(v2 + 0x8c);\r\n              if (v3 != 0) {\r\n                v4 = *(int *)(v2 + 0x5c);\r\n                v21 = (u32 *)(v4 + -4);\r\n                v5 = v3;\r\n                do {\r\n                  v21 = v21 + 1;\r\n                  if (v19 == (int *)*v21) goto LAB_00034a80;\r\n                  v5 = v5 + -1;\r\n                } while (v5 != 0);\r\n              }\r\n            }\r\n            goto LAB_00034a98;\r\n          }\r\nLAB_00034910:\r\n          FUN_00033cb0(v3,v19);\r\n          goto LAB_00034ac8;\r\n        }\r\n        if (v14 != (int *)0x0) {\r\n          if (v14[2] == 0) {\r\n            (**(code **)(*(int *)v14[0xc] + 0x14))();\r\n            v2 = (**(code **)(*v19 + 0xc))(v19);\r\n            if (v2 == 0) {\r\n              v2 = v19[1];\r\n              v23 = *(u32 *)(v2 + 0x8c);\r\n              v22 = (u64)v23;\r\n              if (v22 != 0) {\r\n                v21 = (u32 *)(*(int *)(v2 + 0x5c) + -4);\r\n                do {\r\n                  v21 = v21 + 1;\r\n                  if (v19 == (int *)*v21) {\r\n                    v24 = *(u32 *)(*(int *)(v2 + 0x5c) + v23 * 4 + -4);\r\n                    *(u32 *)(v2 + 0x8c) = v23 - 1;\r\n                    *v21 = v24;\r\n                    break;\r\n                  }\r\n                  v22 = v22 - 1;\r\n                } while (v22 != 0);\r\n              }\r\n            }\r\n            v20 = (int *)v19[0xc];\r\n            (**(code **)(*v19 + 0x3c))(v19);\r\n            (**(code **)(*v20 + 0x10))(v20,v19);\r\n          }\r\n          else {\r\n            FUN_00033cb0(v14[2],v14);\r\n          }\r\n        }\r\n        v2 = 3;\r\n        if (*(int *)(p0[1] + 0x38) == 0) {\r\n          FUN_00034c38(p0[1],0xf,v3,0);\r\n        }\r\n        goto LAB_00034acc;\r\n      }\r\n    }\r\n  }\r\nLAB_000344ec:\r\n  *(int *)(v1 + 0x58) = *(int *)(v1 + 0x58) + -1;\r\n  return v18;\r\nLAB_00034a80:\r\n  v24 = *(u32 *)(v4 + v3 * 4 + -4);\r\n  *(int *)(v2 + 0x8c) = v3 + -1;\r\n  *v21 = v24;\r\nLAB_00034a98:\r\n  v20 = (int *)v19[0xc];\r\n  (**(code **)(*v19 + 0x3c))(v19);\r\n  (**(code **)(*v20 + 0x10))(v20,v19);\r\nLAB_00034ac8:\r\n  v2 = 3;\r\nLAB_00034acc:\r\n  if (((v17 & 0x200) != 0) && (v16 != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  v24 = 0;\r\n  if (v2 != 0) goto LAB_00034b24;\r\n  goto LAB_00034588;\r\nLAB_00034b24:\r\n  if (v2 != 3) {\r\n    v18 = v25;\r\n  }\r\n  goto LAB_000344ec;\r\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v12",
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18",
+        "v19",
+        "v20",
+        "v21",
+        "v22",
+        "v23",
+        "v24",
+        "v25",
+        "v26"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 28,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 32,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 0,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p2",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p2",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p2",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v14",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v14",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v14",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v14",
+          "offset": 24,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v14",
+          "offset": 48,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v1",
+          "offset": 84,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v1",
+          "offset": 88,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v20",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v20",
+          "offset": 12,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v20",
+          "offset": 16,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v20",
+          "offset": 20,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v20",
+          "offset": 52,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v21",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v21",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v2",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v2",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v3",
+          "offset": 56,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v3",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v3",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call",
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [],
+        "callees": [
+          "FUN_00033b10",
+          "FUN_00034c38",
+          "FUN_00033cb0",
+          "FUN_0003ec98",
+          "FUN_00070fe0",
+          "FUN_00032d7c",
+          "FUN_00031d08"
+        ],
+        "strings": [
+          "Element nesting is too deep.",
+          "XMLDeclaration value=%s",
+          "XMLElement name=%s"
+        ],
+        "caller_bindings": [
+          {
+            "caller": "0x34430",
+            "callee": "0x34c38",
+            "src_var": "v1",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x34c38",
+            "src_var": "",
+            "dst_param": "p2",
+            "kind": "field_load",
+            "src_base": "v1",
+            "src_off": 84
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x32d7c",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "field_load",
+            "src_base": "p0",
+            "src_off": 4
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x32d7c",
+            "src_var": "p1",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x32d7c",
+            "src_var": "v24",
+            "dst_param": "p3",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x33cb0",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "field_load",
+            "src_base": "v14",
+            "src_off": 8
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x33cb0",
+            "src_var": "v14",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x31d08",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "subobject_addr",
+            "src_base": "v20",
+            "src_off": 12
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x34c38",
+            "src_var": "v2",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x34c38",
+            "src_var": "v3",
+            "dst_param": "p2",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x34c38",
+            "src_var": "v24",
+            "dst_param": "p4",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x70fe0",
+            "src_var": "v2",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x70fe0",
+            "src_var": "v5",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x33cb0",
+            "src_var": "v3",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x33cb0",
+            "src_var": "v19",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x34c38",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "field_load",
+            "src_base": "p0",
+            "src_off": 4
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x33b10",
+            "src_var": "p0",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34430",
+            "callee": "0x33b10",
+            "src_var": "v19",
+            "dst_param": "p1",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3",
+        "p3": "param_4",
+        "v0": "bVar13",
+        "v1": "iVar1",
+        "v2": "iVar6",
+        "v3": "iVar7",
+        "v4": "iVar8",
+        "v5": "iVar9",
+        "v6": "in_cr0",
+        "v7": "in_cr1",
+        "v8": "in_cr2",
+        "v9": "in_cr3",
+        "v10": "in_cr5",
+        "v11": "in_cr6",
+        "v12": "in_cr7",
+        "v13": "local_48",
+        "v14": "local_4c",
+        "v15": "local_50",
+        "v16": "local_54",
+        "v17": "local_58",
+        "v18": "pcVar12",
+        "v19": "piVar3",
+        "v20": "piVar5",
+        "v21": "puVar11",
+        "v22": "uVar10",
+        "v23": "uVar2",
+        "v24": "uVar4",
+        "v25": "unaff__r15",
+        "v26": "unaff_cr4"
+      }
+    },
+    {
+      "addr": "0x34c38",
+      "name": "FUN_00034c38",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_00034c38(int param_1,int param_2,undefined4 param_3,int param_4,undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,undefined4 param_9);",
+      "before_c": "\r\nvoid FUN_00034c38(int param_1,int param_2,undefined4 param_3,int param_4,undefined4 param_5,\r\n                 undefined4 param_6,undefined4 param_7,undefined4 param_8,undefined4 param_9)\r\n\r\n{\r\n  int iVar1;\r\n  int iVar2;\r\n  int iVar3;\r\n  int local_48;\r\n  int local_44;\r\n  undefined4 local_40;\r\n  int local_3c;\r\n  undefined4 local_38;\r\n  undefined4 local_34;\r\n  undefined4 local_30;\r\n  undefined4 local_2c;\r\n  undefined2 local_28 [2];\r\n  undefined1 *local_24;\r\n  int *local_20;\r\n  \r\n  *(int *)(param_1 + 0x38) = param_2;\r\n  *(undefined4 *)(param_1 + 0x4c) = param_3;\r\n  local_48 = param_1;\r\n  local_44 = param_2;\r\n  local_40 = param_3;\r\n  local_3c = param_4;\r\n  local_38 = param_5;\r\n  local_34 = param_6;\r\n  local_30 = param_7;\r\n  local_2c = param_8;\r\n  if (((*(byte *)(param_1 + 0x42) & 2) != 0) && (*(int *)(param_1 + 0x44) != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  *(undefined4 *)(param_1 + 0x40) = 0;\r\n  *(undefined4 *)(param_1 + 0x44) = 0;\r\n  *(undefined4 *)(param_1 + 0x48) = 0;\r\n  iVar1 = FUN_00075ed4(1000);\r\n  FUN_00068858(iVar1,1000,\"Error=%s ErrorID=%d (0x%x) Line number=%d\",\r\n               (&PTR_s_XML_SUCCESS_0009a6c0)[param_2],param_2,param_2,param_3);\r\n  if (param_4 != 0) {\r\n    iVar2 = FUN_00073834(iVar1);\r\n    FUN_00068858(iVar1 + iVar2,1000 - iVar2,&DAT_000862ce);\r\n    iVar2 = FUN_00073834(iVar1);\r\n    local_20 = &local_48;\r\n    local_24 = (undefined1 *)&param_9;\r\n    local_28[0] = 0x400;\r\n    FUN_0006b720(iVar1 + iVar2,1000 - iVar2,param_4,local_28);\r\n  }\r\n  if (((*(byte *)(param_1 + 0x42) & 2) != 0) && (*(int *)(param_1 + 0x44) != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  iVar2 = FUN_00073834(iVar1);\r\n  iVar3 = FUN_00075ed4(iVar2 + 1);\r\n  *(int *)(param_1 + 0x44) = iVar3;\r\n  FUN_00073a68(iVar3,iVar1,iVar2 + 1);\r\n  *(int *)(param_1 + 0x48) = iVar3 + iVar2;\r\n  *(undefined4 *)(param_1 + 0x40) = 0x200;\r\n  FUN_0003ec98(iVar1);\r\n  return;\r\n}\r\n\r\n",
+      "code": "void fn_34c38(int p0,int p1,u32 p2,int p3,u32 p4,\r\n                 u32 p5,u32 p6,u32 p7,u32 p8)\r\n\r\n{\r\n  int v0;\r\n  int v1;\r\n  int v2;\r\n  int v13;\r\n  int v12;\r\n  u32 v11;\r\n  int v10;\r\n  u32 v9;\r\n  u32 v8;\r\n  u32 v7;\r\n  u32 v6;\r\n  u16 v5 [2];\r\n  u8 *v4;\r\n  int *v3;\r\n  \r\n  *(int *)(p0 + 0x38) = p1;\r\n  *(u32 *)(p0 + 0x4c) = p2;\r\n  v13 = p0;\r\n  v12 = p1;\r\n  v11 = p2;\r\n  v10 = p3;\r\n  v9 = p4;\r\n  v8 = p5;\r\n  v7 = p6;\r\n  v6 = p7;\r\n  if (((*(u8 *)(p0 + 0x42) & 2) != 0) && (*(int *)(p0 + 0x44) != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  *(u32 *)(p0 + 0x40) = 0;\r\n  *(u32 *)(p0 + 0x44) = 0;\r\n  *(u32 *)(p0 + 0x48) = 0;\r\n  v0 = FUN_00075ed4(1000);\r\n  FUN_00068858(v0,1000,\"Error=%s ErrorID=%d (0x%x) Line number=%d\",\r\n               (&PTR_s_XML_SUCCESS_0009a6c0)[p1],p1,p1,p2);\r\n  if (p3 != 0) {\r\n    v1 = FUN_00073834(v0);\r\n    FUN_00068858(v0 + v1,1000 - v1,&DAT_000862ce);\r\n    v1 = FUN_00073834(v0);\r\n    v3 = &v13;\r\n    v4 = (u8 *)&p8;\r\n    v5[0] = 0x400;\r\n    FUN_0006b720(v0 + v1,1000 - v1,p3,v5);\r\n  }\r\n  if (((*(u8 *)(p0 + 0x42) & 2) != 0) && (*(int *)(p0 + 0x44) != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  v1 = FUN_00073834(v0);\r\n  v2 = FUN_00075ed4(v1 + 1);\r\n  *(int *)(p0 + 0x44) = v2;\r\n  FUN_00073a68(v2,v0,v1 + 1);\r\n  *(int *)(p0 + 0x48) = v2 + v1;\r\n  *(u32 *)(p0 + 0x40) = 0x200;\r\n  FUN_0003ec98(v0);\r\n  return;\r\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v12",
+        "v13"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 56,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 64,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 66,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 68,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 72,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 76,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        }
+      ],
+      "flags": [],
+      "graph": {
+        "callers": [
+          "FUN_0003a560(0x3a560)",
+          "FUN_00038ea0(0x38ea0)",
+          "FUN_00034430(0x34430)",
+          "FUN_0003a300(0x3a300)",
+          "FUN_00034e54(0x34e54)",
+          "FUN_0003a92c(0x3a92c)",
+          "FUN_0003a424(0x3a424)"
+        ],
+        "callees": [
+          "FUN_0003ec98",
+          "FUN_00068858",
+          "FUN_00075ed4",
+          "FUN_00073834",
+          "FUN_0006b720",
+          "FUN_00073a68"
+        ],
+        "strings": [
+          "Error=%s ErrorID=%d (0x%x) Line number=%d"
+        ],
+        "caller_bindings": [
+          {
+            "caller": "0x34c38",
+            "callee": "0x68858",
+            "src_var": "v0",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34c38",
+            "callee": "0x68858",
+            "src_var": "p1",
+            "dst_param": "p4",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34c38",
+            "callee": "0x68858",
+            "src_var": "p1",
+            "dst_param": "p5",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34c38",
+            "callee": "0x68858",
+            "src_var": "p2",
+            "dst_param": "p6",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34c38",
+            "callee": "0x73834",
+            "src_var": "v0",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34c38",
+            "callee": "0x6b720",
+            "src_var": "p3",
+            "dst_param": "p2",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34c38",
+            "callee": "0x75ed4",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "subobject_addr",
+            "src_base": "v1",
+            "src_off": 1
+          },
+          {
+            "caller": "0x34c38",
+            "callee": "0x73a68",
+            "src_var": "v2",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34c38",
+            "callee": "0x73a68",
+            "src_var": "v0",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34c38",
+            "callee": "0x73a68",
+            "src_var": "",
+            "dst_param": "p2",
+            "kind": "subobject_addr",
+            "src_base": "v1",
+            "src_off": 1
+          },
+          {
+            "caller": "0x34c38",
+            "callee": "0x3ec98",
+            "src_var": "v0",
+            "dst_param": "p0",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3",
+        "p3": "param_4",
+        "p4": "param_5",
+        "p5": "param_6",
+        "p6": "param_7",
+        "p7": "param_8",
+        "p8": "param_9",
+        "v0": "iVar1",
+        "v1": "iVar2",
+        "v2": "iVar3",
+        "v3": "local_20",
+        "v4": "local_24",
+        "v5": "local_28",
+        "v6": "local_2c",
+        "v7": "local_30",
+        "v8": "local_34",
+        "v9": "local_38",
+        "v10": "local_3c",
+        "v11": "local_40",
+        "v12": "local_44",
+        "v13": "local_48"
+      }
+    },
+    {
+      "addr": "0x34e54",
+      "name": "FUN_00034e54",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "char * FUN_00034e54(int param_1,char *param_2,undefined4 param_3,int *param_4);",
+      "before_c": "\r\nchar * FUN_00034e54(int param_1,char *param_2,undefined4 param_3,int *param_4)\r\n\r\n{\r\n  byte bVar1;\r\n  int iVar2;\r\n  int iVar3;\r\n  uint uVar4;\r\n  undefined4 uVar5;\r\n  char *pcVar6;\r\n  undefined4 uVar7;\r\n  char cVar8;\r\n  \r\n  if (*(char *)(param_1 + 0x34) == '\\x01') {\r\n    cVar8 = *param_2;\r\n    if (cVar8 != '\\0') {\r\n      pcVar6 = param_2;\r\n      do {\r\n        if (cVar8 == '\\n') {\r\n          *param_4 = *param_4 + 1;\r\n        }\r\n        else if (((cVar8 == ']') && (pcVar6[1] == ']')) && (pcVar6[2] == '>')) {\r\n          if (((*(byte *)(param_1 + 0xe) & 2) != 0) && (*(int *)(param_1 + 0x10) != 0)) {\r\n            FUN_0003ec98(*(int *)(param_1 + 0x10));\r\n          }\r\n          *(char **)(param_1 + 0x10) = param_2;\r\n          *(char **)(param_1 + 0x14) = pcVar6;\r\n          *(undefined4 *)(param_1 + 0xc) = 0x102;\r\n          return pcVar6 + 3;\r\n        }\r\n        cVar8 = pcVar6[1];\r\n        pcVar6 = pcVar6 + 1;\r\n      } while (cVar8 != '\\0');\r\n    }\r\n    iVar3 = *(int *)(param_1 + 4);\r\n    uVar7 = *(undefined4 *)(param_1 + 0x18);\r\n    uVar5 = 9;\r\n  }\r\n  else {\r\n    cVar8 = *param_2;\r\n    iVar3 = *(int *)(param_1 + 4);\r\n    if (cVar8 != '\\0') {\r\n      bVar1 = *(byte *)(iVar3 + 0x35);\r\n      iVar2 = *(int *)(iVar3 + 0x3c);\r\n      pcVar6 = param_2;\r\n      do {\r\n        if (cVar8 == '\\n') {\r\n          *param_4 = *param_4 + 1;\r\n        }\r\n        else if (cVar8 == '<') {\r\n          if (((*(byte *)(param_1 + 0xe) & 2) != 0) && (*(int *)(param_1 + 0x10) != 0)) {\r\n            FUN_0003ec98(*(int *)(param_1 + 0x10));\r\n          }\r\n          *(char **)(param_1 + 0x10) = param_2;\r\n          uVar4 = 0x104;\r\n          *(char **)(param_1 + 0x14) = pcVar6;\r\n          if (iVar2 != 1) {\r\n            uVar4 = 0x100;\r\n          }\r\n          *(uint *)(param_1 + 0xc) = bVar1 & 1 | 2 | uVar4;\r\n          if (pcVar6[1] == '\\0') {\r\n            return (char *)0x0;\r\n          }\r\n          return pcVar6;\r\n        }\r\n        cVar8 = pcVar6[1];\r\n        pcVar6 = pcVar6 + 1;\r\n      } while (cVar8 != '\\0');\r\n    }\r\n    uVar7 = *(undefined4 *)(param_1 + 0x18);\r\n    uVar5 = 8;\r\n  }\r\n  FUN_00034c38(iVar3,uVar5,uVar7,0);\r\n  return (char *)0x0;\r\n}\r\n\r\n",
+      "code": "char * fn_34e54(int p0,char *p1,u32 p2,int *p3)\r\n\r\n{\r\n  u8 v0;\r\n  int v2;\r\n  int v3;\r\n  u32 v5;\r\n  u32 v6;\r\n  char *v4;\r\n  u32 v7;\r\n  char v1;\r\n  \r\n  if (*(char *)(p0 + 0x34) == '\\x01') {\r\n    v1 = *p1;\r\n    if (v1 != '\\0') {\r\n      v4 = p1;\r\n      do {\r\n        if (v1 == '\\n') {\r\n          *p3 = *p3 + 1;\r\n        }\r\n        else if (((v1 == ']') && (v4[1] == ']')) && (v4[2] == '>')) {\r\n          if (((*(u8 *)(p0 + 0xe) & 2) != 0) && (*(int *)(p0 + 0x10) != 0)) {\r\n            FUN_0003ec98(*(int *)(p0 + 0x10));\r\n          }\r\n          *(char **)(p0 + 0x10) = p1;\r\n          *(char **)(p0 + 0x14) = v4;\r\n          *(u32 *)(p0 + 0xc) = 0x102;\r\n          return v4 + 3;\r\n        }\r\n        v1 = v4[1];\r\n        v4 = v4 + 1;\r\n      } while (v1 != '\\0');\r\n    }\r\n    v3 = *(int *)(p0 + 4);\r\n    v7 = *(u32 *)(p0 + 0x18);\r\n    v6 = 9;\r\n  }\r\n  else {\r\n    v1 = *p1;\r\n    v3 = *(int *)(p0 + 4);\r\n    if (v1 != '\\0') {\r\n      v0 = *(u8 *)(v3 + 0x35);\r\n      v2 = *(int *)(v3 + 0x3c);\r\n      v4 = p1;\r\n      do {\r\n        if (v1 == '\\n') {\r\n          *p3 = *p3 + 1;\r\n        }\r\n        else if (v1 == '<') {\r\n          if (((*(u8 *)(p0 + 0xe) & 2) != 0) && (*(int *)(p0 + 0x10) != 0)) {\r\n            FUN_0003ec98(*(int *)(p0 + 0x10));\r\n          }\r\n          *(char **)(p0 + 0x10) = p1;\r\n          v5 = 0x104;\r\n          *(char **)(p0 + 0x14) = v4;\r\n          if (v2 != 1) {\r\n            v5 = 0x100;\r\n          }\r\n          *(u32 *)(p0 + 0xc) = v0 & 1 | 2 | v5;\r\n          if (v4[1] == '\\0') {\r\n            return (char *)0x0;\r\n          }\r\n          return v4;\r\n        }\r\n        v1 = v4[1];\r\n        v4 = v4 + 1;\r\n      } while (v1 != '\\0');\r\n    }\r\n    v7 = *(u32 *)(p0 + 0x18);\r\n    v6 = 8;\r\n  }\r\n  FUN_00034c38(v3,v6,v7,0);\r\n  return (char *)0x0;\r\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 12,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 14,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 16,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 20,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 24,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 52,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p1",
+          "offset": 0,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p3",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v3",
+          "offset": 53,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "v3",
+          "offset": 60,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v4",
+          "offset": 1,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "v4",
+          "offset": 2,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        }
+      ],
+      "flags": [
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [],
+        "callees": [
+          "FUN_00034c38",
+          "FUN_0003ec98"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x34e54",
+            "callee": "0x3ec98",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "field_load",
+            "src_base": "p0",
+            "src_off": 16
+          },
+          {
+            "caller": "0x34e54",
+            "callee": "0x34c38",
+            "src_var": "v3",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34e54",
+            "callee": "0x34c38",
+            "src_var": "v6",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x34e54",
+            "callee": "0x34c38",
+            "src_var": "v7",
+            "dst_param": "p2",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3",
+        "p3": "param_4",
+        "v0": "bVar1",
+        "v1": "cVar8",
+        "v2": "iVar2",
+        "v3": "iVar3",
+        "v4": "pcVar6",
+        "v5": "uVar4",
+        "v6": "uVar5",
+        "v7": "uVar7"
+      }
+    },
+    {
+      "addr": "0x36ba8",
+      "name": "FUN_00036ba8",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "undefined4 FUN_00036ba8(int param_1,undefined4 param_2);",
+      "before_c": "\r\nundefined4 FUN_00036ba8(int param_1,undefined4 param_2)\r\n\r\n{\r\n  undefined4 uVar1;\r\n  int iVar2;\r\n  \r\n  uVar1 = FUN_00031d08(param_1 + 0x10);\r\n  iVar2 = FUN_0003287c(uVar1,param_2);\r\n  uVar1 = 0;\r\n  if (iVar2 == 0) {\r\n    uVar1 = 2;\r\n  }\r\n  return uVar1;\r\n}\r\n\r\n",
+      "code": "u32 fn_36ba8(int p0,u32 p1)\r\n\r\n{\r\n  u32 v1;\r\n  int v0;\r\n  \r\n  v1 = FUN_00031d08(p0 + 0x10);\r\n  v0 = FUN_0003287c(v1,p1);\r\n  v1 = 0;\r\n  if (v0 == 0) {\r\n    v1 = 2;\r\n  }\r\n  return v1;\r\n}",
+      "params": [
+        "p0",
+        "p1"
+      ],
+      "locals": [
+        "v0",
+        "v1"
+      ],
+      "accesses": [],
+      "flags": [],
+      "graph": {
+        "callers": [],
+        "callees": [
+          "FUN_0003287c",
+          "FUN_00031d08"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x36ba8",
+            "callee": "0x31d08",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "subobject_addr",
+            "src_base": "p0",
+            "src_off": 16
+          },
+          {
+            "caller": "0x36ba8",
+            "callee": "0x3287c",
+            "src_var": "v1",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x36ba8",
+            "callee": "0x3287c",
+            "src_var": "p1",
+            "dst_param": "p1",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "v0": "iVar2",
+        "v1": "uVar1"
+      }
+    },
+    {
+      "addr": "0x39af0",
+      "name": "FUN_00039af0",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_00039af0(undefined4 *param_1,undefined1 param_2,undefined4 param_3);",
+      "before_c": "\r\nvoid FUN_00039af0(undefined4 *param_1,undefined1 param_2,undefined4 param_3)\r\n\r\n{\r\n  FUN_00073868(param_1 + 2,0,0x2c);\r\n  param_1[0x25] = param_1 + 0x26;\r\n  param_1[0x38] = param_1 + 0x39;\r\n  param_1[0x17] = param_1 + 0x18;\r\n  param_1[0x22] = 10;\r\n  param_1[0x30] = 10;\r\n  param_1[0x43] = 10;\r\n  param_1[0x4b] = param_1 + 0x4c;\r\n  param_1[0x56] = 10;\r\n  param_1[0x69] = 10;\r\n  param_1[0x5e] = param_1 + 0x5f;\r\n  *param_1 = &PTR_LAB_000861cc;\r\n  param_1[0x24] = &PTR_LAB_00086650;\r\n  param_1[0x4a] = &PTR_FUN_00086690;\r\n  *(undefined1 *)(param_1 + 0xd) = 0;\r\n  *(undefined1 *)((int)param_1 + 0x35) = param_2;\r\n  param_1[0xe] = 0;\r\n  param_1[0xf] = param_3;\r\n  param_1[0x10] = 0;\r\n  param_1[0x11] = 0;\r\n  param_1[0x12] = 0;\r\n  param_1[0x13] = 0;\r\n  param_1[0x14] = 0;\r\n  param_1[0x15] = 0;\r\n  param_1[0x16] = 0;\r\n  param_1[0x23] = 0;\r\n  param_1[0x36] = 0;\r\n  param_1[0x35] = 0;\r\n  param_1[0x34] = 0;\r\n  param_1[0x33] = 0;\r\n  param_1[0x32] = 0;\r\n  param_1[0x31] = 0;\r\n  param_1[0x44] = 0;\r\n  param_1[0x45] = 0;\r\n  param_1[0x46] = 0;\r\n  param_1[0x47] = 0;\r\n  param_1[0x48] = 0;\r\n  param_1[0x49] = 0;\r\n  param_1[0x5c] = 0;\r\n  param_1[0x5b] = 0;\r\n  param_1[0x5a] = 0;\r\n  param_1[0x59] = 0;\r\n  param_1[0x58] = 0;\r\n  param_1[0x57] = 0;\r\n  param_1[0x6a] = 0;\r\n  param_1[0x6b] = 0;\r\n  param_1[0x6c] = 0;\r\n  param_1[0x6d] = 0;\r\n  param_1[0x6e] = 0;\r\n  param_1[0x6f] = 0;\r\n  param_1[0x37] = &PTR_FUN_00086670;\r\n  param_1[0x5d] = &PTR_FUN_000866b0;\r\n  param_1[1] = param_1;\r\n  return;\r\n}\r\n\r\n",
+      "code": "void fn_39af0(u32 *p0,u8 p1,u32 p2)\r\n\r\n{\r\n  FUN_00073868(p0 + 2,0,0x2c);\r\n  p0[0x25] = p0 + 0x26;\r\n  p0[0x38] = p0 + 0x39;\r\n  p0[0x17] = p0 + 0x18;\r\n  p0[0x22] = 10;\r\n  p0[0x30] = 10;\r\n  p0[0x43] = 10;\r\n  p0[0x4b] = p0 + 0x4c;\r\n  p0[0x56] = 10;\r\n  p0[0x69] = 10;\r\n  p0[0x5e] = p0 + 0x5f;\r\n  *p0 = &PTR_LAB_000861cc;\r\n  p0[0x24] = &PTR_LAB_00086650;\r\n  p0[0x4a] = &PTR_FUN_00086690;\r\n  *(u8 *)(p0 + 0xd) = 0;\r\n  *(u8 *)((int)p0 + 0x35) = p1;\r\n  p0[0xe] = 0;\r\n  p0[0xf] = p2;\r\n  p0[0x10] = 0;\r\n  p0[0x11] = 0;\r\n  p0[0x12] = 0;\r\n  p0[0x13] = 0;\r\n  p0[0x14] = 0;\r\n  p0[0x15] = 0;\r\n  p0[0x16] = 0;\r\n  p0[0x23] = 0;\r\n  p0[0x36] = 0;\r\n  p0[0x35] = 0;\r\n  p0[0x34] = 0;\r\n  p0[0x33] = 0;\r\n  p0[0x32] = 0;\r\n  p0[0x31] = 0;\r\n  p0[0x44] = 0;\r\n  p0[0x45] = 0;\r\n  p0[0x46] = 0;\r\n  p0[0x47] = 0;\r\n  p0[0x48] = 0;\r\n  p0[0x49] = 0;\r\n  p0[0x5c] = 0;\r\n  p0[0x5b] = 0;\r\n  p0[0x5a] = 0;\r\n  p0[0x59] = 0;\r\n  p0[0x58] = 0;\r\n  p0[0x57] = 0;\r\n  p0[0x6a] = 0;\r\n  p0[0x6b] = 0;\r\n  p0[0x6c] = 0;\r\n  p0[0x6d] = 0;\r\n  p0[0x6e] = 0;\r\n  p0[0x6f] = 0;\r\n  p0[0x37] = &PTR_FUN_00086670;\r\n  p0[0x5d] = &PTR_FUN_000866b0;\r\n  p0[1] = p0;\r\n  return;\r\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2"
+      ],
+      "locals": [],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 13,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 52,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 53,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 56,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 60,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 64,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 68,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 72,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 76,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 80,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 84,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 88,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 136,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 144,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 148,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 192,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 196,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 200,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 204,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 208,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 212,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 216,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 220,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 224,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 268,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 272,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 276,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 280,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 284,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 288,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 292,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 296,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 300,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 344,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 348,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 352,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 356,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 360,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 364,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 368,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 372,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 376,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 420,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 424,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 428,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 432,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 436,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 440,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 444,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        }
+      ],
+      "flags": [],
+      "graph": {
+        "callers": [
+          "FUN_00031668(0x31668)"
+        ],
+        "callees": [
+          "FUN_00073868"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x39af0",
+            "callee": "0x73868",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "subobject_addr",
+            "src_base": "p0",
+            "src_off": 8
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3"
+      }
+    },
+    {
+      "addr": "0x39c7c",
+      "name": "FUN_00039c7c",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_00039c7c(undefined4 *param_1);",
+      "before_c": "\r\nvoid FUN_00039c7c(undefined4 *param_1)\r\n\r\n{\r\n  int iVar1;\r\n  int iVar2;\r\n  \r\n  *param_1 = &PTR_LAB_000861cc;\r\n  FUN_00039f38(param_1);\r\n  iVar2 = param_1[0x6a];\r\n  param_1[0x5d] = &PTR_FUN_000866b0;\r\n  while (iVar2 != 0) {\r\n    iVar1 = iVar2 * 4;\r\n    iVar2 = iVar2 + -1;\r\n    param_1[0x6a] = iVar2;\r\n    iVar1 = *(int *)(param_1[0x5e] + iVar1 + -4);\r\n    if (iVar1 != 0) {\r\n      FUN_0003ec54(iVar1,0xfd8);\r\n      iVar2 = param_1[0x6a];\r\n    }\r\n  }\r\n  param_1[0x6f] = 0;\r\n  param_1[0x6e] = 0;\r\n  param_1[0x6d] = 0;\r\n  param_1[0x6c] = 0;\r\n  param_1[0x6b] = 0;\r\n  if (((undefined4 *)param_1[0x5e] != param_1 + 0x5f) &&\r\n     ((undefined4 *)param_1[0x5e] != (undefined4 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  iVar2 = param_1[0x57];\r\n  param_1[0x4a] = &PTR_FUN_00086690;\r\n  while (iVar2 != 0) {\r\n    iVar1 = iVar2 * 4;\r\n    iVar2 = iVar2 + -1;\r\n    param_1[0x57] = iVar2;\r\n    iVar1 = *(int *)(param_1[0x4b] + iVar1 + -4);\r\n    if (iVar1 != 0) {\r\n      FUN_0003ec54(iVar1,0xff8);\r\n      iVar2 = param_1[0x57];\r\n    }\r\n  }\r\n  param_1[0x5c] = 0;\r\n  param_1[0x5b] = 0;\r\n  param_1[0x5a] = 0;\r\n  param_1[0x59] = 0;\r\n  param_1[0x58] = 0;\r\n  if (((undefined4 *)param_1[0x4b] != param_1 + 0x4c) &&\r\n     ((undefined4 *)param_1[0x4b] != (undefined4 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  iVar2 = param_1[0x44];\r\n  param_1[0x37] = &PTR_FUN_00086670;\r\n  while (iVar2 != 0) {\r\n    iVar1 = iVar2 * 4;\r\n    iVar2 = iVar2 + -1;\r\n    param_1[0x44] = iVar2;\r\n    iVar1 = *(int *)(param_1[0x38] + iVar1 + -4);\r\n    if (iVar1 != 0) {\r\n      FUN_0003ec54(iVar1,0xff0);\r\n      iVar2 = param_1[0x44];\r\n    }\r\n  }\r\n  param_1[0x49] = 0;\r\n  param_1[0x48] = 0;\r\n  param_1[0x47] = 0;\r\n  param_1[0x46] = 0;\r\n  param_1[0x45] = 0;\r\n  if (((undefined4 *)param_1[0x38] != param_1 + 0x39) &&\r\n     ((undefined4 *)param_1[0x38] != (undefined4 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  iVar2 = param_1[0x31];\r\n  param_1[0x24] = &PTR_LAB_00086650;\r\n  while (iVar2 != 0) {\r\n    iVar1 = iVar2 * 4;\r\n    iVar2 = iVar2 + -1;\r\n    param_1[0x31] = iVar2;\r\n    iVar1 = *(int *)(param_1[0x25] + iVar1 + -4);\r\n    if (iVar1 != 0) {\r\n      FUN_0003ec54(iVar1,0xff0);\r\n      iVar2 = param_1[0x31];\r\n    }\r\n  }\r\n  param_1[0x36] = 0;\r\n  param_1[0x35] = 0;\r\n  param_1[0x34] = 0;\r\n  param_1[0x33] = 0;\r\n  param_1[0x32] = 0;\r\n  if (((undefined4 *)param_1[0x25] != param_1 + 0x26) &&\r\n     ((undefined4 *)param_1[0x25] != (undefined4 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  if (((undefined4 *)param_1[0x17] != param_1 + 0x18) &&\r\n     ((undefined4 *)param_1[0x17] != (undefined4 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  if (((*(byte *)((int)param_1 + 0x42) & 2) != 0) && (param_1[0x11] != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  param_1[0x10] = 0;\r\n  param_1[0x11] = 0;\r\n  param_1[0x12] = 0;\r\n  FUN_0003d1a0(param_1);\r\n  return;\r\n}\r\n\r\n",
+      "code": "void fn_39c7c(u32 *p0)\r\n\r\n{\r\n  int v0;\r\n  int v1;\r\n  \r\n  *p0 = &PTR_LAB_000861cc;\r\n  FUN_00039f38(p0);\r\n  v1 = p0[0x6a];\r\n  p0[0x5d] = &PTR_FUN_000866b0;\r\n  while (v1 != 0) {\r\n    v0 = v1 * 4;\r\n    v1 = v1 + -1;\r\n    p0[0x6a] = v1;\r\n    v0 = *(int *)(p0[0x5e] + v0 + -4);\r\n    if (v0 != 0) {\r\n      FUN_0003ec54(v0,0xfd8);\r\n      v1 = p0[0x6a];\r\n    }\r\n  }\r\n  p0[0x6f] = 0;\r\n  p0[0x6e] = 0;\r\n  p0[0x6d] = 0;\r\n  p0[0x6c] = 0;\r\n  p0[0x6b] = 0;\r\n  if (((u32 *)p0[0x5e] != p0 + 0x5f) &&\r\n     ((u32 *)p0[0x5e] != (u32 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  v1 = p0[0x57];\r\n  p0[0x4a] = &PTR_FUN_00086690;\r\n  while (v1 != 0) {\r\n    v0 = v1 * 4;\r\n    v1 = v1 + -1;\r\n    p0[0x57] = v1;\r\n    v0 = *(int *)(p0[0x4b] + v0 + -4);\r\n    if (v0 != 0) {\r\n      FUN_0003ec54(v0,0xff8);\r\n      v1 = p0[0x57];\r\n    }\r\n  }\r\n  p0[0x5c] = 0;\r\n  p0[0x5b] = 0;\r\n  p0[0x5a] = 0;\r\n  p0[0x59] = 0;\r\n  p0[0x58] = 0;\r\n  if (((u32 *)p0[0x4b] != p0 + 0x4c) &&\r\n     ((u32 *)p0[0x4b] != (u32 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  v1 = p0[0x44];\r\n  p0[0x37] = &PTR_FUN_00086670;\r\n  while (v1 != 0) {\r\n    v0 = v1 * 4;\r\n    v1 = v1 + -1;\r\n    p0[0x44] = v1;\r\n    v0 = *(int *)(p0[0x38] + v0 + -4);\r\n    if (v0 != 0) {\r\n      FUN_0003ec54(v0,0xff0);\r\n      v1 = p0[0x44];\r\n    }\r\n  }\r\n  p0[0x49] = 0;\r\n  p0[0x48] = 0;\r\n  p0[0x47] = 0;\r\n  p0[0x46] = 0;\r\n  p0[0x45] = 0;\r\n  if (((u32 *)p0[0x38] != p0 + 0x39) &&\r\n     ((u32 *)p0[0x38] != (u32 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  v1 = p0[0x31];\r\n  p0[0x24] = &PTR_LAB_00086650;\r\n  while (v1 != 0) {\r\n    v0 = v1 * 4;\r\n    v1 = v1 + -1;\r\n    p0[0x31] = v1;\r\n    v0 = *(int *)(p0[0x25] + v0 + -4);\r\n    if (v0 != 0) {\r\n      FUN_0003ec54(v0,0xff0);\r\n      v1 = p0[0x31];\r\n    }\r\n  }\r\n  p0[0x36] = 0;\r\n  p0[0x35] = 0;\r\n  p0[0x34] = 0;\r\n  p0[0x33] = 0;\r\n  p0[0x32] = 0;\r\n  if (((u32 *)p0[0x25] != p0 + 0x26) &&\r\n     ((u32 *)p0[0x25] != (u32 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  if (((u32 *)p0[0x17] != p0 + 0x18) &&\r\n     ((u32 *)p0[0x17] != (u32 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  if (((*(u8 *)((int)p0 + 0x42) & 2) != 0) && (p0[0x11] != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  p0[0x10] = 0;\r\n  p0[0x11] = 0;\r\n  p0[0x12] = 0;\r\n  FUN_0003d1a0(p0);\r\n  return;\r\n}",
+      "params": [
+        "p0"
+      ],
+      "locals": [
+        "v0",
+        "v1"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 64,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 66,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 68,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 72,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 144,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 148,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 196,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 200,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 204,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 208,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 212,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 216,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 220,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 224,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 272,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 276,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 280,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 284,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 288,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 292,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 296,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 300,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 348,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 352,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 356,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 360,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 364,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 368,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 372,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 376,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 424,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 428,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 432,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 436,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 440,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 444,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        }
+      ],
+      "flags": [
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_0003a0e8(0x3a0e8)",
+          "FUN_00031668(0x31668)"
+        ],
+        "callees": [
+          "FUN_0003d1a0",
+          "FUN_00039f38",
+          "FUN_0003ec54",
+          "FUN_0003ec98"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x39c7c",
+            "callee": "0x39f38",
+            "src_var": "p0",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x39c7c",
+            "callee": "0x3d1a0",
+            "src_var": "p0",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x39c7c",
+            "callee": "0x3ec54",
+            "src_var": "v0",
+            "dst_param": "p0",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "v0": "iVar1",
+        "v1": "iVar2"
+      }
+    },
+    {
+      "addr": "0x39f38",
+      "name": "FUN_00039f38",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_00039f38(int param_1);",
+      "before_c": "\r\nvoid FUN_00039f38(int param_1)\r\n\r\n{\r\n  int *piVar1;\r\n  int *piVar2;\r\n  uint uVar3;\r\n  undefined4 uVar4;\r\n  int iVar5;\r\n  ulonglong uVar6;\r\n  undefined4 *puVar7;\r\n  \r\n  iVar5 = *(int *)(param_1 + 0x1c);\r\n  while (iVar5 != 0) {\r\n    FUN_00033cb0(param_1);\r\n    iVar5 = *(int *)(param_1 + 0x1c);\r\n  }\r\n  iVar5 = *(int *)(param_1 + 0x8c);\r\n  *(undefined4 *)(param_1 + 0x20) = 0;\r\n  *(undefined4 *)(param_1 + 0x1c) = 0;\r\n  do {\r\n    if (iVar5 == 0) {\r\n      *(undefined4 *)(param_1 + 0x38) = 0;\r\n      *(undefined4 *)(param_1 + 0x4c) = 0;\r\n      if (((*(byte *)(param_1 + 0x42) & 2) != 0) && (*(int *)(param_1 + 0x44) != 0)) {\r\n        FUN_0003ec98();\r\n      }\r\n      *(undefined4 *)(param_1 + 0x40) = 0;\r\n      *(undefined4 *)(param_1 + 0x44) = 0;\r\n      *(undefined4 *)(param_1 + 0x48) = 0;\r\n      if (*(int *)(param_1 + 0x50) != 0) {\r\n        FUN_0003ec98();\r\n      }\r\n      *(undefined4 *)(param_1 + 0x50) = 0;\r\n      *(undefined4 *)(param_1 + 0x58) = 0;\r\n      return;\r\n    }\r\n    piVar1 = (int *)**(int **)(param_1 + 0x5c);\r\n    if (piVar1 != (int *)0x0) {\r\n      if (piVar1[2] == 0) {\r\n        (**(code **)(*(int *)piVar1[0xc] + 0x14))();\r\n        iVar5 = (**(code **)(*piVar1 + 0xc))(piVar1);\r\n        if (iVar5 == 0) {\r\n          iVar5 = piVar1[1];\r\n          uVar3 = *(uint *)(iVar5 + 0x8c);\r\n          uVar6 = (ulonglong)uVar3;\r\n          if (uVar6 != 0) {\r\n            puVar7 = (undefined4 *)(*(int *)(iVar5 + 0x5c) + -4);\r\n            do {\r\n              puVar7 = puVar7 + 1;\r\n              if (piVar1 == (int *)*puVar7) {\r\n                uVar4 = *(undefined4 *)(*(int *)(iVar5 + 0x5c) + uVar3 * 4 + -4);\r\n                *(uint *)(iVar5 + 0x8c) = uVar3 - 1;\r\n                *puVar7 = uVar4;\r\n                break;\r\n              }\r\n              uVar6 = uVar6 - 1;\r\n            } while (uVar6 != 0);\r\n          }\r\n        }\r\n        piVar2 = (int *)piVar1[0xc];\r\n        (**(code **)(*piVar1 + 0x3c))(piVar1);\r\n        (**(code **)(*piVar2 + 0x10))(piVar2,piVar1);\r\n      }\r\n      else {\r\n        FUN_00033cb0(piVar1[2],piVar1);\r\n      }\r\n    }\r\n    iVar5 = *(int *)(param_1 + 0x8c);\r\n  } while( true );\r\n}\r\n\r\n",
+      "code": "void fn_39f38(int p0)\r\n\r\n{\r\n  int *v1;\r\n  int *v2;\r\n  u32 v4;\r\n  u32 v5;\r\n  int v0;\r\n  u64 v6;\r\n  u32 *v3;\r\n  \r\n  v0 = *(int *)(p0 + 0x1c);\r\n  while (v0 != 0) {\r\n    FUN_00033cb0(p0);\r\n    v0 = *(int *)(p0 + 0x1c);\r\n  }\r\n  v0 = *(int *)(p0 + 0x8c);\r\n  *(u32 *)(p0 + 0x20) = 0;\r\n  *(u32 *)(p0 + 0x1c) = 0;\r\n  do {\r\n    if (v0 == 0) {\r\n      *(u32 *)(p0 + 0x38) = 0;\r\n      *(u32 *)(p0 + 0x4c) = 0;\r\n      if (((*(u8 *)(p0 + 0x42) & 2) != 0) && (*(int *)(p0 + 0x44) != 0)) {\r\n        FUN_0003ec98();\r\n      }\r\n      *(u32 *)(p0 + 0x40) = 0;\r\n      *(u32 *)(p0 + 0x44) = 0;\r\n      *(u32 *)(p0 + 0x48) = 0;\r\n      if (*(int *)(p0 + 0x50) != 0) {\r\n        FUN_0003ec98();\r\n      }\r\n      *(u32 *)(p0 + 0x50) = 0;\r\n      *(u32 *)(p0 + 0x58) = 0;\r\n      return;\r\n    }\r\n    v1 = (int *)**(int **)(p0 + 0x5c);\r\n    if (v1 != (int *)0x0) {\r\n      if (v1[2] == 0) {\r\n        (**(code **)(*(int *)v1[0xc] + 0x14))();\r\n        v0 = (**(code **)(*v1 + 0xc))(v1);\r\n        if (v0 == 0) {\r\n          v0 = v1[1];\r\n          v4 = *(u32 *)(v0 + 0x8c);\r\n          v6 = (u64)v4;\r\n          if (v6 != 0) {\r\n            v3 = (u32 *)(*(int *)(v0 + 0x5c) + -4);\r\n            do {\r\n              v3 = v3 + 1;\r\n              if (v1 == (int *)*v3) {\r\n                v5 = *(u32 *)(*(int *)(v0 + 0x5c) + v4 * 4 + -4);\r\n                *(u32 *)(v0 + 0x8c) = v4 - 1;\r\n                *v3 = v5;\r\n                break;\r\n              }\r\n              v6 = v6 - 1;\r\n            } while (v6 != 0);\r\n          }\r\n        }\r\n        v2 = (int *)v1[0xc];\r\n        (**(code **)(*v1 + 0x3c))(v1);\r\n        (**(code **)(*v2 + 0x10))(v2,v1);\r\n      }\r\n      else {\r\n        FUN_00033cb0(v1[2],v1);\r\n      }\r\n    }\r\n    v0 = *(int *)(p0 + 0x8c);\r\n  } while( true );\r\n}",
+      "params": [
+        "p0"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 28,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 32,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 56,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 64,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 66,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 68,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 72,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 76,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 80,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 88,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v0",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v0",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v1",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v1",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v1",
+          "offset": 48,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v2",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v3",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call",
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_0003a1a4(0x3a1a4)",
+          "FUN_0003a300(0x3a300)",
+          "FUN_00039c7c(0x39c7c)",
+          "FUN_0003a92c(0x3a92c)"
+        ],
+        "callees": [
+          "FUN_00033cb0",
+          "FUN_0003ec98"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x39f38",
+            "callee": "0x33cb0",
+            "src_var": "p0",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x39f38",
+            "callee": "0x33cb0",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "field_load",
+            "src_base": "v1",
+            "src_off": 8
+          },
+          {
+            "caller": "0x39f38",
+            "callee": "0x33cb0",
+            "src_var": "v1",
+            "dst_param": "p1",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "v0": "iVar5",
+        "v1": "piVar1",
+        "v2": "piVar2",
+        "v3": "puVar7",
+        "v4": "uVar3",
+        "v5": "uVar4",
+        "v6": "uVar6"
+      }
+    },
+    {
+      "addr": "0x3a644",
+      "name": "FUN_0003a644",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "int FUN_0003a644(int *param_1,undefined4 param_2,undefined1 param_3);",
+      "before_c": "\r\nint FUN_0003a644(int *param_1,undefined4 param_2,undefined1 param_3)\r\n\r\n{\r\n  int iVar1;\r\n  undefined **local_10c;\r\n  undefined1 local_108;\r\n  undefined1 *local_104;\r\n  undefined1 auStack_100 [40];\r\n  undefined4 local_d8;\r\n  undefined4 local_d4;\r\n  undefined1 local_d0;\r\n  undefined4 local_cc;\r\n  undefined4 local_c8;\r\n  undefined4 local_c4;\r\n  undefined1 local_c0;\r\n  undefined1 local_bf;\r\n  undefined1 auStack_be [34];\r\n  undefined1 local_9c;\r\n  undefined2 local_98;\r\n  undefined1 local_82;\r\n  undefined1 local_80;\r\n  undefined1 local_58;\r\n  undefined1 local_42;\r\n  undefined1 local_40;\r\n  undefined1 *local_3c;\r\n  undefined1 local_38 [20];\r\n  undefined4 local_24;\r\n  undefined4 local_20;\r\n  \r\n  param_1[0xe] = 0;\r\n  param_1[0x13] = 0;\r\n  if (((*(byte *)((int)param_1 + 0x42) & 2) != 0) && (param_1[0x11] != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  local_d8 = 10;\r\n  local_c4 = 0xffffffff;\r\n  local_24 = 0x14;\r\n  param_1[0x10] = 0;\r\n  param_1[0x11] = 0;\r\n  param_1[0x12] = 0;\r\n  local_108 = 0;\r\n  local_d4 = 0;\r\n  local_c8 = 0;\r\n  local_d0 = 1;\r\n  local_c0 = 1;\r\n  local_10c = &PTR_LAB_0008621c;\r\n  local_104 = auStack_100;\r\n  local_cc = param_2;\r\n  local_bf = param_3;\r\n  local_3c = local_38;\r\n  FUN_00073868(auStack_be,0,0x80);\r\n  local_9c = 1;\r\n  local_82 = 1;\r\n  local_80 = 1;\r\n  local_58 = 1;\r\n  local_42 = 1;\r\n  local_40 = 1;\r\n  local_38[0] = 0;\r\n  local_98 = 0x101;\r\n  local_20 = 1;\r\n  (**(code **)(*param_1 + 0x38))(param_1,&local_10c);\r\n  iVar1 = param_1[0xe];\r\n  local_10c = &PTR_LAB_0008621c;\r\n  if ((local_3c != local_38) && (local_3c != (undefined1 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  if ((local_104 != auStack_100) && (local_104 != (undefined1 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  return iVar1;\r\n}\r\n\r\n",
+      "code": "int fn_3a644(int *p0,u32 p1,u8 p2)\r\n\r\n{\r\n  int v2;\r\n  u8 **v5;\r\n  u8 v4;\r\n  u8 *v3;\r\n  u8 v0 [40];\r\n  u32 v24;\r\n  u32 v23;\r\n  u8 v22;\r\n  u32 v21;\r\n  u32 v20;\r\n  u32 v19;\r\n  u8 v18;\r\n  u8 v17;\r\n  u8 v1 [34];\r\n  u8 v16;\r\n  u16 v15;\r\n  u8 v14;\r\n  u8 v13;\r\n  u8 v12;\r\n  u8 v11;\r\n  u8 v10;\r\n  u8 *v9;\r\n  u8 v8 [20];\r\n  u32 v7;\r\n  u32 v6;\r\n  \r\n  p0[0xe] = 0;\r\n  p0[0x13] = 0;\r\n  if (((*(u8 *)((int)p0 + 0x42) & 2) != 0) && (p0[0x11] != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  v24 = 10;\r\n  v19 = 0xffffffff;\r\n  v7 = 0x14;\r\n  p0[0x10] = 0;\r\n  p0[0x11] = 0;\r\n  p0[0x12] = 0;\r\n  v4 = 0;\r\n  v23 = 0;\r\n  v20 = 0;\r\n  v22 = 1;\r\n  v18 = 1;\r\n  v5 = &PTR_LAB_0008621c;\r\n  v3 = v0;\r\n  v21 = p1;\r\n  v17 = p2;\r\n  v9 = v8;\r\n  FUN_00073868(v1,0,0x80);\r\n  v16 = 1;\r\n  v14 = 1;\r\n  v13 = 1;\r\n  v12 = 1;\r\n  v11 = 1;\r\n  v10 = 1;\r\n  v8[0] = 0;\r\n  v15 = 0x101;\r\n  v6 = 1;\r\n  (**(code **)(*p0 + 0x38))(p0,&v5);\r\n  v2 = p0[0xe];\r\n  v5 = &PTR_LAB_0008621c;\r\n  if ((v9 != v8) && (v9 != (u8 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  if ((v3 != v0) && (v3 != (u8 *)0x0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  return v2;\r\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11",
+        "v12",
+        "v13",
+        "v14",
+        "v15",
+        "v16",
+        "v17",
+        "v18",
+        "v19",
+        "v20",
+        "v21",
+        "v22",
+        "v23",
+        "v24"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 56,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 64,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 66,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 68,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 72,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 76,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_0003a560(0x3a560)"
+        ],
+        "callees": [
+          "FUN_0003ec98",
+          "FUN_00073868"
+        ],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3",
+        "v0": "auStack_100",
+        "v1": "auStack_be",
+        "v2": "iVar1",
+        "v3": "local_104",
+        "v4": "local_108",
+        "v5": "local_10c",
+        "v6": "local_20",
+        "v7": "local_24",
+        "v8": "local_38",
+        "v9": "local_3c",
+        "v10": "local_40",
+        "v11": "local_42",
+        "v12": "local_58",
+        "v13": "local_80",
+        "v14": "local_82",
+        "v15": "local_98",
+        "v16": "local_9c",
+        "v17": "local_bf",
+        "v18": "local_c0",
+        "v19": "local_c4",
+        "v20": "local_c8",
+        "v21": "local_cc",
+        "v22": "local_d0",
+        "v23": "local_d4",
+        "v24": "local_d8"
+      }
+    },
+    {
+      "addr": "0x3a92c",
+      "name": "FUN_0003a92c",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "undefined4 FUN_0003a92c(int param_1,char *param_2,int param_3);",
+      "before_c": "\r\nundefined4 FUN_0003a92c(int param_1,char *param_2,int param_3)\r\n\r\n{\r\n  int iVar1;\r\n  int iVar2;\r\n  \r\n  FUN_00039f38();\r\n  if (((param_2 == (char *)0x0) || (param_3 == 0)) || (*param_2 == '\\0')) {\r\n    FUN_00034c38(param_1,0xd,0,0);\r\n  }\r\n  else {\r\n    if (param_3 == -1) {\r\n      param_3 = FUN_00073834(param_2);\r\n    }\r\n    iVar2 = FUN_00075ed4(param_3 + 1);\r\n    *(int *)(param_1 + 0x50) = iVar2;\r\n    FUN_00073a68(iVar2,param_2,param_3);\r\n    *(undefined1 *)(iVar2 + param_3) = 0;\r\n    FUN_0003a424(param_1);\r\n    if (*(int *)(param_1 + 0x38) != 0) {\r\n      while (*(int *)(param_1 + 0x1c) != 0) {\r\n        FUN_00033cb0(param_1);\r\n      }\r\n      iVar2 = *(int *)(param_1 + 0xc4);\r\n      *(undefined4 *)(param_1 + 0x20) = 0;\r\n      *(undefined4 *)(param_1 + 0x1c) = 0;\r\n      while (iVar2 != 0) {\r\n        iVar1 = iVar2 * 4;\r\n        iVar2 = iVar2 + -1;\r\n        *(int *)(param_1 + 0xc4) = iVar2;\r\n        iVar1 = *(int *)(*(int *)(param_1 + 0x94) + iVar1 + -4);\r\n        if (iVar1 != 0) {\r\n          FUN_0003ec54(iVar1,0xff0);\r\n          iVar2 = *(int *)(param_1 + 0xc4);\r\n        }\r\n      }\r\n      iVar2 = *(int *)(param_1 + 0x110);\r\n      *(undefined4 *)(param_1 + 0xd8) = 0;\r\n      *(undefined4 *)(param_1 + 0xd4) = 0;\r\n      *(undefined4 *)(param_1 + 0xd0) = 0;\r\n      *(undefined4 *)(param_1 + 0xcc) = 0;\r\n      *(undefined4 *)(param_1 + 200) = 0;\r\n      while (iVar2 != 0) {\r\n        iVar1 = iVar2 * 4;\r\n        iVar2 = iVar2 + -1;\r\n        *(int *)(param_1 + 0x110) = iVar2;\r\n        iVar1 = *(int *)(*(int *)(param_1 + 0xe0) + iVar1 + -4);\r\n        if (iVar1 != 0) {\r\n          FUN_0003ec54(iVar1,0xff0);\r\n          iVar2 = *(int *)(param_1 + 0x110);\r\n        }\r\n      }\r\n      iVar2 = *(int *)(param_1 + 0x15c);\r\n      *(undefined4 *)(param_1 + 0x124) = 0;\r\n      *(undefined4 *)(param_1 + 0x120) = 0;\r\n      *(undefined4 *)(param_1 + 0x11c) = 0;\r\n      *(undefined4 *)(param_1 + 0x118) = 0;\r\n      *(undefined4 *)(param_1 + 0x114) = 0;\r\n      while (iVar2 != 0) {\r\n        iVar1 = iVar2 * 4;\r\n        iVar2 = iVar2 + -1;\r\n        *(int *)(param_1 + 0x15c) = iVar2;\r\n        iVar1 = *(int *)(*(int *)(param_1 + 300) + iVar1 + -4);\r\n        if (iVar1 != 0) {\r\n          FUN_0003ec54(iVar1,0xff8);\r\n          iVar2 = *(int *)(param_1 + 0x15c);\r\n        }\r\n      }\r\n      iVar2 = *(int *)(param_1 + 0x1a8);\r\n      *(undefined4 *)(param_1 + 0x170) = 0;\r\n      *(undefined4 *)(param_1 + 0x16c) = 0;\r\n      *(undefined4 *)(param_1 + 0x168) = 0;\r\n      *(undefined4 *)(param_1 + 0x164) = 0;\r\n      *(undefined4 *)(param_1 + 0x160) = 0;\r\n      while (iVar2 != 0) {\r\n        iVar1 = iVar2 * 4;\r\n        iVar2 = iVar2 + -1;\r\n        *(int *)(param_1 + 0x1a8) = iVar2;\r\n        iVar1 = *(int *)(*(int *)(param_1 + 0x178) + iVar1 + -4);\r\n        if (iVar1 != 0) {\r\n          FUN_0003ec54(iVar1,0xfd8);\r\n          iVar2 = *(int *)(param_1 + 0x1a8);\r\n        }\r\n      }\r\n      *(undefined4 *)(param_1 + 0x1bc) = 0;\r\n      *(undefined4 *)(param_1 + 0x1b8) = 0;\r\n      *(undefined4 *)(param_1 + 0x1b4) = 0;\r\n      *(undefined4 *)(param_1 + 0x1b0) = 0;\r\n      *(undefined4 *)(param_1 + 0x1ac) = 0;\r\n    }\r\n  }\r\n  return *(undefined4 *)(param_1 + 0x38);\r\n}\r\n\r\n",
+      "code": "u32 fn_3a92c(int p0,char *p1,int p2)\r\n\r\n{\r\n  int v0;\r\n  int v1;\r\n  \r\n  FUN_00039f38();\r\n  if (((p1 == (char *)0x0) || (p2 == 0)) || (*p1 == '\\0')) {\r\n    FUN_00034c38(p0,0xd,0,0);\r\n  }\r\n  else {\r\n    if (p2 == -1) {\r\n      p2 = FUN_00073834(p1);\r\n    }\r\n    v1 = FUN_00075ed4(p2 + 1);\r\n    *(int *)(p0 + 0x50) = v1;\r\n    FUN_00073a68(v1,p1,p2);\r\n    *(u8 *)(v1 + p2) = 0;\r\n    FUN_0003a424(p0);\r\n    if (*(int *)(p0 + 0x38) != 0) {\r\n      while (*(int *)(p0 + 0x1c) != 0) {\r\n        FUN_00033cb0(p0);\r\n      }\r\n      v1 = *(int *)(p0 + 0xc4);\r\n      *(u32 *)(p0 + 0x20) = 0;\r\n      *(u32 *)(p0 + 0x1c) = 0;\r\n      while (v1 != 0) {\r\n        v0 = v1 * 4;\r\n        v1 = v1 + -1;\r\n        *(int *)(p0 + 0xc4) = v1;\r\n        v0 = *(int *)(*(int *)(p0 + 0x94) + v0 + -4);\r\n        if (v0 != 0) {\r\n          FUN_0003ec54(v0,0xff0);\r\n          v1 = *(int *)(p0 + 0xc4);\r\n        }\r\n      }\r\n      v1 = *(int *)(p0 + 0x110);\r\n      *(u32 *)(p0 + 0xd8) = 0;\r\n      *(u32 *)(p0 + 0xd4) = 0;\r\n      *(u32 *)(p0 + 0xd0) = 0;\r\n      *(u32 *)(p0 + 0xcc) = 0;\r\n      *(u32 *)(p0 + 200) = 0;\r\n      while (v1 != 0) {\r\n        v0 = v1 * 4;\r\n        v1 = v1 + -1;\r\n        *(int *)(p0 + 0x110) = v1;\r\n        v0 = *(int *)(*(int *)(p0 + 0xe0) + v0 + -4);\r\n        if (v0 != 0) {\r\n          FUN_0003ec54(v0,0xff0);\r\n          v1 = *(int *)(p0 + 0x110);\r\n        }\r\n      }\r\n      v1 = *(int *)(p0 + 0x15c);\r\n      *(u32 *)(p0 + 0x124) = 0;\r\n      *(u32 *)(p0 + 0x120) = 0;\r\n      *(u32 *)(p0 + 0x11c) = 0;\r\n      *(u32 *)(p0 + 0x118) = 0;\r\n      *(u32 *)(p0 + 0x114) = 0;\r\n      while (v1 != 0) {\r\n        v0 = v1 * 4;\r\n        v1 = v1 + -1;\r\n        *(int *)(p0 + 0x15c) = v1;\r\n        v0 = *(int *)(*(int *)(p0 + 300) + v0 + -4);\r\n        if (v0 != 0) {\r\n          FUN_0003ec54(v0,0xff8);\r\n          v1 = *(int *)(p0 + 0x15c);\r\n        }\r\n      }\r\n      v1 = *(int *)(p0 + 0x1a8);\r\n      *(u32 *)(p0 + 0x170) = 0;\r\n      *(u32 *)(p0 + 0x16c) = 0;\r\n      *(u32 *)(p0 + 0x168) = 0;\r\n      *(u32 *)(p0 + 0x164) = 0;\r\n      *(u32 *)(p0 + 0x160) = 0;\r\n      while (v1 != 0) {\r\n        v0 = v1 * 4;\r\n        v1 = v1 + -1;\r\n        *(int *)(p0 + 0x1a8) = v1;\r\n        v0 = *(int *)(*(int *)(p0 + 0x178) + v0 + -4);\r\n        if (v0 != 0) {\r\n          FUN_0003ec54(v0,0xfd8);\r\n          v1 = *(int *)(p0 + 0x1a8);\r\n        }\r\n      }\r\n      *(u32 *)(p0 + 0x1bc) = 0;\r\n      *(u32 *)(p0 + 0x1b8) = 0;\r\n      *(u32 *)(p0 + 0x1b4) = 0;\r\n      *(u32 *)(p0 + 0x1b0) = 0;\r\n      *(u32 *)(p0 + 0x1ac) = 0;\r\n    }\r\n  }\r\n  return *(u32 *)(p0 + 0x38);\r\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2"
+      ],
+      "locals": [
+        "v0",
+        "v1"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 28,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 32,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 56,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 80,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 148,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 196,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 200,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 204,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 208,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 212,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 216,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 224,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 272,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 276,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 280,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 284,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 288,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 292,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 300,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 348,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 352,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 356,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 360,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 364,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 368,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 376,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 424,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 428,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 432,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 436,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 440,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 444,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p1",
+          "offset": 0,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        }
+      ],
+      "flags": [
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_00031668(0x31668)"
+        ],
+        "callees": [
+          "FUN_00034c38",
+          "FUN_00039f38",
+          "FUN_00033cb0",
+          "FUN_0003ec54",
+          "FUN_00073834",
+          "FUN_00075ed4",
+          "FUN_00073a68",
+          "FUN_0003a424"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x3a92c",
+            "callee": "0x73834",
+            "src_var": "p1",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3a92c",
+            "callee": "0x75ed4",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "subobject_addr",
+            "src_base": "p2",
+            "src_off": 1
+          },
+          {
+            "caller": "0x3a92c",
+            "callee": "0x73a68",
+            "src_var": "v1",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3a92c",
+            "callee": "0x73a68",
+            "src_var": "p1",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3a92c",
+            "callee": "0x73a68",
+            "src_var": "p2",
+            "dst_param": "p2",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3a92c",
+            "callee": "0x3a424",
+            "src_var": "p0",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3a92c",
+            "callee": "0x33cb0",
+            "src_var": "p0",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3a92c",
+            "callee": "0x3ec54",
+            "src_var": "v0",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3a92c",
+            "callee": "0x34c38",
+            "src_var": "p0",
+            "dst_param": "p0",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3",
+        "v0": "iVar1",
+        "v1": "iVar2"
+      }
+    },
+    {
+      "addr": "0x3b454",
+      "name": "FUN_0003b454",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_0003b454(int *param_1,int param_2,int param_3);",
+      "before_c": "\r\nvoid FUN_0003b454(int *param_1,int param_2,int param_3)\r\n\r\n{\r\n  char cVar1;\r\n  \r\n  if (param_2 != 0) {\r\n    (**(code **)(*param_1 + 0x38))(param_1,&UNK_000862ec,3);\r\n  }\r\n  if (param_3 == 0) {\r\n    return;\r\n  }\r\n  cVar1 = *(char *)((int)param_1 + 0x4d);\r\n  if (*(char *)(param_1 + 1) == '\\x01') {\r\n    *(undefined1 *)(param_1 + 1) = 0;\r\n    (**(code **)(*param_1 + 0x3c))(param_1,0x3e);\r\n  }\r\n  if (cVar1 != '\\0') goto LAB_0003b534;\r\n  if (*(char *)(param_1 + 0xf) == '\\0') {\r\n    if (param_1[0x12] < 0) {\r\n      (**(code **)(*param_1 + 0x3c))(param_1,10);\r\n      goto LAB_0003b514;\r\n    }\r\n  }\r\n  else {\r\nLAB_0003b514:\r\n    (**(code **)(*param_1 + 0x30))(param_1,param_1[0x11]);\r\n  }\r\n  *(undefined1 *)(param_1 + 0xf) = 0;\r\nLAB_0003b534:\r\n  (**(code **)(*param_1 + 0x38))(param_1,&DAT_000862c2,2);\r\n  (**(code **)(*param_1 + 0x38))(param_1,\"xml version=\\\"1.0\\\"\",0x11);\r\n  (**(code **)(*param_1 + 0x38))(param_1,&UNK_000862c8,2);\r\n  return;\r\n}\r\n\r\n",
+      "code": "void fn_3b454(int *p0,int p1,int p2)\r\n\r\n{\r\n  char v0;\r\n  \r\n  if (p1 != 0) {\r\n    (**(code **)(*p0 + 0x38))(p0,&UNK_000862ec,3);\r\n  }\r\n  if (p2 == 0) {\r\n    return;\r\n  }\r\n  v0 = *(char *)((int)p0 + 0x4d);\r\n  if (*(char *)(p0 + 1) == '\\x01') {\r\n    *(u8 *)(p0 + 1) = 0;\r\n    (**(code **)(*p0 + 0x3c))(p0,0x3e);\r\n  }\r\n  if (v0 != '\\0') goto LAB_0003b534;\r\n  if (*(char *)(p0 + 0xf) == '\\0') {\r\n    if (p0[0x12] < 0) {\r\n      (**(code **)(*p0 + 0x3c))(p0,10);\r\n      goto LAB_0003b514;\r\n    }\r\n  }\r\n  else {\r\nLAB_0003b514:\r\n    (**(code **)(*p0 + 0x30))(p0,p0[0x11]);\r\n  }\r\n  *(u8 *)(p0 + 0xf) = 0;\r\nLAB_0003b534:\r\n  (**(code **)(*p0 + 0x38))(p0,&DAT_000862c2,2);\r\n  (**(code **)(*p0 + 0x38))(p0,\"xml version=\\\"1.0\\\"\",0x11);\r\n  (**(code **)(*p0 + 0x38))(p0,&UNK_000862c8,2);\r\n  return;\r\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2"
+      ],
+      "locals": [
+        "v0"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 1,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 15,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 60,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 68,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 72,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 77,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call"
+      ],
+      "graph": {
+        "callers": [],
+        "callees": [],
+        "strings": [
+          "xml version=\"1.0\""
+        ],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3",
+        "v0": "cVar1"
+      }
+    },
+    {
+      "addr": "0x3b5ac",
+      "name": "FUN_0003b5ac",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_0003b5ac(int *param_1,undefined4 param_2);",
+      "before_c": "\r\nvoid FUN_0003b5ac(int *param_1,undefined4 param_2)\r\n\r\n{\r\n  char cVar1;\r\n  undefined4 uVar2;\r\n  \r\n  cVar1 = *(char *)((int)param_1 + 0x4d);\r\n  if (*(char *)(param_1 + 1) == '\\x01') {\r\n    *(undefined1 *)(param_1 + 1) = 0;\r\n    (**(code **)(*param_1 + 0x3c))(param_1,0x3e);\r\n  }\r\n  if (cVar1 != '\\0') goto LAB_0003b65c;\r\n  if (*(char *)(param_1 + 0xf) == '\\0') {\r\n    if (param_1[0x12] < 0) {\r\n      (**(code **)(*param_1 + 0x3c))(param_1,10);\r\n      goto LAB_0003b63c;\r\n    }\r\n  }\r\n  else {\r\nLAB_0003b63c:\r\n    (**(code **)(*param_1 + 0x30))(param_1,param_1[0x11]);\r\n  }\r\n  *(undefined1 *)(param_1 + 0xf) = 0;\r\nLAB_0003b65c:\r\n  (**(code **)(*param_1 + 0x38))(param_1,&DAT_000862c2,2);\r\n  uVar2 = FUN_00073834(param_2);\r\n  (**(code **)(*param_1 + 0x38))(param_1,param_2,uVar2);\r\n  (**(code **)(*param_1 + 0x38))(param_1,&UNK_000862c8,2);\r\n  return;\r\n}\r\n\r\n",
+      "code": "void fn_3b5ac(int *p0,u32 p1)\r\n\r\n{\r\n  char v0;\r\n  u32 v1;\r\n  \r\n  v0 = *(char *)((int)p0 + 0x4d);\r\n  if (*(char *)(p0 + 1) == '\\x01') {\r\n    *(u8 *)(p0 + 1) = 0;\r\n    (**(code **)(*p0 + 0x3c))(p0,0x3e);\r\n  }\r\n  if (v0 != '\\0') goto LAB_0003b65c;\r\n  if (*(char *)(p0 + 0xf) == '\\0') {\r\n    if (p0[0x12] < 0) {\r\n      (**(code **)(*p0 + 0x3c))(p0,10);\r\n      goto LAB_0003b63c;\r\n    }\r\n  }\r\n  else {\r\nLAB_0003b63c:\r\n    (**(code **)(*p0 + 0x30))(p0,p0[0x11]);\r\n  }\r\n  *(u8 *)(p0 + 0xf) = 0;\r\nLAB_0003b65c:\r\n  (**(code **)(*p0 + 0x38))(p0,&DAT_000862c2,2);\r\n  v1 = FUN_00073834(p1);\r\n  (**(code **)(*p0 + 0x38))(p0,p1,v1);\r\n  (**(code **)(*p0 + 0x38))(p0,&UNK_000862c8,2);\r\n  return;\r\n}",
+      "params": [
+        "p0",
+        "p1"
+      ],
+      "locals": [
+        "v0",
+        "v1"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 1,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 15,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 60,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 68,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 72,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 77,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call"
+      ],
+      "graph": {
+        "callers": [],
+        "callees": [
+          "FUN_00073834"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x3b5ac",
+            "callee": "0x73834",
+            "src_var": "p1",
+            "dst_param": "p0",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "v0": "cVar1",
+        "v1": "uVar2"
+      }
+    },
+    {
+      "addr": "0x3b7f4",
+      "name": "FUN_0003b7f4",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_0003b7f4(int *param_1,undefined4 param_2,int param_3);",
+      "before_c": "\r\nvoid FUN_0003b7f4(int *param_1,undefined4 param_2,int param_3)\r\n\r\n{\r\n  int *piVar1;\r\n  int iVar2;\r\n  int iVar3;\r\n  undefined4 uVar4;\r\n  int iVar5;\r\n  uint uVar6;\r\n  \r\n  if (*(char *)(param_1 + 1) == '\\x01') {\r\n    *(undefined1 *)(param_1 + 1) = 0;\r\n    (**(code **)(*param_1 + 0x3c))(param_1,0x3e);\r\n  }\r\n  if (param_3 != 0) goto LAB_0003b8b4;\r\n  if (*(char *)(param_1 + 0xf) == '\\0') {\r\n    if (param_1[0x12] < 0) {\r\n      (**(code **)(*param_1 + 0x3c))(param_1,10);\r\n      goto LAB_0003b894;\r\n    }\r\n  }\r\n  else {\r\nLAB_0003b894:\r\n    (**(code **)(*param_1 + 0x30))(param_1,param_1[0x11]);\r\n  }\r\n  *(undefined1 *)(param_1 + 0xf) = 0;\r\nLAB_0003b8b4:\r\n  iVar5 = param_1[0xe];\r\n  uVar6 = iVar5 + 1;\r\n  if ((uint)param_1[0xd] < uVar6) {\r\n    iVar3 = -1;\r\n    if ((uVar6 >> 0x1d & 3) == 0) {\r\n      iVar3 = uVar6 * 8;\r\n    }\r\n    iVar2 = uVar6 * 2;\r\n    iVar3 = FUN_00075ed4(iVar3);\r\n    piVar1 = (int *)param_1[2];\r\n    FUN_00073a68(iVar3,piVar1,iVar5 << 2);\r\n    if ((piVar1 != param_1 + 3) && (piVar1 != (int *)0x0)) {\r\n      FUN_0003ec98(piVar1);\r\n      iVar5 = param_1[0xe];\r\n      uVar6 = iVar5 + 1;\r\n    }\r\n    param_1[2] = iVar3;\r\n    param_1[0xd] = iVar2;\r\n  }\r\n  else {\r\n    iVar3 = param_1[2];\r\n  }\r\n  *(undefined4 *)(iVar3 + iVar5 * 4) = param_2;\r\n  param_1[0xe] = uVar6;\r\n  (**(code **)(*param_1 + 0x38))(param_1,&DAT_000862ad,1);\r\n  uVar4 = FUN_00073834(param_2);\r\n  (**(code **)(*param_1 + 0x38))(param_1,param_2,uVar4);\r\n  *(undefined1 *)(param_1 + 1) = 1;\r\n  param_1[0x11] = param_1[0x11] + 1;\r\n  return;\r\n}\r\n\r\n",
+      "code": "void fn_3b7f4(int *p0,u32 p1,int p2)\r\n\r\n{\r\n  int *v3;\r\n  int v0;\r\n  int v1;\r\n  u32 v4;\r\n  int v2;\r\n  u32 v5;\r\n  \r\n  if (*(char *)(p0 + 1) == '\\x01') {\r\n    *(u8 *)(p0 + 1) = 0;\r\n    (**(code **)(*p0 + 0x3c))(p0,0x3e);\r\n  }\r\n  if (p2 != 0) goto LAB_0003b8b4;\r\n  if (*(char *)(p0 + 0xf) == '\\0') {\r\n    if (p0[0x12] < 0) {\r\n      (**(code **)(*p0 + 0x3c))(p0,10);\r\n      goto LAB_0003b894;\r\n    }\r\n  }\r\n  else {\r\nLAB_0003b894:\r\n    (**(code **)(*p0 + 0x30))(p0,p0[0x11]);\r\n  }\r\n  *(u8 *)(p0 + 0xf) = 0;\r\nLAB_0003b8b4:\r\n  v2 = p0[0xe];\r\n  v5 = v2 + 1;\r\n  if ((u32)p0[0xd] < v5) {\r\n    v1 = -1;\r\n    if ((v5 >> 0x1d & 3) == 0) {\r\n      v1 = v5 * 8;\r\n    }\r\n    v0 = v5 * 2;\r\n    v1 = FUN_00075ed4(v1);\r\n    v3 = (int *)p0[2];\r\n    FUN_00073a68(v1,v3,v2 << 2);\r\n    if ((v3 != p0 + 3) && (v3 != (int *)0x0)) {\r\n      FUN_0003ec98(v3);\r\n      v2 = p0[0xe];\r\n      v5 = v2 + 1;\r\n    }\r\n    p0[2] = v1;\r\n    p0[0xd] = v0;\r\n  }\r\n  else {\r\n    v1 = p0[2];\r\n  }\r\n  *(u32 *)(v1 + v2 * 4) = p1;\r\n  p0[0xe] = v5;\r\n  (**(code **)(*p0 + 0x38))(p0,&DAT_000862ad,1);\r\n  v4 = FUN_00073834(p1);\r\n  (**(code **)(*p0 + 0x38))(p0,p1,v4);\r\n  *(u8 *)(p0 + 1) = 1;\r\n  p0[0x11] = p0[0x11] + 1;\r\n  return;\r\n}",
+      "params": [
+        "p0",
+        "p1",
+        "p2"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 1,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 15,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 52,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 56,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 60,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 68,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 72,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call"
+      ],
+      "graph": {
+        "callers": [],
+        "callees": [
+          "FUN_0003ec98",
+          "FUN_00075ed4",
+          "FUN_00073834",
+          "FUN_00073a68"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x3b7f4",
+            "callee": "0x75ed4",
+            "src_var": "v1",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3b7f4",
+            "callee": "0x73a68",
+            "src_var": "v1",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3b7f4",
+            "callee": "0x73a68",
+            "src_var": "v3",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3b7f4",
+            "callee": "0x3ec98",
+            "src_var": "v3",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3b7f4",
+            "callee": "0x73834",
+            "src_var": "p1",
+            "dst_param": "p0",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "p2": "param_3",
+        "v0": "iVar2",
+        "v1": "iVar3",
+        "v2": "iVar5",
+        "v3": "piVar1",
+        "v4": "uVar4",
+        "v5": "uVar6"
+      }
+    },
+    {
+      "addr": "0x3d1a0",
+      "name": "FUN_0003d1a0",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_0003d1a0(undefined4 *param_1);",
+      "before_c": "\r\nvoid FUN_0003d1a0(undefined4 *param_1)\r\n\r\n{\r\n  undefined4 uVar1;\r\n  int *piVar2;\r\n  int *piVar3;\r\n  uint uVar4;\r\n  int iVar5;\r\n  int *piVar6;\r\n  int iVar7;\r\n  ulonglong uVar8;\r\n  undefined4 *puVar9;\r\n  \r\n  *param_1 = &PTR_LAB_0008603c;\r\n  piVar6 = (int *)param_1[7];\r\n  do {\r\n    if (piVar6 == (int *)0x0) {\r\n      iVar7 = param_1[2];\r\n      if (iVar7 != 0) {\r\n        if (param_1 == *(undefined4 **)(iVar7 + 0x1c)) {\r\n          *(undefined4 *)(iVar7 + 0x1c) = (*(undefined4 **)(iVar7 + 0x1c))[10];\r\n        }\r\n        if (param_1 == *(undefined4 **)(iVar7 + 0x20)) {\r\n          *(undefined4 *)(iVar7 + 0x20) = (*(undefined4 **)(iVar7 + 0x20))[9];\r\n        }\r\n        iVar7 = param_1[9];\r\n        iVar5 = param_1[10];\r\n        if (iVar7 != 0) {\r\n          *(int *)(iVar7 + 0x28) = iVar5;\r\n        }\r\n        if (iVar5 != 0) {\r\n          *(int *)(iVar5 + 0x24) = iVar7;\r\n        }\r\n        param_1[10] = 0;\r\n        param_1[9] = 0;\r\n        param_1[2] = 0;\r\n      }\r\n      if (((*(byte *)((int)param_1 + 0xe) & 2) != 0) && (param_1[4] != 0)) {\r\n        FUN_0003ec98();\r\n      }\r\n      param_1[3] = 0;\r\n      param_1[4] = 0;\r\n      param_1[5] = 0;\r\n      return;\r\n    }\r\n    piVar6[2] = 0;\r\n    piVar3 = (int *)piVar6[10];\r\n    iVar7 = (**(code **)(*piVar6 + 0xc))(piVar6);\r\n    if (iVar7 == 0) {\r\n      iVar7 = piVar6[1];\r\n      uVar4 = *(uint *)(iVar7 + 0x8c);\r\n      uVar8 = (ulonglong)uVar4;\r\n      if (uVar8 != 0) {\r\n        puVar9 = (undefined4 *)(*(int *)(iVar7 + 0x5c) + -4);\r\n        do {\r\n          puVar9 = puVar9 + 1;\r\n          if (piVar6 == (int *)*puVar9) {\r\n            uVar1 = *(undefined4 *)(*(int *)(iVar7 + 0x5c) + uVar4 * 4 + -4);\r\n            *(uint *)(iVar7 + 0x8c) = uVar4 - 1;\r\n            *puVar9 = uVar1;\r\n            break;\r\n          }\r\n          uVar8 = uVar8 - 1;\r\n        } while (uVar8 != 0);\r\n      }\r\n    }\r\n    piVar2 = (int *)piVar6[0xc];\r\n    (**(code **)(*piVar6 + 0x3c))(piVar6);\r\n    (**(code **)(*piVar2 + 0x10))(piVar2,piVar6);\r\n    piVar6 = piVar3;\r\n  } while( true );\r\n}\r\n\r\n",
+      "code": "void fn_3d1a0(u32 *p0)\r\n\r\n{\r\n  u32 v6;\r\n  int *v2;\r\n  int *v3;\r\n  u32 v7;\r\n  int v0;\r\n  int *v4;\r\n  int v1;\r\n  u64 v8;\r\n  u32 *v5;\r\n  \r\n  *p0 = &PTR_LAB_0008603c;\r\n  v4 = (int *)p0[7];\r\n  do {\r\n    if (v4 == (int *)0x0) {\r\n      v1 = p0[2];\r\n      if (v1 != 0) {\r\n        if (p0 == *(u32 **)(v1 + 0x1c)) {\r\n          *(u32 *)(v1 + 0x1c) = (*(u32 **)(v1 + 0x1c))[10];\r\n        }\r\n        if (p0 == *(u32 **)(v1 + 0x20)) {\r\n          *(u32 *)(v1 + 0x20) = (*(u32 **)(v1 + 0x20))[9];\r\n        }\r\n        v1 = p0[9];\r\n        v0 = p0[10];\r\n        if (v1 != 0) {\r\n          *(int *)(v1 + 0x28) = v0;\r\n        }\r\n        if (v0 != 0) {\r\n          *(int *)(v0 + 0x24) = v1;\r\n        }\r\n        p0[10] = 0;\r\n        p0[9] = 0;\r\n        p0[2] = 0;\r\n      }\r\n      if (((*(u8 *)((int)p0 + 0xe) & 2) != 0) && (p0[4] != 0)) {\r\n        FUN_0003ec98();\r\n      }\r\n      p0[3] = 0;\r\n      p0[4] = 0;\r\n      p0[5] = 0;\r\n      return;\r\n    }\r\n    v4[2] = 0;\r\n    v3 = (int *)v4[10];\r\n    v1 = (**(code **)(*v4 + 0xc))(v4);\r\n    if (v1 == 0) {\r\n      v1 = v4[1];\r\n      v7 = *(u32 *)(v1 + 0x8c);\r\n      v8 = (u64)v7;\r\n      if (v8 != 0) {\r\n        v5 = (u32 *)(*(int *)(v1 + 0x5c) + -4);\r\n        do {\r\n          v5 = v5 + 1;\r\n          if (v4 == (int *)*v5) {\r\n            v6 = *(u32 *)(*(int *)(v1 + 0x5c) + v7 * 4 + -4);\r\n            *(u32 *)(v1 + 0x8c) = v7 - 1;\r\n            *v5 = v6;\r\n            break;\r\n          }\r\n          v8 = v8 - 1;\r\n        } while (v8 != 0);\r\n      }\r\n    }\r\n    v2 = (int *)v4[0xc];\r\n    (**(code **)(*v4 + 0x3c))(v4);\r\n    (**(code **)(*v2 + 0x10))(v2,v4);\r\n    v4 = v3;\r\n  } while( true );\r\n}",
+      "params": [
+        "p0"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 12,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 14,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 16,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 20,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 28,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v0",
+          "offset": 36,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v1",
+          "offset": 28,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 32,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "RW"
+        },
+        {
+          "base": "v1",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v1",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v1",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v2",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v4",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v4",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v4",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v4",
+          "offset": 40,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v4",
+          "offset": 48,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v5",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call",
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_00039c7c(0x39c7c)"
+        ],
+        "callees": [
+          "FUN_0003ec98"
+        ],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1",
+        "v0": "iVar5",
+        "v1": "iVar7",
+        "v2": "piVar2",
+        "v3": "piVar3",
+        "v4": "piVar6",
+        "v5": "puVar9",
+        "v6": "uVar1",
+        "v7": "uVar4",
+        "v8": "uVar8"
+      }
+    },
+    {
+      "addr": "0x3d350",
+      "name": "FUN_0003d350",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "undefined4 * FUN_0003d350(int param_1,int *param_2);",
+      "before_c": "\r\nundefined4 * FUN_0003d350(int param_1,int *param_2)\r\n\r\n{\r\n  uint uVar1;\r\n  int iVar2;\r\n  int iVar3;\r\n  undefined4 *puVar4;\r\n  int iVar5;\r\n  uint uVar6;\r\n  int iVar7;\r\n  \r\n  puVar4 = (undefined4 *)(**(code **)(*param_2 + 0xc))(param_2);\r\n  puVar4[1] = param_1;\r\n  FUN_00073868(puVar4 + 2,0,0x28);\r\n  iVar7 = *(int *)(param_1 + 0x8c);\r\n  *puVar4 = &PTR_LAB_00086264;\r\n  uVar1 = *(uint *)(param_1 + 0x88);\r\n  uVar6 = iVar7 + 1;\r\n  *(undefined1 *)(puVar4 + 0xd) = 0;\r\n  puVar4[0xc] = param_2;\r\n  if (uVar1 < uVar6) {\r\n    iVar5 = -1;\r\n    if ((uVar6 >> 0x1d & 3) == 0) {\r\n      iVar5 = uVar6 * 8;\r\n    }\r\n    iVar3 = uVar6 * 2;\r\n    iVar5 = FUN_00075ed4(iVar5);\r\n    iVar2 = *(int *)(param_1 + 0x5c);\r\n    FUN_00073a68(iVar5,iVar2,iVar7 << 2);\r\n    if ((iVar2 != param_1 + 0x60) && (iVar2 != 0)) {\r\n      FUN_0003ec98(iVar2);\r\n      iVar7 = *(int *)(param_1 + 0x8c);\r\n      uVar6 = iVar7 + 1;\r\n    }\r\n    *(int *)(param_1 + 0x5c) = iVar5;\r\n    *(int *)(param_1 + 0x88) = iVar3;\r\n  }\r\n  else {\r\n    iVar5 = *(int *)(param_1 + 0x5c);\r\n  }\r\n  *(undefined4 **)(iVar5 + iVar7 * 4) = puVar4;\r\n  *(uint *)(param_1 + 0x8c) = uVar6;\r\n  return puVar4;\r\n}\r\n\r\n",
+      "code": "u32 * fn_3d350(int p0,int *p1)\r\n\r\n{\r\n  u32 v5;\r\n  int v0;\r\n  int v1;\r\n  u32 *v4;\r\n  int v2;\r\n  u32 v6;\r\n  int v3;\r\n  \r\n  v4 = (u32 *)(**(code **)(*p1 + 0xc))(p1);\r\n  v4[1] = p0;\r\n  FUN_00073868(v4 + 2,0,0x28);\r\n  v3 = *(int *)(p0 + 0x8c);\r\n  *v4 = &PTR_LAB_00086264;\r\n  v5 = *(u32 *)(p0 + 0x88);\r\n  v6 = v3 + 1;\r\n  *(u8 *)(v4 + 0xd) = 0;\r\n  v4[0xc] = p1;\r\n  if (v5 < v6) {\r\n    v2 = -1;\r\n    if ((v6 >> 0x1d & 3) == 0) {\r\n      v2 = v6 * 8;\r\n    }\r\n    v1 = v6 * 2;\r\n    v2 = FUN_00075ed4(v2);\r\n    v0 = *(int *)(p0 + 0x5c);\r\n    FUN_00073a68(v2,v0,v3 << 2);\r\n    if ((v0 != p0 + 0x60) && (v0 != 0)) {\r\n      FUN_0003ec98(v0);\r\n      v3 = *(int *)(p0 + 0x8c);\r\n      v6 = v3 + 1;\r\n    }\r\n    *(int *)(p0 + 0x5c) = v2;\r\n    *(int *)(p0 + 0x88) = v1;\r\n  }\r\n  else {\r\n    v2 = *(int *)(p0 + 0x5c);\r\n  }\r\n  *(u32 **)(v2 + v3 * 4) = v4;\r\n  *(u32 *)(p0 + 0x8c) = v6;\r\n  return v4;\r\n}",
+      "params": [
+        "p0",
+        "p1"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 136,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v4",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "v4",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v4",
+          "offset": 13,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "v4",
+          "offset": 48,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "v4",
+          "offset": 52,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "W"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_00032d7c(0x32d7c)"
+        ],
+        "callees": [
+          "FUN_00073868",
+          "FUN_0003ec98",
+          "FUN_00075ed4",
+          "FUN_00073a68"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x3d350",
+            "callee": "0x73868",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "subobject_addr",
+            "src_base": "v4",
+            "src_off": 8
+          },
+          {
+            "caller": "0x3d350",
+            "callee": "0x75ed4",
+            "src_var": "v2",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3d350",
+            "callee": "0x73a68",
+            "src_var": "v2",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3d350",
+            "callee": "0x73a68",
+            "src_var": "v0",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3d350",
+            "callee": "0x3ec98",
+            "src_var": "v0",
+            "dst_param": "p0",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "v0": "iVar2",
+        "v1": "iVar3",
+        "v2": "iVar5",
+        "v3": "iVar7",
+        "v4": "puVar4",
+        "v5": "uVar1",
+        "v6": "uVar6"
+      }
+    },
+    {
+      "addr": "0x3d484",
+      "name": "FUN_0003d484",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "undefined4 * FUN_0003d484(int param_1,int *param_2);",
+      "before_c": "\r\nundefined4 * FUN_0003d484(int param_1,int *param_2)\r\n\r\n{\r\n  uint uVar1;\r\n  int iVar2;\r\n  int iVar3;\r\n  undefined4 *puVar4;\r\n  int iVar5;\r\n  uint uVar6;\r\n  int iVar7;\r\n  \r\n  puVar4 = (undefined4 *)(**(code **)(*param_2 + 0xc))(param_2);\r\n  puVar4[1] = param_1;\r\n  FUN_00073868(puVar4 + 2,0,0x28);\r\n  iVar7 = *(int *)(param_1 + 0x8c);\r\n  *puVar4 = &PTR_LAB_0008617c;\r\n  uVar1 = *(uint *)(param_1 + 0x88);\r\n  uVar6 = iVar7 + 1;\r\n  puVar4[0xd] = 0;\r\n  puVar4[0xe] = 0;\r\n  puVar4[0xc] = param_2;\r\n  if (uVar1 < uVar6) {\r\n    iVar5 = -1;\r\n    if ((uVar6 >> 0x1d & 3) == 0) {\r\n      iVar5 = uVar6 * 8;\r\n    }\r\n    iVar3 = uVar6 * 2;\r\n    iVar5 = FUN_00075ed4(iVar5);\r\n    iVar2 = *(int *)(param_1 + 0x5c);\r\n    FUN_00073a68(iVar5,iVar2,iVar7 << 2);\r\n    if ((iVar2 != param_1 + 0x60) && (iVar2 != 0)) {\r\n      FUN_0003ec98(iVar2);\r\n      iVar7 = *(int *)(param_1 + 0x8c);\r\n      uVar6 = iVar7 + 1;\r\n    }\r\n    *(int *)(param_1 + 0x5c) = iVar5;\r\n    *(int *)(param_1 + 0x88) = iVar3;\r\n  }\r\n  else {\r\n    iVar5 = *(int *)(param_1 + 0x5c);\r\n  }\r\n  *(undefined4 **)(iVar5 + iVar7 * 4) = puVar4;\r\n  *(uint *)(param_1 + 0x8c) = uVar6;\r\n  return puVar4;\r\n}\r\n\r\n",
+      "code": "u32 * fn_3d484(int p0,int *p1)\r\n\r\n{\r\n  u32 v5;\r\n  int v0;\r\n  int v1;\r\n  u32 *v4;\r\n  int v2;\r\n  u32 v6;\r\n  int v3;\r\n  \r\n  v4 = (u32 *)(**(code **)(*p1 + 0xc))(p1);\r\n  v4[1] = p0;\r\n  FUN_00073868(v4 + 2,0,0x28);\r\n  v3 = *(int *)(p0 + 0x8c);\r\n  *v4 = &PTR_LAB_0008617c;\r\n  v5 = *(u32 *)(p0 + 0x88);\r\n  v6 = v3 + 1;\r\n  v4[0xd] = 0;\r\n  v4[0xe] = 0;\r\n  v4[0xc] = p1;\r\n  if (v5 < v6) {\r\n    v2 = -1;\r\n    if ((v6 >> 0x1d & 3) == 0) {\r\n      v2 = v6 * 8;\r\n    }\r\n    v1 = v6 * 2;\r\n    v2 = FUN_00075ed4(v2);\r\n    v0 = *(int *)(p0 + 0x5c);\r\n    FUN_00073a68(v2,v0,v3 << 2);\r\n    if ((v0 != p0 + 0x60) && (v0 != 0)) {\r\n      FUN_0003ec98(v0);\r\n      v3 = *(int *)(p0 + 0x8c);\r\n      v6 = v3 + 1;\r\n    }\r\n    *(int *)(p0 + 0x5c) = v2;\r\n    *(int *)(p0 + 0x88) = v1;\r\n  }\r\n  else {\r\n    v2 = *(int *)(p0 + 0x5c);\r\n  }\r\n  *(u32 **)(v2 + v3 * 4) = v4;\r\n  *(u32 *)(p0 + 0x8c) = v6;\r\n  return v4;\r\n}",
+      "params": [
+        "p0",
+        "p1"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 92,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 136,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 140,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p1",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v4",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "v4",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v4",
+          "offset": 48,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "v4",
+          "offset": 52,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v4",
+          "offset": 56,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        }
+      ],
+      "flags": [
+        "vtable_slot_call"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_00032d7c(0x32d7c)"
+        ],
+        "callees": [
+          "FUN_00073868",
+          "FUN_0003ec98",
+          "FUN_00075ed4",
+          "FUN_00073a68"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x3d484",
+            "callee": "0x73868",
+            "src_var": "",
+            "dst_param": "p0",
+            "kind": "subobject_addr",
+            "src_base": "v4",
+            "src_off": 8
+          },
+          {
+            "caller": "0x3d484",
+            "callee": "0x75ed4",
+            "src_var": "v2",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3d484",
+            "callee": "0x73a68",
+            "src_var": "v2",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3d484",
+            "callee": "0x73a68",
+            "src_var": "v0",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3d484",
+            "callee": "0x3ec98",
+            "src_var": "v0",
+            "dst_param": "p0",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "p1": "param_2",
+        "v0": "iVar2",
+        "v1": "iVar3",
+        "v2": "iVar5",
+        "v3": "iVar7",
+        "v4": "puVar4",
+        "v5": "uVar1",
+        "v6": "uVar6"
+      }
+    },
+    {
+      "addr": "0x3d8a8",
+      "name": "FUN_0003d8a8",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_0003d8a8(int param_1);",
+      "before_c": "\r\nvoid FUN_0003d8a8(int param_1)\r\n\r\n{\r\n  int iVar1;\r\n  int iVar2;\r\n  undefined4 *puVar3;\r\n  int iVar4;\r\n  undefined4 *puVar5;\r\n  uint uVar6;\r\n  int iVar7;\r\n  longlong lVar8;\r\n  \r\n  puVar3 = *(undefined4 **)(param_1 + 0x38);\r\n  if (puVar3 == (undefined4 *)0x0) {\r\n    puVar3 = (undefined4 *)FUN_00075e34(0xff0);\r\n    iVar7 = *(int *)(param_1 + 0x34);\r\n    uVar6 = iVar7 + 1;\r\n    if (*(uint *)(param_1 + 0x30) < uVar6) {\r\n      iVar4 = -1;\r\n      if ((uVar6 >> 0x1d & 3) == 0) {\r\n        iVar4 = uVar6 * 8;\r\n      }\r\n      iVar2 = uVar6 * 2;\r\n      iVar4 = FUN_00075ed4(iVar4);\r\n      iVar1 = *(int *)(param_1 + 4);\r\n      FUN_00073a68(iVar4,iVar1,iVar7 << 2);\r\n      if ((iVar1 != param_1 + 8) && (iVar1 != 0)) {\r\n        FUN_0003ec98(iVar1);\r\n        iVar7 = *(int *)(param_1 + 0x34);\r\n        uVar6 = iVar7 + 1;\r\n      }\r\n      *(int *)(param_1 + 4) = iVar4;\r\n      *(int *)(param_1 + 0x30) = iVar2;\r\n    }\r\n    else {\r\n      iVar4 = *(int *)(param_1 + 4);\r\n    }\r\n    *(uint *)(param_1 + 0x34) = uVar6;\r\n    *(undefined4 **)(iVar4 + iVar7 * 4) = puVar3;\r\n    lVar8 = 0x32;\r\n    puVar5 = puVar3 + -0x14;\r\n    do {\r\n      puVar5[0x14] = puVar5 + 0x1e;\r\n      puVar5[0x1e] = puVar5 + 0x28;\r\n      lVar8 = lVar8 + -1;\r\n      puVar5 = puVar5 + 0x14;\r\n    } while (lVar8 != 0);\r\n    puVar3[0x3f2] = 0;\r\n    puVar3[1000] = puVar3 + 0x3f2;\r\n    *(undefined4 **)(param_1 + 0x38) = puVar3;\r\n  }\r\n  *(undefined4 *)(param_1 + 0x38) = *puVar3;\r\n  uVar6 = *(int *)(param_1 + 0x3c) + 1;\r\n  *(uint *)(param_1 + 0x3c) = uVar6;\r\n  if (*(uint *)(param_1 + 0x44) < uVar6) {\r\n    *(uint *)(param_1 + 0x44) = uVar6;\r\n  }\r\n  *(int *)(param_1 + 0x40) = *(int *)(param_1 + 0x40) + 1;\r\n  *(int *)(param_1 + 0x48) = *(int *)(param_1 + 0x48) + 1;\r\n  return;\r\n}\r\n\r\n",
+      "code": "void fn_3d8a8(int p0)\r\n\r\n{\r\n  int v0;\r\n  int v1;\r\n  u32 *v5;\r\n  int v2;\r\n  u32 *v6;\r\n  u32 v7;\r\n  int v3;\r\n  longlong v4;\r\n  \r\n  v5 = *(u32 **)(p0 + 0x38);\r\n  if (v5 == (u32 *)0x0) {\r\n    v5 = (u32 *)FUN_00075e34(0xff0);\r\n    v3 = *(int *)(p0 + 0x34);\r\n    v7 = v3 + 1;\r\n    if (*(u32 *)(p0 + 0x30) < v7) {\r\n      v2 = -1;\r\n      if ((v7 >> 0x1d & 3) == 0) {\r\n        v2 = v7 * 8;\r\n      }\r\n      v1 = v7 * 2;\r\n      v2 = FUN_00075ed4(v2);\r\n      v0 = *(int *)(p0 + 4);\r\n      FUN_00073a68(v2,v0,v3 << 2);\r\n      if ((v0 != p0 + 8) && (v0 != 0)) {\r\n        FUN_0003ec98(v0);\r\n        v3 = *(int *)(p0 + 0x34);\r\n        v7 = v3 + 1;\r\n      }\r\n      *(int *)(p0 + 4) = v2;\r\n      *(int *)(p0 + 0x30) = v1;\r\n    }\r\n    else {\r\n      v2 = *(int *)(p0 + 4);\r\n    }\r\n    *(u32 *)(p0 + 0x34) = v7;\r\n    *(u32 **)(v2 + v3 * 4) = v5;\r\n    v4 = 0x32;\r\n    v6 = v5 + -0x14;\r\n    do {\r\n      v6[0x14] = v6 + 0x1e;\r\n      v6[0x1e] = v6 + 0x28;\r\n      v4 = v4 + -1;\r\n      v6 = v6 + 0x14;\r\n    } while (v4 != 0);\r\n    v5[0x3f2] = 0;\r\n    v5[1000] = v5 + 0x3f2;\r\n    *(u32 **)(p0 + 0x38) = v5;\r\n  }\r\n  *(u32 *)(p0 + 0x38) = *v5;\r\n  v7 = *(int *)(p0 + 0x3c) + 1;\r\n  *(u32 *)(p0 + 0x3c) = v7;\r\n  if (*(u32 *)(p0 + 0x44) < v7) {\r\n    *(u32 *)(p0 + 0x44) = v7;\r\n  }\r\n  *(int *)(p0 + 0x40) = *(int *)(p0 + 0x40) + 1;\r\n  *(int *)(p0 + 0x48) = *(int *)(p0 + 0x48) + 1;\r\n  return;\r\n}",
+      "params": [
+        "p0"
+      ],
+      "locals": [
+        "v0",
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 48,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 52,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 56,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 60,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 64,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 68,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 72,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "v5",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "v5",
+          "offset": 4000,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "v5",
+          "offset": 4040,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "v6",
+          "offset": 80,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "v6",
+          "offset": 120,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        }
+      ],
+      "flags": [
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [
+          "FUN_00038ea0(0x38ea0)",
+          "FUN_00038cf4(0x38cf4)",
+          "FUN_00038b7c(0x38b7c)"
+        ],
+        "callees": [
+          "FUN_00075e34",
+          "FUN_0003ec98",
+          "FUN_00075ed4",
+          "FUN_00073a68"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x3d8a8",
+            "callee": "0x75ed4",
+            "src_var": "v2",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3d8a8",
+            "callee": "0x73a68",
+            "src_var": "v2",
+            "dst_param": "p0",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3d8a8",
+            "callee": "0x73a68",
+            "src_var": "v0",
+            "dst_param": "p1",
+            "kind": "var"
+          },
+          {
+            "caller": "0x3d8a8",
+            "callee": "0x3ec98",
+            "src_var": "v0",
+            "dst_param": "p0",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "v0": "iVar1",
+        "v1": "iVar2",
+        "v2": "iVar4",
+        "v3": "iVar7",
+        "v4": "lVar8",
+        "v5": "puVar3",
+        "v6": "puVar5",
+        "v7": "uVar6"
+      }
+    },
+    {
+      "addr": "0x3da20",
+      "name": "FUN_0003da20",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_0003da20(undefined4 *param_1);",
+      "before_c": "\r\nvoid FUN_0003da20(undefined4 *param_1)\r\n\r\n{\r\n  int iVar1;\r\n  int iVar2;\r\n  \r\n  iVar2 = param_1[0xd];\r\n  *param_1 = &PTR_FUN_000866b0;\r\n  while (iVar2 != 0) {\r\n    iVar1 = iVar2 * 4;\r\n    iVar2 = iVar2 + -1;\r\n    param_1[0xd] = iVar2;\r\n    iVar1 = *(int *)(param_1[1] + iVar1 + -4);\r\n    if (iVar1 != 0) {\r\n      FUN_0003ec54(iVar1,0xfd8);\r\n      iVar2 = param_1[0xd];\r\n    }\r\n  }\r\n  param_1[0x12] = 0;\r\n  param_1[0x11] = 0;\r\n  param_1[0x10] = 0;\r\n  param_1[0xf] = 0;\r\n  param_1[0xe] = 0;\r\n  if (((undefined4 *)param_1[1] != param_1 + 2) && ((undefined4 *)param_1[1] != (undefined4 *)0x0))\r\n  {\r\n    FUN_0003ec98();\r\n  }\r\n  return;\r\n}\r\n\r\n",
+      "code": "void fn_3da20(u32 *p0)\r\n\r\n{\r\n  int v0;\r\n  int v1;\r\n  \r\n  v1 = p0[0xd];\r\n  *p0 = &PTR_FUN_000866b0;\r\n  while (v1 != 0) {\r\n    v0 = v1 * 4;\r\n    v1 = v1 + -1;\r\n    p0[0xd] = v1;\r\n    v0 = *(int *)(p0[1] + v0 + -4);\r\n    if (v0 != 0) {\r\n      FUN_0003ec54(v0,0xfd8);\r\n      v1 = p0[0xd];\r\n    }\r\n  }\r\n  p0[0x12] = 0;\r\n  p0[0x11] = 0;\r\n  p0[0x10] = 0;\r\n  p0[0xf] = 0;\r\n  p0[0xe] = 0;\r\n  if (((u32 *)p0[1] != p0 + 2) && ((u32 *)p0[1] != (u32 *)0x0))\r\n  {\r\n    FUN_0003ec98();\r\n  }\r\n  return;\r\n}",
+      "params": [
+        "p0"
+      ],
+      "locals": [
+        "v0",
+        "v1"
+      ],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 52,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 56,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 60,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 64,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 68,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 72,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        }
+      ],
+      "flags": [
+        "has_loop"
+      ],
+      "graph": {
+        "callers": [],
+        "callees": [
+          "FUN_0003ec54",
+          "FUN_0003ec98"
+        ],
+        "strings": [],
+        "caller_bindings": [
+          {
+            "caller": "0x3da20",
+            "callee": "0x3ec54",
+            "src_var": "v0",
+            "dst_param": "p0",
+            "kind": "var"
+          }
+        ]
+      },
+      "var_map": {
+        "p0": "param_1",
+        "v0": "iVar1",
+        "v1": "iVar2"
+      }
+    },
+    {
+      "addr": "0x3e138",
+      "name": "FUN_0003e138",
+      "arch": "ppc32",
+      "abi": "sysv",
+      "bitness": 32,
+      "raw_signature": "void FUN_0003e138(undefined4 *param_1);",
+      "before_c": "\r\nvoid FUN_0003e138(undefined4 *param_1)\r\n\r\n{\r\n  *param_1 = &PTR_FUN_00086640;\r\n  if ((*(byte *)((int)param_1 + 0x12) & 2) != 0) {\r\n    if (param_1[5] != 0) {\r\n      FUN_0003ec98();\r\n    }\r\n  }\r\n  param_1[4] = 0;\r\n  param_1[5] = 0;\r\n  param_1[6] = 0;\r\n  if (((*(byte *)((int)param_1 + 6) & 2) != 0) && (param_1[2] != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  param_1[1] = 0;\r\n  param_1[2] = 0;\r\n  param_1[3] = 0;\r\n  return;\r\n}\r\n\r\n",
+      "code": "void fn_3e138(u32 *p0)\r\n\r\n{\r\n  *p0 = &PTR_FUN_00086640;\r\n  if ((*(u8 *)((int)p0 + 0x12) & 2) != 0) {\r\n    if (p0[5] != 0) {\r\n      FUN_0003ec98();\r\n    }\r\n  }\r\n  p0[4] = 0;\r\n  p0[5] = 0;\r\n  p0[6] = 0;\r\n  if (((*(u8 *)((int)p0 + 6) & 2) != 0) && (p0[2] != 0)) {\r\n    FUN_0003ec98();\r\n  }\r\n  p0[1] = 0;\r\n  p0[2] = 0;\r\n  p0[3] = 0;\r\n  return;\r\n}",
+      "params": [
+        "p0"
+      ],
+      "locals": [],
+      "accesses": [
+        {
+          "base": "p0",
+          "offset": 0,
+          "size": 4,
+          "raw_type": "ptr",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 4,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 6,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 8,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 12,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 16,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        },
+        {
+          "base": "p0",
+          "offset": 18,
+          "size": 1,
+          "raw_type": "u8",
+          "mode": "R"
+        },
+        {
+          "base": "p0",
+          "offset": 20,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "RW"
+        },
+        {
+          "base": "p0",
+          "offset": 24,
+          "size": 4,
+          "raw_type": "u32",
+          "mode": "W"
+        }
+      ],
+      "flags": [],
+      "graph": {
+        "callers": [
+          "FUN_00038ea0(0x38ea0)"
+        ],
+        "callees": [
+          "FUN_0003ec98"
+        ],
+        "strings": [],
+        "caller_bindings": []
+      },
+      "var_map": {
+        "p0": "param_1"
+      }
+    }
+  ]
+}

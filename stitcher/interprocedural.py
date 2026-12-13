@@ -17,7 +17,8 @@ from serving.schema import (
     ParamType,
     StructField,
     TypePatchOutput,
-    parse_hex_offset,
+    parse_ghidra_var_types,
+    parse_int_literal,
     validate_patch,
 )
 from stitcher.union_find import _is_generic_name, _var_node, stitch_binary
@@ -48,7 +49,7 @@ _GENERIC_PTR_TYS = frozenset({"void*", "void *", "void**", "unknown*"})
 _SPECIFIC_SCALARS = frozenset({"float", "double", "bool", "char"})
 _FLOAT_TYS = frozenset({"float", "double"})
 
-_CALL_NAME_RE = re.compile(r"\b(FUN_[0-9a-fA-F]+)\s*\(")
+_CALL_NAME_RE = re.compile(r"\b(?:thunk_)?((?:FUN|fn)_[0-9a-fA-F]+)\s*\(")
 _VAR_COPY_RE = re.compile(
     r"^\s*([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?([pv]\d+)\s*;\s*$", re.MULTILINE
 )
@@ -56,20 +57,26 @@ _FIELD_LOAD_RE = re.compile(
     r"\b([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?\*\([^;*]+\*\)\(\s*([pv]\d+)\s*"
     r"(?:\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)\s*;"
 )
+_FIELD_INDEX_LOAD_RE = re.compile(
+    r"\b([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?([pv]\d+)\s*\[\s*(0x[0-9a-fA-F]+|\d+)\s*\]\s*;"
+)
 _DEREF_EXPR_RE = re.compile(
     r"^(?:\([^()]+\)\s*)?\*\([^()*]+\*\)\(\s*([pv]\d+)\s*(?:\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)$"
 )
-_BARE_DEREF_EXPR_RE = re.compile(r"^(?:\([^()]+\)\s*)?\*\([^()*]+\*\)\s*([pv]\d+)\s*$")
+_BARE_DEREF_EXPR_RE = re.compile(r"^(?:\([^()]+\)\s*)?\*\s*(?:\([^()*]+\*\)\s*)?([pv]\d+)\s*$")
+_INDEX_DEREF_EXPR_RE = re.compile(
+    r"^(?:\([^()]+\)\s*)?([pv]\d+)\s*\[\s*(0x[0-9a-fA-F]+|\d+)\s*\]\s*$"
+)
 _VAR_EXPR_RE = re.compile(r"^(?:\([^()]+\)\s*)?([pv]\d+)\s*$")
 _STORE_CALL_RE = re.compile(
     r"\*\([^;*]+\*\)\(\s*([pv]\d+)\s*(?:\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)\s*=\s*"
-    r"(?:\([^;()=]+\)\s*)?(FUN_[0-9a-fA-F]+)\s*\("
+    r"(?:\([^;()=]+\)\s*)?(?:thunk_)?((?:FUN|fn)_[0-9a-fA-F]+)\s*\("
 )
 _BARE_STORE_CALL_RE = re.compile(
-    r"\*\([^;*]+\*\)\s*([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?(FUN_[0-9a-fA-F]+)\s*\("
+    r"\*\([^;*]+\*\)\s*([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?(?:thunk_)?((?:FUN|fn)_[0-9a-fA-F]+)\s*\("
 )
 _RET_VAR_CALL_RE = re.compile(
-    r"\b([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?(FUN_[0-9a-fA-F]+)\s*\("
+    r"\b([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?(?:thunk_)?((?:FUN|fn)_[0-9a-fA-F]+)\s*\("
 )
 _STORE_VAR_RE = re.compile(
     r"\*\([^;*]+\*\)\(\s*([pv]\d+)\s*(?:\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)\s*=\s*"
@@ -188,11 +195,27 @@ def _extract_call_facts(functions: list[FunctionInput]) -> _ExtractedCallFacts:
 
     extra_bindings: list[CallerBinding] = []
     seen_bindings: set[tuple[str, str, str, str]] = set()
+    field_load_edges: list[_FieldLoadEdge] = []
+    seen_field_edges: set[tuple[str, str, int, str, str]] = set()
     for fn in functions:
         for b in fn.graph.caller_bindings:
-            seen_bindings.add((b.caller, b.callee, b.src_var, b.dst_param))
+            b_kind = getattr(b, "kind", "var") or "var"
+            if b_kind == "field_load" and b.src_base is not None and b.src_off is not None:
+                fkey = (b.caller, b.src_base, int(b.src_off), b.callee, b.dst_param)
+                if fkey not in seen_field_edges:
+                    seen_field_edges.add(fkey)
+                    field_load_edges.append(
+                        _FieldLoadEdge(
+                            caller=b.caller,
+                            base=b.src_base,
+                            offset=int(b.src_off),
+                            callee=b.callee,
+                            dst_param=b.dst_param,
+                        )
+                    )
+            elif b_kind == "var" and b.src_var:
+                seen_bindings.add((b.caller, b.callee, b.src_var, b.dst_param))
 
-    field_load_edges: list[_FieldLoadEdge] = []
     return_field_edges: list[_ReturnFieldEdge] = []
     return_var_edges: list[_ReturnVarEdge] = []
     store_var_edges: list[_StoreVarEdge] = []
@@ -201,6 +224,8 @@ def _extract_call_facts(functions: list[FunctionInput]) -> _ExtractedCallFacts:
         code = fn.code or ""
         if not code:
             continue
+        ptr_bytes = max(1, int(fn.bitness or 64) // 8)
+        _, strides = parse_ghidra_var_types(code, ptr_bytes)
 
         var_aliases: dict[str, str] = {}
         for m in _VAR_COPY_RE.finditer(code):
@@ -212,6 +237,10 @@ def _extract_call_facts(functions: list[FunctionInput]) -> _ExtractedCallFacts:
         for m in _FIELD_LOAD_RE.finditer(code):
             dst, base, raw_off = m.group(1), m.group(2), m.group(3)
             field_loads[dst] = (base, _parse_int_offset(raw_off))
+        for m in _FIELD_INDEX_LOAD_RE.finditer(code):
+            dst, base, raw_idx = m.group(1), m.group(2), m.group(3)
+            st = strides.get(base, ptr_bytes)
+            field_loads[dst] = (base, parse_int_literal(raw_idx) * st)
         for m in re.finditer(
             r"\b([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?\*\([^;*]+\*\)\s*([pv]\d+)\s*;",
             code,
@@ -298,6 +327,19 @@ def _extract_call_facts(functions: list[FunctionInput]) -> _ExtractedCallFacts:
                             caller=fn.addr,
                             base=bm.group(1),
                             offset=0,
+                            callee=callee_fn.addr,
+                            dst_param=dst_param,
+                        )
+                    )
+                    continue
+                im = _INDEX_DEREF_EXPR_RE.match(arg)
+                if im:
+                    st = strides.get(im.group(1), ptr_bytes)
+                    field_load_edges.append(
+                        _FieldLoadEdge(
+                            caller=fn.addr,
+                            base=im.group(1),
+                            offset=parse_int_literal(im.group(2)) * st,
                             callee=callee_fn.addr,
                             dst_param=dst_param,
                         )
@@ -390,8 +432,7 @@ def _field_matches_target_upgrade(
     if cur_fld.kind == "vtbl":
         return False
     if cand_kind == "vtbl":
-        off_i = parse_hex_offset(cur_fld.off)
-        return off_i == 0 and cur_fld.sz == ptr_bytes and cur_fld.kind != "vtbl"
+        return cur_fld.sz == ptr_bytes and cur_fld.kind != "vtbl"
     if cur_fld.kind == "data" and cur_fld.ty.strip().lower() in _WIDTH_ONLY_SCALARS:
         return cand_rank >= 2
     if cur_fld.kind == "ptr" and cand_kind == "ptr":
@@ -551,6 +592,8 @@ def propagate_interprocedural(
     seen_all_b = {(b.caller, b.callee, b.src_var, b.dst_param) for b in all_var_edges}
     for fn in functions:
         for b in fn.graph.caller_bindings:
+            if (getattr(b, "kind", "var") or "var") != "var" or not b.src_var:
+                continue
             key = (b.caller, b.callee, b.src_var, b.dst_param)
             if key not in seen_all_b:
                 seen_all_b.add(key)
@@ -643,7 +686,7 @@ def propagate_interprocedural(
                 continue
             k_patch = working_results[edge.callee].patch
             ret_ty = k_patch.sig.ret.strip()
-            if "*" not in ret_ty or ret_ty.lower() in _GENERIC_PTR_TYS:
+            if "*" not in ret_ty:
                 continue
             c_patch = working_results[edge.caller].patch
             sp = next((s for s in c_patch.structs if s.base == edge.base), None)

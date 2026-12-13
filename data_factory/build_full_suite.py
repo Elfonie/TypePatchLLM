@@ -90,24 +90,25 @@ def strip_elf_debug_and_symtab(src_path: Path, dst_path: Path) -> None:
     Preserves all SHF_ALLOC sections and virtual addresses 1:1 across ARM32, ARM64, and x64 ELFs.
     """
     raw = bytearray(src_path.read_bytes())
-    if raw[:4] != b"\x7fELF" or raw[4] not in (1, 2) or raw[5] != 1:
-        raise ValueError(f"Expected 32-bit or 64-bit little-endian ELF: {src_path}")
+    if raw[:4] != b"\x7fELF" or raw[4] not in (1, 2) or raw[5] not in (1, 2):
+        raise ValueError(f"Expected 32-bit or 64-bit ELF: {src_path}")
 
+    endian = "<" if raw[5] == 1 else ">"
     is_elf64 = raw[4] == 2
     if is_elf64:
-        e_phoff, e_shoff = struct.unpack_from("<QQ", raw, 32)
+        e_phoff, e_shoff = struct.unpack_from(f"{endian}QQ", raw, 32)
         e_phentsize, e_phnum, e_shentsize, e_shnum, e_shstrndx = struct.unpack_from(
-            "<HHHHH", raw, 54
+            f"{endian}HHHHH", raw, 54
         )
-        sh_fmt = "<IIQQQQIIQQ"
+        sh_fmt = f"{endian}IIQQQQIIQQ"
         shoff_hdr_off, shnum_hdr_off = 40, 58
         ehdr_end, align = 64, 8
     else:
-        e_phoff, e_shoff = struct.unpack_from("<II", raw, 28)
+        e_phoff, e_shoff = struct.unpack_from(f"{endian}II", raw, 28)
         e_phentsize, e_phnum, e_shentsize, e_shnum, e_shstrndx = struct.unpack_from(
-            "<HHHHH", raw, 42
+            f"{endian}HHHHH", raw, 42
         )
-        sh_fmt = "<IIIIIIIIII"
+        sh_fmt = f"{endian}IIIIIIIIII"
         shoff_hdr_off, shnum_hdr_off = 32, 46
         ehdr_end, align = 52, 4
 
@@ -176,9 +177,11 @@ def strip_elf_debug_and_symtab(src_path: Path, dst_path: Path) -> None:
             row[5] = 0
         out.extend(struct.pack(sh_fmt, *row))
 
-    shoff_fmt = "<Q" if is_elf64 else "<I"
+    shoff_fmt = f"{endian}Q" if is_elf64 else f"{endian}I"
     struct.pack_into(shoff_fmt, out, shoff_hdr_off, new_shoff)
-    struct.pack_into("<HHH", out, shnum_hdr_off, e_shentsize, len(keep_indices), new_shstrndx)
+    struct.pack_into(
+        f"{endian}HHH", out, shnum_hdr_off, e_shentsize, len(keep_indices), new_shstrndx
+    )
     dst_path.parent.mkdir(parents=True, exist_ok=True)
     dst_path.write_bytes(bytes(out))
 

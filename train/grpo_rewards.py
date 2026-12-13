@@ -58,6 +58,7 @@ class RewardConfig:
     r_invalid_patch: float = -2.0
     brier_lambda: float = 0.5
     sig_weight: float = 0.0
+    r_correct_ptr_vtbl: float | None = None
 
 
 @dataclass
@@ -122,7 +123,12 @@ def score_field_outcome(
         bitness=bitness,
         sz=gt_field.get("sz"),
     ):
-        return cfg.r_correct, 1.0, "correct"
+        rew = (
+            cfg.r_correct_ptr_vtbl
+            if (cfg.r_correct_ptr_vtbl is not None and gt_kind in ("ptr", "vtbl"))
+            else cfg.r_correct
+        )
+        return rew, 1.0, "correct"
 
     pred_ty_low = pred_field.ty.strip().lower()
     if (

@@ -10,12 +10,12 @@ import sys
 from pathlib import Path
 from typing import Any
 
-DEFAULT_HF_REPO = "Elfonie/typepatch-lfm3-1.7b-v1"
+DEFAULT_HF_REPO = "Elfonie/typepatch-lfm3-1.7b-v2"
 DEFAULT_CACHE_DIR = Path.home() / ".cache" / "typepatch"
 
 QUANT_FILENAMES: dict[str, str] = {
-    "Q4_K_M": "typepatch-lfm3-1.7b-v1-Q4_K_M.gguf",
-    "Q8_0": "typepatch-lfm3-1.7b-v1-Q8_0.gguf",
+    "Q4_K_M": "typepatch-lfm3-1.7b-v2-Q4_K_M.gguf",
+    "Q8_0": "typepatch-lfm3-1.7b-v2-Q8_0.gguf",
 }
 CALIBRATION_FILENAME = "typepatch_v1_calibration.json"
 SHA256_FILENAME = "sha256.json"
@@ -101,7 +101,11 @@ def find_llama_server(extra_dirs: list[Path] | None = None) -> Path | None:
 def _rank_gguf(p: Path) -> tuple[int, float]:
     nm = p.name.lower()
     tier = 0
-    if ("final" in nm or "v1" in nm or "rlcr" in nm or "grpo" in nm) and "q4_k_m" in nm:
+    if "v2" in nm and "q4_k_m" in nm:
+        tier = 8
+    elif "v2" in nm and "q8_0" in nm:
+        tier = 7
+    elif ("final" in nm or "v1" in nm or "rlcr" in nm or "grpo" in nm) and "q4_k_m" in nm:
         tier = 6
     elif ("final" in nm or "v1" in nm or "rlcr" in nm or "grpo" in nm) and "q8_0" in nm:
         tier = 5

@@ -412,6 +412,11 @@ public final class TypePatchApplier {
         return null;
     }
 
+    private static boolean isAutoParamError(Exception ex) {
+        String msg = ex.getMessage();
+        return msg != null && msg.toLowerCase().contains("auto-parameter");
+    }
+
     private static boolean applyHighSymbolUpdate(
         HighSymbol hs,
         String newName,
@@ -423,15 +428,35 @@ public final class TypePatchApplier {
         if (hs.getSymbol() != null && hs.getSymbol().getSource() == SourceType.USER_DEFINED) {
             return false;
         }
+        boolean isThisAuto = "this".equals(hs.getName());
+        String effectiveName = isThisAuto ? null : newName;
         try {
-            HighFunctionDBUtil.updateDBVariable(hs, newName, dt, SourceType.USER_DEFINED);
+            HighFunctionDBUtil.updateDBVariable(hs, effectiveName, dt, SourceType.USER_DEFINED);
             return true;
         } catch (Exception ex) {
-            if (newName != null && dt != null) {
+            if (isAutoParamError(ex) || isThisAuto) {
+                if (effectiveName != null && dt != null) {
+                    try {
+                        HighFunctionDBUtil.updateDBVariable(hs, null, dt, SourceType.USER_DEFINED);
+                        return true;
+                    } catch (Exception ex2) {
+                        if (isAutoParamError(ex2) || isThisAuto) {
+                            return false;
+                        }
+                        errors.add(addrStr + ":" + cid + ": " + ex2.getMessage());
+                        return false;
+                    }
+                }
+                return false;
+            }
+            if (effectiveName != null && dt != null) {
                 try {
                     HighFunctionDBUtil.updateDBVariable(hs, null, dt, SourceType.USER_DEFINED);
                     return true;
                 } catch (Exception ex2) {
+                    if (isAutoParamError(ex2)) {
+                        return false;
+                    }
                     errors.add(addrStr + ":" + cid + ": " + ex2.getMessage());
                     return false;
                 }

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import mmap
@@ -19,9 +20,19 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-import torch
-import torch.nn.functional as F
-from torch.utils.data import DataLoader, Dataset, Sampler
+try:
+    import torch
+    import torch.nn.functional as F
+    from torch.utils.data import DataLoader, Dataset, Sampler
+except ImportError:  # Allow pure-Python dataset/unit tests without PyTorch installed locally.
+    torch = None  # type: ignore[assignment]
+    F = None  # type: ignore[assignment]
+    DataLoader = object  # type: ignore[assignment,misc]
+    Dataset = object  # type: ignore[assignment,misc]
+
+    class Sampler:  # type: ignore[no-redef]
+        def __class_getitem__(cls, item: Any) -> type:
+            return cls
 
 
 def _run(cmd: list[str], cwd: str | None = None) -> None:
@@ -42,12 +53,24 @@ def ensure_deps() -> None:
     _run(["python3", "-m", "pip", "install", "-q", "--upgrade", *pkgs])
 
 
+def _load_jsonl(path: Path) -> list[dict[str, Any]]:
+    """Load records from .jsonl or .jsonl.gz cleanly."""
+    opener = gzip.open if path.suffix == ".gz" else open
+    records: list[dict[str, Any]] = []
+    with opener(path, "rt", encoding="utf-8") as fh:
+        for ln in fh:
+            ln = ln.strip()
+            if ln:
+                records.append(json.loads(ln))
+    return records
+
+
 class SftJsonlDataset(Dataset):
     def __init__(
         self,
         records: list[dict[str, Any]],
         tokenizer: Any,
-        prompts_cfg: dict[str, str],
+        prompts_cfg: dict[str, Any],
         max_len: int = 2560,
         verify_mask: bool = False,
     ) -> None:
@@ -56,18 +79,17 @@ class SftJsonlDataset(Dataset):
         skipped_len = 0
         eos = tokenizer.eos_token or ""
         sys_p = prompts_cfg["SYSTEM_PROMPT"]
-        one_u = prompts_cfg["ONE_SHOT_USER"]
-        one_a = prompts_cfg["ONE_SHOT_ASSISTANT"]
+        one_u = prompts_cfg.get("ONE_SHOT_USER")
+        one_a = prompts_cfg.get("ONE_SHOT_ASSISTANT")
+        base_msgs: list[dict[str, str]] = [{"role": "system", "content": sys_p}]
+        if one_u and one_a:
+            base_msgs.append({"role": "user", "content": str(one_u)})
+            base_msgs.append({"role": "assistant", "content": str(one_a)})
         total_prompt_toks = 0
         total_target_toks = 0
 
         for rec in records:
-            msgs = [
-                {"role": "system", "content": sys_p},
-                {"role": "user", "content": one_u},
-                {"role": "assistant", "content": one_a},
-                {"role": "user", "content": rec["prompt"]},
-            ]
+            msgs = [*base_msgs, {"role": "user", "content": rec["prompt"]}]
             try:
                 prompt_text = tokenizer.apply_chat_template(
                     msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False
@@ -382,25 +404,43 @@ def load_weights_from_gguf(model: Any, gguf_path: Path) -> int:
                 continue
             used_gguf[gname] = pname
             gshape, ggml_type, rel_off = tensor_idx[gname]
-            if ggml_type == 0:
-                src_dtype = torch.float32
-                elem_bytes = 4
-            elif ggml_type == 1:
-                src_dtype = torch.float16
-                elem_bytes = 2
-            else:
-                raise RuntimeError(
-                    f"Expected F32/F16 GGUF for resume, got type={ggml_type} at {gname}"
-                )
             numel = 1
             for d in gshape:
                 numel *= d
-            end_off = data_offset + rel_off + numel * elem_bytes
-            flat = torch.frombuffer(
-                memoryview(mm)[data_offset + rel_off : end_off],
-                dtype=src_dtype,
-            ).clone()
-            t = flat.reshape(gshape)
+            if ggml_type == 0:
+                end_off = data_offset + rel_off + numel * 4
+                flat = torch.frombuffer(
+                    memoryview(mm)[data_offset + rel_off : end_off],
+                    dtype=torch.float32,
+                ).clone()
+                t = flat.reshape(gshape)
+            elif ggml_type == 1:
+                end_off = data_offset + rel_off + numel * 2
+                flat = torch.frombuffer(
+                    memoryview(mm)[data_offset + rel_off : end_off],
+                    dtype=torch.float16,
+                ).clone()
+                t = flat.reshape(gshape)
+            elif ggml_type == 8:
+                if numel % 32 != 0:
+                    raise RuntimeError(f"Q8_0 tensor {gname} numel={numel} not divisible by 32")
+                n_blocks = numel // 32
+                end_off = data_offset + rel_off + n_blocks * 34
+                raw_u8 = (
+                    torch.frombuffer(
+                        memoryview(mm)[data_offset + rel_off : end_off],
+                        dtype=torch.uint8,
+                    )
+                    .clone()
+                    .view(n_blocks, 34)
+                )
+                scales = raw_u8[:, :2].contiguous().view(torch.float16).to(torch.float32)
+                qs = raw_u8[:, 2:].contiguous().view(torch.int8).to(torch.float32)
+                t = (scales * qs).reshape(gshape)
+            else:
+                raise RuntimeError(
+                    f"Expected F32/F16/Q8_0 GGUF for resume, got type={ggml_type} at {gname}"
+                )
             if t.shape != param.shape and "shortconv.conv" in gname and t.ndim == 2:
                 if (
                     param.ndim == 3
@@ -446,8 +486,16 @@ def main() -> int:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     work_dir = Path("/content")
-    train_path = work_dir / "train.jsonl"
-    val_path = work_dir / "val_calib.jsonl"
+    train_path = (
+        work_dir / "train.jsonl.gz"
+        if (work_dir / "train.jsonl.gz").is_file()
+        else work_dir / "train.jsonl"
+    )
+    val_path = (
+        work_dir / "val_calib.jsonl.gz"
+        if (work_dir / "val_calib.jsonl.gz").is_file()
+        else work_dir / "val_calib.jsonl"
+    )
     prompts_path = work_dir / "prompts.json"
     out_prefix = os.environ.get("TYPEPATCH_OUT_PREFIX", "typepatch-lfm3-1.7b-v1")
     mid_dir = work_dir / "ckpt_mid"
@@ -458,12 +506,8 @@ def main() -> int:
     metrics_out = work_dir / "train_metrics.json"
 
     prompts_cfg = json.loads(prompts_path.read_text(encoding="utf-8"))
-    train_records = [
-        json.loads(ln) for ln in train_path.read_text(encoding="utf-8").splitlines() if ln.strip()
-    ]
-    val_records = [
-        json.loads(ln) for ln in val_path.read_text(encoding="utf-8").splitlines() if ln.strip()
-    ]
+    train_records = _load_jsonl(train_path)
+    val_records = _load_jsonl(val_path)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type != "cuda":
@@ -517,11 +561,11 @@ def main() -> int:
     if vram_gb >= 70.0:
         micro_bs = int(os.environ.get("TYPEPATCH_MICRO_BS", "8"))
         grad_accum = int(os.environ.get("TYPEPATCH_GRAD_ACCUM", "8"))
-        default_mins = 180.0
+        default_mins = 240.0
     else:
         micro_bs = int(os.environ.get("TYPEPATCH_MICRO_BS", "2"))
         grad_accum = int(os.environ.get("TYPEPATCH_GRAD_ACCUM", "32"))
-        default_mins = 240.0
+        default_mins = 300.0
 
     epochs = int(os.environ.get("TYPEPATCH_EPOCHS", "2"))
     max_train_mins = float(os.environ.get("TYPEPATCH_MAX_MINS", str(default_mins)))
@@ -707,6 +751,20 @@ def main() -> int:
                         flush=True,
                     )
                     save_bf16_hf(model, tokenizer, mid_dir)
+                    model.train()
+                elif (
+                    epochs == 1
+                    and not mid_eval_done
+                    and global_step >= max(1, total_opt_steps // 2)
+                ):
+                    mid_eval_done = True
+                    mid_val_loss = evaluate_loss(
+                        model, val_loader, device, amp_dtype, use_masked_ce=use_masked_ce
+                    )
+                    print(
+                        f"[sft_lfm3] Mid-epoch1 step={global_step} val_loss={mid_val_loss:.4f}",
+                        flush=True,
+                    )
                     model.train()
 
             if (time.time() - t_start) / 60.0 >= max_train_mins:
