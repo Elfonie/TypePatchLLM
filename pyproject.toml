@@ -7,6 +7,7 @@ name = "typepatch"
 version = "1.0.0"
 description = "Non-destructive neuro-symbolic struct & type recovery engine for stripped binaries"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "huggingface_hub>=0.25",

@@ -125,4 +125,4 @@ The [Ghidra plugin](plugins/ghidra_extension) extracts decompiled code, memory a
 
 ## License
 
-The model weights are derived from [LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) and are subject to the [LiquidAI LFM Open License v1.0](https://huggingface.co/LiquidAI/LFM3-1.7B/blob/main/LICENSE). This repository does not specify a separate license for the source code.
+Source code in this repository is licensed under the [MIT License](LICENSE). Model weights are derived from [LiquidAI/LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) and are subject to the [LiquidAI LFM Open License v1.0](https://huggingface.co/LiquidAI/LFM3-1.7B/blob/main/LICENSE).
