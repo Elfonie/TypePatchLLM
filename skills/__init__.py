@@ -1,0 +1,1 @@
+"""TypePatch agent skills package."""

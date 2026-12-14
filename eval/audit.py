@@ -31,7 +31,9 @@ def generate_audit_report(
     after_c_map: dict[str, str] = {}
     apply_stats: dict[str, Any] = {}
     if after_data:
-        after_c_map = dict(after_data.get("after_c") or {})
+        after_c_map = {
+            str(k).lower(): str(v) for k, v in (after_data.get("after_c") or {}).items()
+        }
         apply_stats = dict(after_data.get("stats") or {})
 
     total_fns = len(functions)
@@ -103,7 +105,9 @@ def generate_audit_report(
         rec = plan.functions.get(fn.addr)
         res = results.get(fn.addr)
         before = (fn.before_c or fn.code).strip()
-        after = after_c_map.get(fn.addr, "_(No post-patch re-decompilation recorded)_").strip()
+        after = after_c_map.get(
+            fn.addr.lower(), "_(No post-patch re-decompilation recorded)_"
+        ).strip()
 
         fn_name_pred = "unknown"
         if rec:

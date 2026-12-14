@@ -14,6 +14,7 @@ import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.address.AddressSpace;
 import ghidra.program.model.data.DataType;
+import ghidra.program.model.data.Pointer;
 import ghidra.program.model.listing.Data;
 import ghidra.program.model.listing.Function;
 import ghidra.program.model.listing.FunctionIterator;
@@ -142,32 +143,41 @@ public class TypePatchExtract extends GhidraScript {
                 targets.add(f);
             }
 
-            // First pass collects internal function addresses so caller_bindings stay scoped to extracted functions.
+            // Collect all internal function addresses so caller_bindings cover extracted callees even when --max-functions skips uncompilable stubs.
             Set<String> candidateAddrs = new HashSet<>();
-            for (int i = 0; i < targets.size() && i < maxFunctions; i++) {
-                candidateAddrs.add(hexAddr(targets.get(i).getEntryPoint()));
+            for (Function f : targets) {
+                candidateAddrs.add(hexAddr(f.getEntryPoint()));
             }
 
             int count = 0;
+            int extractErrors = 0;
             for (Function func : targets) {
                 if (monitor.isCancelled() || count >= maxFunctions) {
                     break;
                 }
-                DecompileResults res = decomp.decompileFunction(func, 30, monitor);
-                if (res == null || !res.decompileCompleted()) {
-                    continue;
-                }
-                HighFunction hf = res.getHighFunction();
-                DecompiledFunction df = res.getDecompiledFunction();
-                if (hf == null || df == null) {
-                    continue;
-                }
+                try {
+                    DecompileResults res = decomp.decompileFunction(func, 30, monitor);
+                    if (res == null || !res.decompileCompleted()) {
+                        continue;
+                    }
+                    HighFunction hf = res.getHighFunction();
+                    DecompiledFunction df = res.getDecompiledFunction();
+                    if (hf == null || df == null) {
+                        continue;
+                    }
 
-                JsonObject fnObj = extractFunction(func, hf, df, arch, abi, bitness, candidateAddrs);
-                if (fnObj != null) {
-                    funcsArray.add(fnObj);
-                    count++;
+                    JsonObject fnObj = extractFunction(func, hf, df, arch, abi, bitness, candidateAddrs);
+                    if (fnObj != null) {
+                        funcsArray.add(fnObj);
+                        count++;
+                    }
+                } catch (Exception ex) {
+                    extractErrors++;
+                    println("TypePatchExtract warning: skipped " + func.getName() + ": " + ex.getMessage());
                 }
+            }
+            if (extractErrors > 0) {
+                println("TypePatchExtract completed with " + extractErrors + " skipped function(s).");
             }
         } finally {
             decomp.dispose();
@@ -245,7 +255,7 @@ public class TypePatchExtract extends GhidraScript {
             return true;
         }
         // Skip tiny compiler stubs with no instructions/body.
-        return f.getBody().getNumAddresses() < 4;
+        return f.getBody().getNumAddresses() < 2;
     }
 
     private JsonObject extractFunction(
@@ -307,7 +317,7 @@ public class TypePatchExtract extends GhidraScript {
         // Canonicalize identifiers and common Ghidra primitive names in C text.
         String canonCode = canonicalizeC(beforeC, origToCanon);
         canonCode = canonCode.replaceFirst(
-            Pattern.quote(func.getName()),
+            "(?<![A-Za-z0-9_])" + Pattern.quote(func.getName()) + "(?=\\s*\\()",
             Matcher.quoteReplacement("fn_" + Long.toHexString(func.getEntryPoint().getOffset()))
         );
 
@@ -421,7 +431,7 @@ public class TypePatchExtract extends GhidraScript {
             // Collect constant address string references inside P-code ops.
             for (int i = 0; i < op.getNumInputs(); i++) {
                 Varnode in = op.getInput(i);
-                if (in != null && in.isConstant() && in.getOffset() > 0x1000L) {
+                if (in != null && in.isConstant() && Long.compareUnsigned(in.getOffset(), 0x1000L) > 0) {
                     maybeAddStringAtOffset(in.getOffset(), stringClues);
                 }
             }
@@ -434,16 +444,8 @@ public class TypePatchExtract extends GhidraScript {
             String base = dm.group(2);
             String sign = dm.group(3);
             String offStr = dm.group(4);
-            long off = 0L;
-            if (offStr != null) {
-                off = offStr.toLowerCase().startsWith("0x")
-                    ? Long.parseLong(offStr.substring(2), 16)
-                    : Long.parseLong(offStr, 10);
-                if ("-".equals(sign)) {
-                    off = -off;
-                }
-            }
-            if (off >= 0 && (params.contains(base) || locals.contains(base))) {
+            long off = parseSignedOffsetLiteral(offStr, sign, bitness);
+            if (off >= 0L && off <= 0x100000L && (params.contains(base) || locals.contains(base))) {
                 int sz = inferSizeFromCanonicalType(rawTy, bitness / 8);
                 String key = base + "|" + String.format("%016x", off);
                 if (!accessMap.containsKey(key)) {
@@ -455,7 +457,7 @@ public class TypePatchExtract extends GhidraScript {
         if (canonCode.contains("while (") || canonCode.contains("for (") || canonCode.contains("do {")) {
             flags.add("has_loop");
         }
-        if (canonCode.contains("f32") || canonCode.contains("f64")) {
+        if (Pattern.compile("\\b(?:f32|f64|float|double)\\b").matcher(canonCode).find()) {
             flags.add("uses_float");
         }
 
@@ -557,6 +559,41 @@ public class TypePatchExtract extends GhidraScript {
         }
     }
 
+    private static long signedConstantOffset(Varnode vn) {
+        long raw = vn.getOffset();
+        int bits = vn.getSize() * 8;
+        if (bits > 0 && bits < 64) {
+            return (raw << (64 - bits)) >> (64 - bits);
+        }
+        return raw;
+    }
+
+    private static long parseSignedOffsetLiteral(String offStr, String sign, int bitness) {
+        if (offStr == null) {
+            return 0L;
+        }
+        long off;
+        try {
+            if (offStr.toLowerCase().startsWith("0x")) {
+                off = Long.parseUnsignedLong(offStr.substring(2), 16);
+                if (bitness == 32 && (off & 0x80000000L) != 0L && (off >>> 32) == 0L) {
+                    off = (int) off;
+                }
+            } else {
+                off = Long.parseLong(offStr, 10);
+            }
+        } catch (NumberFormatException ex) {
+            return Long.MIN_VALUE;
+        }
+        if ("-".equals(sign)) {
+            if (off == Long.MIN_VALUE) {
+                return Long.MIN_VALUE;
+            }
+            off = -off;
+        }
+        return off;
+    }
+
     private BaseOffset resolveBaseOffset(Varnode vn, Map<String, String> origToCanon, Set<Varnode> seen) {
         if (vn == null || !seen.add(vn)) {
             return null;
@@ -583,13 +620,18 @@ public class TypePatchExtract extends GhidraScript {
             if (b.isConstant()) {
                 BaseOffset inner = resolveBaseOffset(a, origToCanon, seen);
                 if (inner != null) {
-                    return new BaseOffset(inner.base, inner.offset + b.getOffset());
+                    return new BaseOffset(inner.base, inner.offset + signedConstantOffset(b));
                 }
             } else if (a.isConstant()) {
                 BaseOffset inner = resolveBaseOffset(b, origToCanon, seen);
                 if (inner != null) {
-                    return new BaseOffset(inner.base, inner.offset + a.getOffset());
+                    return new BaseOffset(inner.base, inner.offset + signedConstantOffset(a));
                 }
+            }
+        } else if (op == PcodeOp.INT_SUB && def.getNumInputs() >= 2 && def.getInput(1).isConstant()) {
+            BaseOffset inner = resolveBaseOffset(def.getInput(0), origToCanon, seen);
+            if (inner != null) {
+                return new BaseOffset(inner.base, inner.offset - signedConstantOffset(def.getInput(1)));
             }
         } else if (op == PcodeOp.PTRSUB && def.getNumInputs() >= 2 && def.getInput(1).isConstant()) {
             // Avoid treating stack spacebase pointer arithmetic as struct accesses.
@@ -599,7 +641,7 @@ public class TypePatchExtract extends GhidraScript {
             }
             BaseOffset inner = resolveBaseOffset(baseVn, origToCanon, seen);
             if (inner != null) {
-                return new BaseOffset(inner.base, inner.offset + def.getInput(1).getOffset());
+                return new BaseOffset(inner.base, inner.offset + signedConstantOffset(def.getInput(1)));
             }
         } else if (op == PcodeOp.PTRADD && def.getNumInputs() >= 3) {
             Varnode idx = def.getInput(1);
@@ -609,7 +651,7 @@ public class TypePatchExtract extends GhidraScript {
                 if (inner != null) {
                     return new BaseOffset(
                         inner.base,
-                        inner.offset + idx.getOffset() * elemSz.getOffset()
+                        inner.offset + signedConstantOffset(idx) * signedConstantOffset(elemSz)
                     );
                 }
             }
@@ -717,7 +759,10 @@ public class TypePatchExtract extends GhidraScript {
         if (op == PcodeOp.COPY || op == PcodeOp.CAST) {
             return unwrapZeroOrSmallAdd(def.getInput(0));
         }
-        if ((op == PcodeOp.INT_ADD || op == PcodeOp.PTRSUB || op == PcodeOp.PTRADD) && def.getNumInputs() >= 2) {
+        if (op == PcodeOp.INT_ADD && def.getNumInputs() >= 2) {
+            return def.getInput(0).isConstant() ? def.getInput(1) : def.getInput(0);
+        }
+        if ((op == PcodeOp.PTRSUB || op == PcodeOp.PTRADD) && def.getNumInputs() >= 2) {
             return def.getInput(0);
         }
         return vn;
@@ -773,13 +818,14 @@ public class TypePatchExtract extends GhidraScript {
         int i = 0;
         while (i < n) {
             char c = code.charAt(i);
-            if (c == '"') {
+            if (c == '"' || c == '\'') {
+                char quote = c;
                 int start = i++;
                 while (i < n) {
                     char sc = code.charAt(i++);
                     if (sc == '\\' && i < n) {
                         i++;
-                    } else if (sc == '"') {
+                    } else if (sc == quote) {
                         break;
                     }
                 }
@@ -810,9 +856,11 @@ public class TypePatchExtract extends GhidraScript {
                 }
                 String ident = code.substring(start, i);
                 boolean prevAlnum = start > 0 && (Character.isLetterOrDigit(code.charAt(start - 1)) || code.charAt(start - 1) == '_');
-                if (!prevAlnum && origToCanon.containsKey(ident)) {
+                boolean isMemberAccess = (start > 0 && code.charAt(start - 1) == '.')
+                    || (start > 1 && code.charAt(start - 2) == '-' && code.charAt(start - 1) == '>');
+                if (!prevAlnum && !isMemberAccess && origToCanon.containsKey(ident)) {
                     sb.append(origToCanon.get(ident));
-                } else if (!prevAlnum && typeNorm.containsKey(ident)) {
+                } else if (!prevAlnum && !isMemberAccess && typeNorm.containsKey(ident)) {
                     sb.append(typeNorm.get(ident));
                 } else {
                     sb.append(ident);
@@ -828,6 +876,9 @@ public class TypePatchExtract extends GhidraScript {
     private static String normalizeDataTypeName(DataType dt, int size) {
         if (dt != null) {
             String low = dt.getName().toLowerCase();
+            if (dt instanceof Pointer || low.contains("*")) {
+                return "ptr";
+            }
             if (low.contains("float")) {
                 return "f32";
             }
@@ -837,21 +888,19 @@ public class TypePatchExtract extends GhidraScript {
             if (low.contains("bool")) {
                 return "bool";
             }
-            if (low.contains("*")) {
-                return "ptr";
-            }
         }
         return switch (size) {
             case 1 -> "u8";
             case 2 -> "u16";
             case 4 -> "u32";
             case 8 -> "u64";
+            case 16 -> "u128";
             default -> "u8";
         };
     }
 
     private static String normalizeCStyleType(String raw) {
-        String s = raw.trim().replaceAll("\\s+", " ");
+        String s = raw.trim().replaceAll("\\s+", " ").toLowerCase();
         if (s.equals("f32") || s.equals("float")) {
             return "f32";
         }
@@ -861,16 +910,21 @@ public class TypePatchExtract extends GhidraScript {
         if (s.contains("*")) {
             return "ptr";
         }
-        if (s.equals("u8") || s.equals("char") || s.equals("bool")) {
+        if (s.equals("u8") || s.equals("char") || s.equals("bool") || s.equals("uint8_t")
+            || s.equals("int8_t") || s.equals("unsigned char") || s.equals("signed char") || s.equals("byte")) {
             return "u8";
         }
-        if (s.equals("u16") || s.equals("short")) {
+        if (s.equals("u16") || s.equals("short") || s.equals("ushort") || s.equals("uint16_t")
+            || s.equals("int16_t") || s.equals("unsigned short") || s.equals("signed short")) {
             return "u16";
         }
-        if (s.equals("u32") || s.equals("int")) {
+        if (s.equals("u32") || s.equals("int") || s.equals("uint") || s.equals("uint32_t")
+            || s.equals("int32_t") || s.equals("unsigned int") || s.equals("signed int")) {
             return "u32";
         }
-        if (s.equals("u64") || s.equals("long")) {
+        if (s.equals("u64") || s.equals("long") || s.equals("longlong") || s.equals("ulonglong")
+            || s.equals("long long") || s.equals("unsigned long long") || s.equals("uint64_t")
+            || s.equals("int64_t")) {
             return "u64";
         }
         return s;
@@ -882,6 +936,7 @@ public class TypePatchExtract extends GhidraScript {
             case "u16" -> 2;
             case "u32", "f32" -> 4;
             case "u64", "f64" -> 8;
+            case "u128" -> 16;
             case "ptr" -> ptrBytes;
             default -> 4;
         };

@@ -54,14 +54,14 @@ _VAR_COPY_RE = re.compile(
     r"^\s*([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?([pv]\d+)\s*;\s*$", re.MULTILINE
 )
 _FIELD_LOAD_RE = re.compile(
-    r"\b([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?\*\([^;*]+\*\)\(\s*([pv]\d+)\s*"
+    r"\b([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?\*\([^;*]+\*\)\(\s*(\([^;()=]+\)\s*)?([pv]\d+)\s*"
     r"(?:\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)\s*;"
 )
 _FIELD_INDEX_LOAD_RE = re.compile(
     r"\b([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?([pv]\d+)\s*\[\s*(0x[0-9a-fA-F]+|\d+)\s*\]\s*;"
 )
 _DEREF_EXPR_RE = re.compile(
-    r"^(?:\([^()]+\)\s*)?\*\([^()*]+\*\)\(\s*([pv]\d+)\s*(?:\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)$"
+    r"^(?:\([^()]+\)\s*)?\*\([^()*]+\*\)\(\s*(\([^()]+\)\s*)?([pv]\d+)\s*(?:\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)$"
 )
 _BARE_DEREF_EXPR_RE = re.compile(r"^(?:\([^()]+\)\s*)?\*\s*(?:\([^()*]+\*\)\s*)?([pv]\d+)\s*$")
 _INDEX_DEREF_EXPR_RE = re.compile(
@@ -69,7 +69,7 @@ _INDEX_DEREF_EXPR_RE = re.compile(
 )
 _VAR_EXPR_RE = re.compile(r"^(?:\([^()]+\)\s*)?([pv]\d+)\s*$")
 _STORE_CALL_RE = re.compile(
-    r"\*\([^;*]+\*\)\(\s*([pv]\d+)\s*(?:\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)\s*=\s*"
+    r"\*\([^;*]+\*\)\(\s*(\([^;()=]+\)\s*)?([pv]\d+)\s*(?:\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)\s*=\s*"
     r"(?:\([^;()=]+\)\s*)?(?:thunk_)?((?:FUN|fn)_[0-9a-fA-F]+)\s*\("
 )
 _BARE_STORE_CALL_RE = re.compile(
@@ -79,7 +79,7 @@ _RET_VAR_CALL_RE = re.compile(
     r"\b([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?(?:thunk_)?((?:FUN|fn)_[0-9a-fA-F]+)\s*\("
 )
 _STORE_VAR_RE = re.compile(
-    r"\*\([^;*]+\*\)\(\s*([pv]\d+)\s*(?:\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)\s*=\s*"
+    r"\*\([^;*]+\*\)\(\s*(\([^;()=]+\)\s*)?([pv]\d+)\s*(?:\+\s*(0x[0-9a-fA-F]+|\d+))?\s*\)\s*=\s*"
     r"(?:\([^;()=]+\)\s*)?([pv]\d+)\s*;"
 )
 _BARE_STORE_VAR_RE = re.compile(
@@ -131,23 +131,47 @@ class _ExtractedCallFacts:
 def _parse_int_offset(raw: str | None) -> int:
     if not raw:
         return 0
-    return int(raw, 16) if raw.lower().startswith("0x") else int(raw, 10)
+    try:
+        val = int(raw, 16) if raw.lower().startswith("0x") else int(raw, 10)
+    except ValueError:
+        return -1
+    return val if 0 <= val <= 0x100000 else -1
 
 
 def _split_top_level_args(arg_blob: str) -> list[str]:
     args: list[str] = []
     cur: list[str] = []
     depth = 0
-    for ch in arg_blob:
+    in_str: str | None = None
+    i = 0
+    n = len(arg_blob)
+    while i < n:
+        ch = arg_blob[i]
+        if in_str:
+            cur.append(ch)
+            if ch == "\\" and i + 1 < n:
+                i += 1
+                cur.append(arg_blob[i])
+            elif ch == in_str:
+                in_str = None
+            i += 1
+            continue
+        if ch in ('"', "'"):
+            in_str = ch
+            cur.append(ch)
+            i += 1
+            continue
         if ch == "," and depth == 0:
             args.append("".join(cur).strip())
             cur = []
+            i += 1
             continue
         if ch in "([":
             depth += 1
         elif ch in ")]" and depth > 0:
             depth -= 1
         cur.append(ch)
+        i += 1
     tail = "".join(cur).strip()
     if tail:
         args.append(tail)
@@ -162,9 +186,22 @@ def _iter_balanced_calls(code: str) -> list[tuple[int, str, str]]:
         fn_name = m.group(1)
         pos = m.end() - 1  # points at '('
         depth = 0
+        in_str: str | None = None
         j = pos
         while j < n:
             ch = code[j]
+            if in_str:
+                if ch == "\\" and j + 1 < n:
+                    j += 2
+                    continue
+                if ch == in_str:
+                    in_str = None
+                j += 1
+                continue
+            if ch in ('"', "'"):
+                in_str = ch
+                j += 1
+                continue
             if ch == "(":
                 depth += 1
             elif ch == ")":
@@ -192,6 +229,13 @@ def _extract_call_facts(functions: list[FunctionInput]) -> _ExtractedCallFacts:
         if fn.addr.lower().startswith("0x"):
             hex_part = fn.addr.lower()[2:]
             fn_by_name.setdefault(f"fun_{hex_part}", fn)
+            fn_by_name.setdefault(f"fn_{hex_part}", fn)
+            try:
+                addr_int = int(hex_part, 16)
+                fn_by_name.setdefault(f"fun_{addr_int:08x}", fn)
+                fn_by_name.setdefault(f"fn_{addr_int:08x}", fn)
+            except ValueError:
+                pass
 
     extra_bindings: list[CallerBinding] = []
     seen_bindings: set[tuple[str, str, str, str]] = set()
@@ -225,7 +269,22 @@ def _extract_call_facts(functions: list[FunctionInput]) -> _ExtractedCallFacts:
         if not code:
             continue
         ptr_bytes = max(1, int(fn.bitness or 64) // 8)
-        _, strides = parse_ghidra_var_types(code, ptr_bytes)
+        _, strides = parse_ghidra_var_types(code, ptr_bytes, abi=fn.abi, bitness=fn.bitness)
+
+        def _scale_off(
+            base_var: str,
+            raw_off_s: str | None,
+            has_inner_cast: bool,
+            fn_strides: dict[str, int] = strides,
+        ) -> int:
+            val = _parse_int_offset(raw_off_s)
+            if val < 0:
+                return -1
+            if not has_inner_cast and val > 0:
+                st = fn_strides.get(base_var, 1)
+                if st > 1:
+                    val *= st
+            return val if 0 <= val <= 0x100000 else -1
 
         var_aliases: dict[str, str] = {}
         for m in _VAR_COPY_RE.finditer(code):
@@ -235,12 +294,16 @@ def _extract_call_facts(functions: list[FunctionInput]) -> _ExtractedCallFacts:
 
         field_loads: dict[str, tuple[str, int]] = {}
         for m in _FIELD_LOAD_RE.finditer(code):
-            dst, base, raw_off = m.group(1), m.group(2), m.group(3)
-            field_loads[dst] = (base, _parse_int_offset(raw_off))
+            dst, cast_s, base, raw_off = m.group(1), m.group(2), m.group(3), m.group(4)
+            off = _scale_off(base, raw_off, cast_s is not None)
+            if off >= 0:
+                field_loads[dst] = (base, off)
         for m in _FIELD_INDEX_LOAD_RE.finditer(code):
             dst, base, raw_idx = m.group(1), m.group(2), m.group(3)
             st = strides.get(base, ptr_bytes)
-            field_loads[dst] = (base, parse_int_literal(raw_idx) * st)
+            off = parse_int_literal(raw_idx) * st
+            if 0 <= off <= 0x100000:
+                field_loads[dst] = (base, off)
         for m in re.finditer(
             r"\b([pv]\d+)\s*=\s*(?:\([^;()=]+\)\s*)?\*\([^;*]+\*\)\s*([pv]\d+)\s*;",
             code,
@@ -248,15 +311,17 @@ def _extract_call_facts(functions: list[FunctionInput]) -> _ExtractedCallFacts:
             field_loads[m.group(1)] = (m.group(2), 0)
 
         for m in _STORE_VAR_RE.finditer(code):
-            base, raw_off, rhs = m.group(1), m.group(2), m.group(3)
-            store_var_edges.append(
-                _StoreVarEdge(
-                    fn_addr=fn.addr,
-                    base=base,
-                    offset=_parse_int_offset(raw_off),
-                    src_var=_resolve_root_alias(rhs, var_aliases),
+            cast_s, base, raw_off, rhs = m.group(1), m.group(2), m.group(3), m.group(4)
+            off = _scale_off(base, raw_off, cast_s is not None)
+            if off >= 0:
+                store_var_edges.append(
+                    _StoreVarEdge(
+                        fn_addr=fn.addr,
+                        base=base,
+                        offset=off,
+                        src_var=_resolve_root_alias(rhs, var_aliases),
+                    )
                 )
-            )
         for m in _BARE_STORE_VAR_RE.finditer(code):
             store_var_edges.append(
                 _StoreVarEdge(
@@ -268,13 +333,14 @@ def _extract_call_facts(functions: list[FunctionInput]) -> _ExtractedCallFacts:
             )
 
         for m in _STORE_CALL_RE.finditer(code):
-            callee_fn = fn_by_name.get(m.group(3).lower())
-            if callee_fn is not None:
+            callee_fn = fn_by_name.get(m.group(4).lower())
+            off = _scale_off(m.group(2), m.group(3), m.group(1) is not None)
+            if callee_fn is not None and off >= 0:
                 return_field_edges.append(
                     _ReturnFieldEdge(
                         caller=fn.addr,
-                        base=m.group(1),
-                        offset=_parse_int_offset(m.group(2)),
+                        base=m.group(2),
+                        offset=off,
                         callee=callee_fn.addr,
                     )
                 )
@@ -310,15 +376,17 @@ def _extract_call_facts(functions: list[FunctionInput]) -> _ExtractedCallFacts:
                 # are never mistaken for dereferenced pointer fields.
                 dm = _DEREF_EXPR_RE.match(arg)
                 if dm:
-                    field_load_edges.append(
-                        _FieldLoadEdge(
-                            caller=fn.addr,
-                            base=dm.group(1),
-                            offset=_parse_int_offset(dm.group(2)),
-                            callee=callee_fn.addr,
-                            dst_param=dst_param,
+                    off = _scale_off(dm.group(2), dm.group(3), dm.group(1) is not None)
+                    if off >= 0:
+                        field_load_edges.append(
+                            _FieldLoadEdge(
+                                caller=fn.addr,
+                                base=dm.group(2),
+                                offset=off,
+                                callee=callee_fn.addr,
+                                dst_param=dst_param,
+                            )
                         )
-                    )
                     continue
                 bm = _BARE_DEREF_EXPR_RE.match(arg)
                 if bm:
@@ -335,15 +403,17 @@ def _extract_call_facts(functions: list[FunctionInput]) -> _ExtractedCallFacts:
                 im = _INDEX_DEREF_EXPR_RE.match(arg)
                 if im:
                     st = strides.get(im.group(1), ptr_bytes)
-                    field_load_edges.append(
-                        _FieldLoadEdge(
-                            caller=fn.addr,
-                            base=im.group(1),
-                            offset=parse_int_literal(im.group(2)) * st,
-                            callee=callee_fn.addr,
-                            dst_param=dst_param,
+                    off = parse_int_literal(im.group(2)) * st
+                    if 0 <= off <= 0x100000:
+                        field_load_edges.append(
+                            _FieldLoadEdge(
+                                caller=fn.addr,
+                                base=im.group(1),
+                                offset=off,
+                                callee=callee_fn.addr,
+                                dst_param=dst_param,
+                            )
                         )
-                    )
                     continue
 
                 vm = _VAR_EXPR_RE.match(arg)
@@ -605,9 +675,12 @@ def propagate_interprocedural(
         changed = False
         modified_addrs: set[str] = set()
 
-        def _eligible(addr: str) -> bool:
+        def _eligible(addr: str, active_plan: BinaryPatchPlan = cur_plan) -> bool:
             r = working_results.get(addr)
-            return r is not None and not r.validation_errors
+            if r is None or r.validation_errors:
+                return False
+            plan_rec = active_plan.functions.get(addr)
+            return not (plan_rec is not None and plan_rec.confidence < confidence_threshold)
 
         # A. Stitcher-to-function consensus back-propagation (promotes abstained fields).
         for st in cur_plan.structs:
@@ -806,7 +879,10 @@ def propagate_interprocedural(
             c_patch = working_results[edge.caller].patch
             k_patch = working_results[edge.callee].patch
             cur_ret = k_patch.sig.ret.strip()
-            dst_var_ty = _get_local_ty(c_patch, edge.dst_var)
+            dst_var_ty = _get_local_ty(c_patch, edge.dst_var) or _get_param_ty(
+                c_patch, edge.dst_var
+            )
+            dst_reg = reg_classes_by_fn[edge.caller].get(edge.dst_var, "int")
             dst_st = node_to_st.get(_var_node(edge.caller, edge.dst_var))
             cand_ret = f"{dst_st}*" if (dst_st and not _is_generic_name(dst_st)) else (
                 "void*" if dst_st else None
@@ -821,7 +897,7 @@ def propagate_interprocedural(
                 modified_addrs.add(edge.callee)
                 changed = True
                 total_rets += 1
-            elif _can_upgrade_var_ty(dst_var_ty, cur_ret, "int", "int") and _set_var_ty(
+            elif _can_upgrade_var_ty(dst_var_ty, cur_ret, dst_reg, "int") and _set_var_ty(
                 c_fn, c_patch, edge.dst_var, cur_ret
             ):
                 modified_addrs.add(edge.caller)

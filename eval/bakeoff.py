@@ -188,7 +188,7 @@ def verify_one_shot_zero_overlap(bench_dir: Path) -> str:
 
 
 def extract_think_segment(text: str) -> tuple[str, str]:
-    """Separate any <think>...</think> reasoning block from visible content."""
+    """Separate `<think>...</think>` or prompt-opened `</think>` reasoning from visible output."""
     s = text.strip()
     if "<think>" in s and "</think>" in s:
         start = s.find("<think>") + len("<think>")
@@ -197,6 +197,9 @@ def extract_think_segment(text: str) -> tuple[str, str]:
             reasoning = s[start:end].strip()
             rest = (s[: s.find("<think>")] + "\n" + s[end + len("</think>") :]).strip()
             return reasoning, rest
+    if "<think>" not in s and "</think>" in s:
+        end = s.find("</think>")
+        return s[:end].strip(), s[end + len("</think>") :].strip()
     if s.startswith("<think>") and "</think>" not in s:
         # Truncated thinking block with no closing tag.
         return s[len("<think>") :].strip(), ""
@@ -436,15 +439,22 @@ class BakeoffLlamaBackend:
         msg = choice.get("message") or {}
         raw_content = str(msg.get("content") or "")
         reasoning_field = str(msg.get("reasoning_content") or "")
-        think_inline, _ = extract_think_segment(raw_content)
+        think_inline, visible_after_think = extract_think_segment(raw_content)
         reasoning_text = reasoning_field or think_inline
 
         if total_reasoning_toks == 0 and reasoning_text:
             total_reasoning_toks = self._count_tokens_fallback(reasoning_text)
+        visible_toks: int | None = None
         if total_completion_toks == 0:
-            total_completion_toks = total_reasoning_toks + self._count_tokens_fallback(raw_content)
+            if think_inline and not reasoning_field:
+                total_completion_toks = self._count_tokens_fallback(raw_content)
+            else:
+                visible_toks = self._count_tokens_fallback(visible_after_think)
+                total_completion_toks = total_reasoning_toks + visible_toks
         if total_reasoning_toks > total_completion_toks:
-            total_completion_toks = total_reasoning_toks + self._count_tokens_fallback(raw_content)
+            if visible_toks is None:
+                visible_toks = self._count_tokens_fallback(visible_after_think)
+            total_completion_toks = total_reasoning_toks + visible_toks
 
         raw_json = extract_json_object(raw_content)
         mean_logprob = _extract_mean_logprob(choice) if self.request_logprobs else None

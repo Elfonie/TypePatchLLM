@@ -33,8 +33,11 @@ from serving.model_hub import (
     find_best_gguf,
     find_calibration_file,
     find_llama_server,
+    get_cache_dir,
     llama_install_one_liner,
 )
+
+DEFAULT_MODEL_NAME = "typepatch-lfm3-1.7b-v2"
 
 
 def _find_llama_server() -> Path | None:
@@ -76,6 +79,7 @@ def _launch_local_llama(
     server_url: str,
     gguf_path: Path | None,
     auto_download: bool = True,
+    workers: int = 4,
 ) -> subprocess.Popen[bytes] | None:
     if _is_llama_healthy(server_url):
         return None
@@ -87,10 +91,8 @@ def _launch_local_llama(
         raise FileNotFoundError("llama-server not found")
     try:
         model_file = _find_best_gguf(gguf_path, auto_download=auto_download)
-        if auto_download and gguf_path is None and find_calibration_file() is None:
-            download_v1_artifacts(download_gguf=False, download_calib=True)
     except Exception as exc:
-        _print_llama_install_guidance(f"Failed auto-downloading v1.0 model artifacts: {exc}")
+        _print_llama_install_guidance(f"Failed auto-downloading model artifacts: {exc}")
         raise FileNotFoundError("GGUF auto-download failed") from exc
     if model_file is None:
         _print_llama_install_guidance(
@@ -98,10 +100,15 @@ def _launch_local_llama(
             "Run: typepatch download"
         )
         raise FileNotFoundError("GGUF model not found")
+    if auto_download and gguf_path is None and find_calibration_file() is None:
+        with contextlib.suppress(Exception):
+            download_v1_artifacts(download_gguf=False, download_calib=True)
 
     parsed = urlparse(server_url)
     host = parsed.hostname or "127.0.0.1"
     port = parsed.port or 8080
+    slots = max(1, workers)
+    ctx_size = os.environ.get("TYPEPATCH_CTX_SIZE", str(min(65536, max(16384, slots * 8192))))
     cmd = [
         str(llama_bin),
         "-m",
@@ -111,10 +118,10 @@ def _launch_local_llama(
         "--port",
         str(port),
         "-c",
-        "65536",
+        ctx_size,
         "-cb",
         "-np",
-        "4",
+        str(slots),
         "-fa",
         "on",
         "--cache-reuse",
@@ -125,11 +132,24 @@ def _launch_local_llama(
         f"[typepatch] Launching llama-server ({model_file.name}) on {host}:{port}...",
         file=sys.stderr,
     )
-    proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    stderr_log = get_cache_dir() / "llama_server_stderr.log"
+    stderr_log.parent.mkdir(parents=True, exist_ok=True)
+    log_fh = stderr_log.open("wb")
+    try:
+        proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=log_fh)
+    finally:
+        log_fh.close()
     deadline = time.monotonic() + 45.0
     while time.monotonic() < deadline:
         if proc.poll() is not None:
-            _print_llama_install_guidance(f"llama-server exited early with code {proc.returncode}.")
+            tail = ""
+            with contextlib.suppress(Exception):
+                tail_lines = stderr_log.read_text(encoding="utf-8", errors="replace").splitlines()
+                tail = "\n".join(tail_lines[-15:])
+            _print_llama_install_guidance(
+                f"llama-server exited early with code {proc.returncode}."
+                + (f"\nLast stderr:\n{tail}" if tail else "")
+            )
             raise RuntimeError("llama-server exited prematurely")
         if _is_llama_healthy(server_url, timeout=1.0):
             return proc
@@ -163,9 +183,10 @@ def _find_analyze_headless(ghidra_home: str | None = None) -> Path:
     for bin_name in bin_names:
         if ghidra_home:
             candidates.append(Path(ghidra_home) / "support" / bin_name)
-        env_home = os.environ.get("GHIDRA_HOME")
-        if env_home:
-            candidates.append(Path(env_home) / "support" / bin_name)
+        for env_key in ("GHIDRA_INSTALL_DIR", "GHIDRA_HOME"):
+            env_home = os.environ.get(env_key)
+            if env_home:
+                candidates.append(Path(env_home) / "support" / bin_name)
         which_bin = shutil.which(bin_name)
         if which_bin:
             candidates.append(Path(which_bin))
@@ -176,7 +197,8 @@ def _find_analyze_headless(ghidra_home: str | None = None) -> Path:
         if cand.is_file():
             return cand
     raise FileNotFoundError(
-        "Could not locate Ghidra `analyzeHeadless`. Set GHIDRA_HOME or pass --ghidra-home."
+        "Could not locate Ghidra `analyzeHeadless`. "
+        "Set GHIDRA_INSTALL_DIR or GHIDRA_HOME, or pass --ghidra-home."
     )
 
 
@@ -184,7 +206,7 @@ def _ghidra_env() -> dict[str, str]:
     env = dict(os.environ)
     repo_root = Path(__file__).resolve().parent.parent
     if os.name == "nt":
-        ghidra_appdata = repo_root / "tools" / "ghidra_appdata"
+        ghidra_appdata = get_cache_dir() / "ghidra_appdata"
         ghidra_appdata.mkdir(parents=True, exist_ok=True)
         env["APPDATA"] = str(ghidra_appdata)
 
@@ -341,6 +363,7 @@ def run_extracted_pipeline(
     workers: int = 8,
     min_confidence: float = 0.0,
     two_pass: bool = True,
+    rust_comment_only: bool = True,
 ) -> dict[str, Any]:
     """Run inference + Union-Find stitching + Markdown audit on pre-extracted JSON (no Ghidra)."""
     extracted_path = extracted_path.resolve()
@@ -358,6 +381,9 @@ def run_extracted_pipeline(
         confidence_threshold=min_confidence,
         two_pass=two_pass,
     )
+    is_rust = bool(detect_rust_in_payload(extracted))
+    plan.diagnostics["is_rust"] = is_rust
+    plan.diagnostics["rust_comment_only"] = rust_comment_only
 
     plan_path = out_dir / "plan.json"
     raw_results_path = out_dir / "raw_results.json"
@@ -472,6 +498,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Download TypePatch v2.0 GGUF + calibration JSON from Hugging Face into cache",
     )
     p_download.add_argument("--repo", default=DEFAULT_HF_REPO)
+    p_download.add_argument("--quant", choices=["Q4_K_M", "Q8_0"], default="Q4_K_M")
     p_download.add_argument("--out-dir", type=Path, default=None)
     p_download.add_argument("--force", action="store_true")
     p_download.add_argument("--gguf-only", action="store_true")
@@ -499,14 +526,14 @@ def main(argv: list[str] | None = None) -> int:
     p_canary = sub.add_parser("canary", help="Run 1-function canary check against inference server")
     p_canary.add_argument("--backend", choices=["llama", "heuristic"], default="llama")
     p_canary.add_argument("--server", default="http://127.0.0.1:8080")
-    p_canary.add_argument("--model", default="LFM3-1.7B")
+    p_canary.add_argument("--model", default=DEFAULT_MODEL_NAME)
 
     p_serve = sub.add_parser("serve", help="Run local HTTP daemon for Ghidra TypePatchLive")
     p_serve.add_argument("--host", default="127.0.0.1")
     p_serve.add_argument("--port", type=int, default=8765)
     p_serve.add_argument("--backend", choices=["llama", "heuristic"], default="llama")
     p_serve.add_argument("--server", default="http://127.0.0.1:8080")
-    p_serve.add_argument("--model", default="LFM3-1.7B")
+    p_serve.add_argument("--model", default=DEFAULT_MODEL_NAME)
     p_serve.add_argument("--gguf", type=Path, default=None)
     p_serve.add_argument("--no-auto-llama", action="store_true")
     p_serve.add_argument("--no-download", action="store_true")
@@ -541,7 +568,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     p_sweep.add_argument("--backend", choices=["llama", "heuristic"], default="llama")
     p_sweep.add_argument("--server", default="http://127.0.0.1:8080")
-    p_sweep.add_argument("--model", default="LFM3-1.7B")
+    p_sweep.add_argument("--model", default=DEFAULT_MODEL_NAME)
     p_sweep.add_argument("--ghidra-home", default=None)
 
     p_mcp = sub.add_parser("mcp", help="Run TypePatch MCP server (stdio or Streamable HTTP)")
@@ -550,7 +577,10 @@ def main(argv: list[str] | None = None) -> int:
     p_mcp.add_argument("--port", type=int, default=8766)
     p_mcp.add_argument("--backend", choices=["llama", "heuristic"], default="llama")
     p_mcp.add_argument("--server", default="http://127.0.0.1:8080")
-    p_mcp.add_argument("--model", default="LFM3-1.7B")
+    p_mcp.add_argument("--model", default=DEFAULT_MODEL_NAME)
+    p_mcp.add_argument("--gguf", type=Path, default=None)
+    p_mcp.add_argument("--no-auto-llama", action="store_true")
+    p_mcp.add_argument("--no-download", action="store_true")
     p_mcp.add_argument("--workers", type=int, default=4)
 
     p_run = sub.add_parser("run-binary", help="Extract, infer, stitch, apply, and audit a binary")
@@ -558,7 +588,7 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("--out", type=Path, required=True)
     p_run.add_argument("--backend", choices=["llama", "heuristic"], default="llama")
     p_run.add_argument("--server", default="http://127.0.0.1:8080")
-    p_run.add_argument("--model", default="LFM3-1.7B")
+    p_run.add_argument("--model", default=DEFAULT_MODEL_NAME)
     p_run.add_argument("--workers", type=int, default=8)
     p_run.add_argument("--min-confidence", type=float, default=0.0)
     p_run.add_argument("--max-functions", type=int, default=None)
@@ -579,7 +609,7 @@ def main(argv: list[str] | None = None) -> int:
     p_ext.add_argument("--out", type=Path, default=None)
     p_ext.add_argument("--backend", choices=["llama", "heuristic"], default="llama")
     p_ext.add_argument("--server", default="http://127.0.0.1:8080")
-    p_ext.add_argument("--model", default="LFM3-1.7B")
+    p_ext.add_argument("--model", default=DEFAULT_MODEL_NAME)
     p_ext.add_argument("--workers", type=int, default=8)
     p_ext.add_argument("--min-confidence", type=float, default=0.0)
 
@@ -607,7 +637,7 @@ def main(argv: list[str] | None = None) -> int:
     p_eval.add_argument("--out", type=Path, required=True)
     p_eval.add_argument("--backend", choices=["llama", "heuristic"], default="llama")
     p_eval.add_argument("--server", default="http://127.0.0.1:8080")
-    p_eval.add_argument("--model", default="LFM3-1.7B")
+    p_eval.add_argument("--model", default=DEFAULT_MODEL_NAME)
     p_eval.add_argument("--workers", type=int, default=8)
     p_eval.add_argument("--min-confidence", type=float, default=0.0)
     p_eval.add_argument("--label", default=None)
@@ -629,6 +659,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "download":
         try:
             arts = download_v1_artifacts(
+                quant=args.quant,
                 dest_dir=args.out_dir,
                 repo_id=args.repo,
                 force=args.force,
@@ -677,14 +708,24 @@ def main(argv: list[str] | None = None) -> int:
         from serving.setup_wizard import apply_setup_changes, format_setup_plan, plan_setup
 
         gh_dir = Path(args.ghidra) if args.ghidra else None
-        changes, resolved_ghidra = plan_setup(ghidra_dir=gh_dir)
+        changes, resolved_ghidra = plan_setup(
+            ghidra_dir=gh_dir,
+            server_url=args.server,
+            allow_download=not args.dry_run,
+        )
         print(format_setup_plan(changes, resolved_ghidra=resolved_ghidra))
         if args.dry_run:
             print("[typepatch] Dry-run mode: no files modified.")
             return 0
         if not changes:
             return 0
-        if not args.yes and sys.stdin.isatty():
+        if not args.yes:
+            if not sys.stdin.isatty():
+                print(
+                    "[typepatch] Non-interactive stdin; pass --yes to apply setup changes.",
+                    file=sys.stderr,
+                )
+                return 1
             ans = input("Apply these TypePatch setup changes? [y/N]: ").strip().lower()
             if ans not in {"y", "yes"}:
                 print("[typepatch] Aborted by user.")
@@ -732,6 +773,7 @@ def main(argv: list[str] | None = None) -> int:
                     args.server,
                     args.gguf,
                     auto_download=not args.no_download,
+                    workers=args.workers,
                 )
             except (FileNotFoundError, RuntimeError, TimeoutError):
                 return 3
@@ -764,22 +806,42 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "mcp":
         from serving.mcp_server import McpHandler, make_mcp_http_server, serve_mcp_stdio
 
+        llama_proc: subprocess.Popen[bytes] | None = None
+        if (
+            args.backend == "llama"
+            and not _is_llama_healthy(args.server)
+            and not args.no_auto_llama
+        ):
+            with contextlib.suppress(FileNotFoundError, RuntimeError, TimeoutError):
+                llama_proc = _launch_local_llama(
+                    args.server,
+                    args.gguf,
+                    auto_download=not args.no_download,
+                    workers=args.workers,
+                )
+
         handler = McpHandler(backend=backend, default_workers=args.workers)
-        if args.transport == "stdio":
-            return serve_mcp_stdio(handler)
-        mcp_srv = make_mcp_http_server(args.host, args.port, handler)
-        print(
-            f"TypePatch MCP Streamable HTTP listening on http://{args.host}:{args.port}/mcp",
-            file=sys.stderr,
-            flush=True,
-        )
         try:
-            mcp_srv.serve_forever()
-        except KeyboardInterrupt:
-            pass
+            if args.transport == "stdio":
+                return serve_mcp_stdio(handler)
+            mcp_srv = make_mcp_http_server(args.host, args.port, handler)
+            print(
+                f"TypePatch MCP Streamable HTTP listening on http://{args.host}:{args.port}/mcp",
+                file=sys.stderr,
+                flush=True,
+            )
+            try:
+                mcp_srv.serve_forever()
+            except KeyboardInterrupt:
+                pass
+            finally:
+                mcp_srv.server_close()
+            return 0
         finally:
-            mcp_srv.server_close()
-        return 0
+            if llama_proc is not None and llama_proc.poll() is None:
+                llama_proc.terminate()
+                with contextlib.suppress(Exception):
+                    llama_proc.wait(timeout=5)
 
     if args.command == "sweep":
         from serving.schema import BinaryPatchPlan
@@ -824,7 +886,28 @@ def main(argv: list[str] | None = None) -> int:
                     workers=args.workers,
                     min_confidence=args.min_confidence,
                     two_pass=not args.no_two_pass,
+                    rust_comment_only=args.rust_comment_only,
                 )
+            elif ext_path is not None and args.apply_changes:
+                summary = run_extracted_pipeline(
+                    extracted_path=ext_path,
+                    out_dir=out_dir,
+                    backend=backend,
+                    workers=args.workers,
+                    min_confidence=args.min_confidence,
+                    two_pass=not args.no_two_pass,
+                    rust_comment_only=args.rust_comment_only,
+                )
+                apply_summary = apply_plan_pipeline(
+                    binary_path=bpath,
+                    plan_path=Path(summary["plan_path"]),
+                    out_dir=out_dir,
+                    extracted_path=ext_path,
+                    min_confidence=args.min_confidence,
+                    ghidra_home=args.ghidra_home,
+                    rust_comment_only=args.rust_comment_only,
+                )
+                summary.update(apply_summary)
             else:
                 summary = run_binary_pipeline(
                     binary_path=bpath,
@@ -835,6 +918,7 @@ def main(argv: list[str] | None = None) -> int:
                     max_functions=args.max_functions,
                     include_all=args.include_all,
                     ghidra_home=args.ghidra_home,
+                    keep_project=args.apply_changes,
                     two_pass=not args.no_two_pass,
                     rust_comment_only=args.rust_comment_only,
                 )

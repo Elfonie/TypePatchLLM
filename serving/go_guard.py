@@ -92,7 +92,7 @@ def detect_go_binary(binary_path: Path, max_scan_bytes: int = 32 * 1024 * 1024) 
     msg = (
         f"Go binary detected ({', '.join(uniq[:5])}). "
         "Go uses segmented/growable stacks, register-based internal ABI, and custom "
-        "itab/type metadata that are unsupported in TypePatch v1.0 (planned for v1.1)."
+        "itab/type metadata that are unsupported in TypePatch v1.0+."
     )
     return GoCheckResult(is_go=True, indicators=uniq, message=msg)
 
@@ -106,10 +106,13 @@ def detect_go_in_payload(payload: dict[str, Any]) -> GoCheckResult:
         name = str(fn.get("name") or "")
         if name:
             names.append(name)
-        for s in fn.get("strings") or []:
+        graph = fn.get("graph") if isinstance(fn.get("graph"), dict) else {}
+        strings = list(fn.get("strings") or []) + list(graph.get("strings") or [])
+        calls = list(fn.get("calls") or []) + list(graph.get("callees") or [])
+        for s in strings:
             if "Go build" in str(s) or "runtime.gopanic" in str(s):
                 indicators.append(str(s)[:48])
-        for call in fn.get("calls") or []:
+        for call in calls:
             cstr = str(call)
             if cstr.startswith("runtime.") or "runtime_morestack" in cstr:
                 indicators.append(cstr)
@@ -126,7 +129,7 @@ def detect_go_in_payload(payload: dict[str, Any]) -> GoCheckResult:
             indicators=uniq,
             message=(
                 f"Go binary signatures detected in extracted payload ({', '.join(uniq[:5])}). "
-                "Go binaries are unsupported in TypePatch v1.0."
+                "Go binaries are unsupported in TypePatch v1.0+."
             ),
         )
     return GoCheckResult(is_go=False, indicators=[], message="")
@@ -150,11 +153,14 @@ def detect_rust_in_payload(payload: dict[str, Any]) -> bool:
         name = str(fn.get("name") or "")
         if "rust_eh_personality" in name or "_RNv" in name or "core::panicking" in name:
             return True
-        for c in fn.get("calls") or []:
+        graph = fn.get("graph") if isinstance(fn.get("graph"), dict) else {}
+        calls = list(fn.get("calls") or []) + list(graph.get("callees") or [])
+        strings = list(fn.get("strings") or []) + list(graph.get("strings") or [])
+        for c in calls:
             cs = str(c)
             if "core::" in cs or "alloc::" in cs or "rust_eh_personality" in cs:
                 return True
-        for s in fn.get("strings") or []:
+        for s in strings:
             ss = str(s)
             if "/rustc/" in ss or "library\\core\\src" in ss or "library/core/src" in ss:
                 return True

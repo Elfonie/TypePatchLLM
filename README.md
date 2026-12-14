@@ -47,7 +47,7 @@ You need **Python 3.12+**, **Ghidra 12.2** with **JDK 25**, and [llama.cpp](http
 ### 1. Start the local server
 
 ```bash
-python -m pip install https://github.com/Elfonie/TypePatchLLM/releases/download/v2.0.0/typepatch-2.0.0-py3-none-any.whl
+python -m pip install https://github.com/Elfonie/TypePatchLLM/releases/download/v2.1.0/typepatch-2.1.0-py3-none-any.whl
 typepatch setup
 typepatch serve
 ```
@@ -56,7 +56,7 @@ On first launch, TypePatch downloads the **1.16 GiB v2.0 Q4 model** and calibrat
 
 ### 2. Install the Ghidra extension
 
-1. Download the [TypePatch extension ZIP](https://github.com/Elfonie/TypePatchLLM/releases/download/v2.0.0/ghidra_12.2_PUBLIC_20261212_TypePatch.zip). Leave it zipped (or let `typepatch setup --ghidra <path>` copy it for you).
+1. Download the [TypePatch extension ZIP](https://github.com/Elfonie/TypePatchLLM/releases/download/v2.1.0/ghidra_12.2_PUBLIC_20261214_TypePatch.zip). Leave it zipped (or let `typepatch setup --ghidra <path>` copy it for you).
 2. In Ghidra's project window, open **File -> Install Extensions**, click **+** and select the ZIP.
 3. Restart Ghidra. Open CodeBrowser and enable **TypePatchPlugin** under **File -> Configure** if prompted.
 

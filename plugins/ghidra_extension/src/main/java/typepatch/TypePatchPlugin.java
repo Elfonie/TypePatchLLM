@@ -143,7 +143,7 @@ public class TypePatchPlugin extends ProgramPlugin {
                 this,
                 null,
                 "TypePatch: Unsupported Go Binary",
-                "Go binaries are not supported in TypePatch v1.0 (" + String.join(", ", hits) + ")."
+                "Go binaries are not supported in TypePatch (" + String.join(", ", hits) + ")."
             );
             return;
         }
@@ -156,8 +156,16 @@ public class TypePatchPlugin extends ProgramPlugin {
             monitor.setMessage("Extracting " + func.getName() + "...");
             tool.setStatusInfo("TypePatch: extracting " + func.getName() + "...");
             JsonObject payload = TypePatchExtractor.extractSingle(program, func, monitor);
+            if (monitor.isCancelled()) {
+                tool.setStatusInfo("TypePatch cancelled for " + func.getName());
+                return;
+            }
             monitor.setMessage("Inferring types via TypePatch daemon...");
             JsonObject plan = client.analyzeFunction(payload);
+            if (monitor.isCancelled()) {
+                tool.setStatusInfo("TypePatch cancelled for " + func.getName());
+                return;
+            }
             monitor.setMessage("Applying recovered types...");
             TypePatchApplier.ApplySummary sum = TypePatchApplier.applyPlan(
                 program,
@@ -167,6 +175,10 @@ public class TypePatchPlugin extends ProgramPlugin {
                 DEFAULT_TAU_COMMENT,
                 "TypePatch Function: " + func.getName()
             );
+            if (monitor.isCancelled()) {
+                tool.setStatusInfo("TypePatch cancelled for " + func.getName());
+                return;
+            }
             double elapsedSec = (System.nanoTime() - t0) / 1.0e9;
             tool.setStatusInfo(String.format("TypePatch finished %s in %.2fs", func.getName(), elapsedSec));
             Msg.showInfo(
@@ -208,7 +220,7 @@ public class TypePatchPlugin extends ProgramPlugin {
                 this,
                 null,
                 "TypePatch: Unsupported Go Binary",
-                "Go binaries are not supported in TypePatch v1.0 (" + String.join(", ", hits) + ")."
+                "Go binaries are not supported in TypePatch (" + String.join(", ", hits) + ")."
             );
             return;
         }
@@ -227,7 +239,18 @@ public class TypePatchPlugin extends ProgramPlugin {
             }
             monitor.setMessage("Stitching binary types via TypePatch daemon...");
             tool.setStatusInfo("TypePatch: inferring and stitching types...");
-            JsonObject plan = client.analyzeBinary(payload);
+            JsonObject plan = client.analyzeBinaryAsync(payload, monitor);
+            if (plan == null || monitor.isCancelled()) {
+                tool.setStatusInfo("TypePatch sweep cancelled.");
+                return;
+            }
+            int skippedFns = 0;
+            if (plan.has("diagnostics") && plan.get("diagnostics").isJsonObject()) {
+                JsonObject diag = plan.getAsJsonObject("diagnostics");
+                if (diag.has("skipped_functions")) {
+                    skippedFns = diag.get("skipped_functions").getAsInt();
+                }
+            }
             monitor.setMessage("Applying stitched structs and signatures atomically...");
             TypePatchApplier.ApplySummary sum = TypePatchApplier.applyPlan(
                 program,
@@ -237,12 +260,17 @@ public class TypePatchPlugin extends ProgramPlugin {
                 DEFAULT_TAU_COMMENT,
                 "TypePatch Sweep & Stitch"
             );
+            if (monitor.isCancelled()) {
+                tool.setStatusInfo("TypePatch sweep cancelled.");
+                return;
+            }
             double elapsedSec = (System.nanoTime() - t0) / 1.0e9;
             tool.setStatusInfo(String.format(
                 "TypePatch sweep complete: %d functions patched in %.2fs",
                 sum.appliedFunctions() + sum.commentedFunctions(),
                 elapsedSec
             ));
+            String skippedNote = skippedFns > 0 ? (" | Skipped fns: " + skippedFns) : "";
             Msg.showInfo(
                 this,
                 null,
@@ -250,7 +278,7 @@ public class TypePatchPlugin extends ProgramPlugin {
                 String.format(
                     "Sweep finished in %.2fs (%s):\n"
                         + "Functions patched: %d (%d commented) | Structs: %d | Vars: %d\n"
-                        + "Fields applied: %d | Fields commented: %d | Errors: %d\n"
+                        + "Fields applied: %d | Fields commented: %d | Errors: %d%s\n"
                         + "Press Ctrl+Z to revert all changes atomically.",
                     elapsedSec,
                     sum.rustCommentMode() ? "Rust comment-only" : "C/C++",
@@ -260,7 +288,8 @@ public class TypePatchPlugin extends ProgramPlugin {
                     sum.appliedVars(),
                     sum.appliedFields(),
                     sum.commentedFields(),
-                    sum.errors().size()
+                    sum.errors().size(),
+                    skippedNote
                 )
             );
         } catch (Exception ex) {

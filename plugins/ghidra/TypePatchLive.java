@@ -37,12 +37,24 @@ public class TypePatchLive extends GhidraScript {
             String extractedJson = Files.readString(extractedPath, StandardCharsets.UTF_8);
             println("TypePatchLive: sending functions to " + daemonUrl + "/analyze_binary ...");
 
+            long timeoutMinutes = 1440L;
+            String envTimeout = System.getenv("TYPEPATCH_TIMEOUT_MINUTES");
+            if (envTimeout != null && !envTimeout.isBlank()) {
+                try {
+                    long parsed = Long.parseLong(envTimeout.trim());
+                    if (parsed > 0L) {
+                        timeoutMinutes = parsed;
+                    }
+                } catch (NumberFormatException ignored) {
+                }
+            }
+
             HttpClient client = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(10))
                 .build();
             HttpRequest req = HttpRequest.newBuilder()
                 .uri(URI.create(daemonUrl + "/analyze_binary"))
-                .timeout(Duration.ofMinutes(10))
+                .timeout(Duration.ofMinutes(timeoutMinutes))
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(extractedJson, StandardCharsets.UTF_8))
                 .build();

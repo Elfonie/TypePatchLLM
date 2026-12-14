@@ -60,6 +60,19 @@ def _mcp_client_paths(
     }
 
 
+def _is_mcp_client_detected(
+    client_name: str,
+    cfg_path: Path,
+    home_dir: Path | None = None,
+) -> bool:
+    if cfg_path.is_file():
+        return True
+    if client_name == "Claude Code":
+        home = home_dir or Path.home()
+        return (home / ".claude").is_dir()
+    return cfg_path.parent.is_dir()
+
+
 def _has_typepatch_mcp(client_name: str, cfg_path: Path) -> bool:
     if not cfg_path.is_file():
         return False
@@ -139,7 +152,7 @@ def run_doctor(
             devs = [
                 ln.strip()
                 for ln in (proc.stdout + "\n" + proc.stderr).splitlines()
-                if ":" in ln
+                if ":" in ln and not ln.strip().lower().startswith("available devices")
             ]
             if devs:
                 gpu_note = devs[0][:80]
@@ -202,17 +215,38 @@ def run_doctor(
 
     # 4. Daemon & llama-server HTTP health
     daemon_ok = False
+    daemon_status = "unknown"
     llama_ok = False
     with contextlib.suppress(Exception):
-        daemon_ok = requests.get(f"{daemon_url.rstrip('/')}/health", timeout=1.5).status_code == 200
+        d_resp = requests.get(f"{daemon_url.rstrip('/')}/health", timeout=1.5)
+        if d_resp.status_code == 200:
+            daemon_ok = True
+            with contextlib.suppress(Exception):
+                daemon_status = str(d_resp.json().get("status") or "ok")
     with contextlib.suppress(Exception):
         llama_ok = requests.get(f"{llama_url.rstrip('/')}/health", timeout=1.5).status_code == 200
-    if daemon_ok and llama_ok:
+    if daemon_ok and daemon_status == "ok" and llama_ok:
         checks.append(
             DoctorCheck(
                 name="daemon_health",
                 status="pass",
                 detail=f"daemon ok ({daemon_url}), llama-server ok ({llama_url})",
+            )
+        )
+    elif daemon_ok:
+        checks.append(
+            DoctorCheck(
+                name="daemon_health",
+                status="warn",
+                detail=(
+                    f"daemon {daemon_status} ({daemon_url}); "
+                    + (
+                        f"llama-server ok ({llama_url})"
+                        if llama_ok
+                        else f"llama-server not reachable ({llama_url})"
+                    )
+                ),
+                fix="typepatch serve",
             )
         )
     elif llama_ok:
@@ -269,7 +303,7 @@ def run_doctor(
     detected: list[str] = []
     configured: list[str] = []
     for cname, cpath in client_paths.items():
-        if cpath.parent.is_dir() or cpath.is_file():
+        if _is_mcp_client_detected(cname, cpath, home_dir=home_dir):
             detected.append(cname)
             if _has_typepatch_mcp(cname, cpath):
                 configured.append(cname)

@@ -211,6 +211,13 @@ def download_v1_artifacts(
     )
     out["sha256"] = sha_path
 
+    manifest: dict[str, Any] = {}
+    if sha_path.is_file():
+        try:
+            manifest = json.loads(sha_path.read_text(encoding="utf-8"))
+        except Exception:
+            manifest = {}
+
     if download_calib:
         cal_path = Path(
             hf_hub_download(
@@ -221,6 +228,15 @@ def download_v1_artifacts(
                 token=token,
             )
         )
+        if verify_sha and isinstance(manifest.get(CALIBRATION_FILENAME), dict):
+            expected_cal = str(manifest[CALIBRATION_FILENAME].get("sha256") or "").lower()
+            if expected_cal:
+                actual_cal = sha256_file(cal_path).lower()
+                if actual_cal != expected_cal:
+                    raise RuntimeError(
+                        f"SHA-256 mismatch for {cal_path}: expected {expected_cal}, "
+                        f"got {actual_cal}"
+                    )
         out["calibration"] = cal_path
 
     if download_gguf:
@@ -238,8 +254,7 @@ def download_v1_artifacts(
                 token=token,
             )
         )
-        if verify_sha and sha_path.is_file():
-            manifest: dict[str, Any] = json.loads(sha_path.read_text(encoding="utf-8"))
+        if verify_sha:
             meta = manifest.get(gguf_name)
             if isinstance(meta, dict) and meta.get("sha256"):
                 expected = str(meta["sha256"]).lower()
@@ -251,3 +266,52 @@ def download_v1_artifacts(
         out["gguf"] = gguf_path
 
     return out
+
+
+def find_cached_ghidra_extension(search_dirs: list[Path] | None = None) -> Path | None:
+    """Locate the newest local or cached Ghidra extension zip."""
+    dirs = (
+        list(search_dirs)
+        if search_dirs is not None
+        else [get_cache_dir() / "tools", get_cache_dir()]
+    )
+    zips: list[Path] = []
+    for d in dirs:
+        if d.is_dir():
+            zips.extend(d.glob("*TypePatch*.zip"))
+    if not zips:
+        return None
+    zips.sort(key=lambda p: (p.name, p.stat().st_mtime), reverse=True)
+    return zips[0]
+
+
+def download_ghidra_extension(
+    dest_dir: Path | None = None,
+    repo_id: str | None = None,
+    force: bool = False,
+) -> Path | None:
+    """Fetch the latest `tools/*TypePatch*.zip` from Hugging Face into local cache."""
+    from huggingface_hub import HfApi, hf_hub_download
+
+    target_dir = (dest_dir or get_cache_dir()).expanduser().resolve()
+    target_dir.mkdir(parents=True, exist_ok=True)
+    repo = repo_id or get_hf_repo()
+    token = os.environ.get("HF_TOKEN") or None
+
+    files = HfApi(token=token).list_repo_files(repo_id=repo)
+    candidates = sorted(
+        f for f in files if f.startswith("tools/") and f.endswith(".zip") and "TypePatch" in f
+    )
+    if not candidates:
+        return None
+    chosen = candidates[-1]
+    downloaded = Path(
+        hf_hub_download(
+            repo_id=repo,
+            filename=chosen,
+            local_dir=str(target_dir),
+            force_download=force,
+            token=token,
+        )
+    )
+    return downloaded if downloaded.is_file() else None

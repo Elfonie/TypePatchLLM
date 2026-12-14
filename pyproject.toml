@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "typepatch"
-version = "2.0.0"
+version = "2.1.0"
 description = "Non-destructive neuro-symbolic struct & type recovery engine for stripped binaries"
 readme = "README.md"
 license = "MIT"
@@ -22,7 +22,11 @@ typepatch = "serving.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["serving*", "stitcher*", "eval*", "plugins*", "data_factory*"]
+include = ["serving*", "stitcher*", "eval*", "plugins", "skills", "data_factory*"]
+
+[tool.setuptools.package-data]
+plugins = ["ghidra/*.java"]
+skills = ["typepatch/SKILL.md"]
 
 [tool.ruff]
 line-length = 100

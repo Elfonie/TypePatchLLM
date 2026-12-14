@@ -23,7 +23,11 @@ def compute_roundtrip_deref_metrics(
     extracted: dict[str, Any], after_data: dict[str, Any]
 ) -> dict[str, Any]:
     """Compare raw offset-deref counts before vs after headless Ghidra struct application."""
-    after_c_map = {str(k).lower(): str(v) for k, v in (after_data.get("after_c") or {}).items()}
+    after_c_map = {
+        str(k).lower(): v.strip()
+        for k, v in (after_data.get("after_c") or {}).items()
+        if isinstance(v, str) and v.strip()
+    }
     apply_stats = dict(after_data.get("stats") or {})
 
     before_raw_derefs = 0

@@ -1,0 +1,1 @@
+"""TypePatch Ghidra plugins package."""

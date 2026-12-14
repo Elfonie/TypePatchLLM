@@ -39,17 +39,29 @@ GHIDRA_PARAM_SIG_RE = re.compile(r"^[^(]*\(([^)]*)\)")
 
 def is_valid_c_type_syntax(ty: str) -> bool:
     """Reject empty or malformed C type strings (such as `(long) long`)."""
-    s = ty.strip()
+    s = re.sub(r"\s+", " ", ty.strip())
     if not s or len(s) > 64:
         return False
     if SYNTAX_BAD_RE.search(s):
         return False
     if ("(" in s or ")" in s) and s.count("(") != s.count(")"):
         return False
-    base = s.rstrip("*& ").strip()
-    for qual in ("const ", "volatile ", "restrict ", "struct ", "class ", "union ", "enum "):
-        while base.startswith(qual):
-            base = base[len(qual) :].strip()
+    base = s
+    changed = True
+    while changed:
+        changed = False
+        stripped = base.rstrip("*& ").strip()
+        if stripped != base:
+            base = stripped
+            changed = True
+        for suffix in (" const", " volatile", " restrict"):
+            if base.endswith(suffix):
+                base = base[: -len(suffix)].strip()
+                changed = True
+        for qual in ("const ", "volatile ", "restrict ", "struct ", "class ", "union ", "enum "):
+            if base.startswith(qual):
+                base = base[len(qual) :].strip()
+                changed = True
     if not base:
         return False
     return not (" " in base and base.lower() not in VALID_MULTIWORD_C_TYPES)
@@ -61,23 +73,22 @@ def canonicalize_c_type(ty: str, abi: str = "sysv", bitness: int = 64) -> str:
     if not s:
         return ""
 
-    # Count trailing pointer stars.
+    # Strip pointer stars and surrounding cv-qualifiers in a loop (handles `int * const`).
     ptr_depth = 0
-    while s.endswith("*"):
-        ptr_depth += 1
-        s = s[:-1].strip()
-
-    # Strip qualifiers & tag keywords.
     changed = True
     while changed:
         changed = False
-        for prefix in ("const ", "volatile ", "restrict ", "struct ", "class ", "union ", "enum "):
-            if s.startswith(prefix):
-                s = s[len(prefix) :].strip()
-                changed = True
         for suffix in (" const", " volatile", " restrict"):
             if s.endswith(suffix):
                 s = s[: -len(suffix)].strip()
+                changed = True
+        while s.endswith("*"):
+            ptr_depth += 1
+            s = s[:-1].strip()
+            changed = True
+        for prefix in ("const ", "volatile ", "restrict ", "struct ", "class ", "union ", "enum "):
+            if s.startswith(prefix):
+                s = s[len(prefix) :].strip()
                 changed = True
 
     low = s.lower()
@@ -153,8 +164,23 @@ def _strip_ns_from_type(ty: str) -> str:
     while s.endswith("*"):
         ptr_depth += 1
         s = s[:-1].strip()
-    if "::" in s:
-        s = s.split("::")[-1]
+    # Split on the last top-level `::` outside `<...>` template arguments.
+    angle_depth = 0
+    split_pos = -1
+    i = 0
+    while i < len(s) - 1:
+        ch = s[i]
+        if ch == "<":
+            angle_depth += 1
+        elif ch == ">" and angle_depth > 0:
+            angle_depth -= 1
+        elif angle_depth == 0 and s[i : i + 2] == "::":
+            split_pos = i
+            i += 2
+            continue
+        i += 1
+    if split_pos >= 0:
+        s = s[split_pos + 2 :]
     return f"{s}{'*' * ptr_depth}"
 
 
@@ -235,7 +261,9 @@ def is_field_structurally_correct(
 def _infer_ghidra_param_reg_classes(fn: FunctionInput) -> dict[str, str]:
     """Classify Ghidra fn.params into 'float' vs 'int' using fn.code / raw_signature."""
     classes = {p: "int" for p in fn.params}
-    sig_src = fn.raw_signature.strip() or fn.code.strip().splitlines()[0] if fn.code.strip() else ""
+    sig_src = fn.raw_signature.strip() or (
+        fn.code.strip().splitlines()[0] if fn.code.strip() else ""
+    )
     m = GHIDRA_PARAM_SIG_RE.search(sig_src)
     if not m:
         return classes
@@ -541,6 +569,7 @@ def score_benchmark_split(
     bitness = int(gt_payload.get("bitness") or (functions[0].bitness if functions else 64))
     ptr_bytes = bitness // 8
 
+    rva_map_low = {str(k).lower(): str(v) for k, v in (rva_map or {}).items()}
     gt_structs: dict[str, dict[str, Any]] = dict(gt_payload.get("structs") or {})
     gt_fns_by_rva: dict[str, dict[str, Any]] = {
         str(gf["rva"]).lower(): gf for gf in (gt_payload.get("functions") or [])
@@ -607,8 +636,8 @@ def score_benchmark_split(
                 if abstained:
                     clue_free_abstain += 1
 
-        # Resolve ground-truth function by RVA.
-        target_rva = (rva_map.get(fn.addr) if rva_map else None) or fn.addr
+        # Resolve ground-truth function by RVA (case-insensitive).
+        target_rva = rva_map_low.get(fn.addr.lower()) or fn.addr
         gt_fn = gt_fns_by_rva.get(target_rva.lower())
         if gt_fn is None or patch is None:
             continue
@@ -828,7 +857,7 @@ def score_benchmark_split(
                     }
                     stitched_gt_hit += len(gt_keys & st_offs)
 
-        conf = _effective_confidence(res)
+        conf = _effective_confidence(res) if is_clean else 0.0
         fn_confs.append(conf)
         soft_score = (
             (fn_field_hits / fn_field_total)

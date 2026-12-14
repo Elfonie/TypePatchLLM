@@ -169,16 +169,17 @@ impl<'a> PdbCtx<'a> {
             }
             TypeData::Array(a) => {
                 let elem = self.resolve_type(a.element_type);
-                let total_bytes = a.dimensions.first().copied().unwrap_or(0) as u64;
+                let total_bytes = a.dimensions.iter().copied().max().unwrap_or(0) as u64;
                 let arr_len = if elem.size > 0 && total_bytes >= elem.size {
                     (total_bytes / elem.size).max(1)
                 } else {
-                    1
+                    elem.arr_len.max(1)
                 };
                 PdbResolvedType {
                     c_type: elem.c_type,
                     size: if total_bytes > 0 { total_bytes } else { elem.size },
                     is_ptr: elem.is_ptr,
+                    is_float: elem.is_float,
                     is_aggregate: elem.is_aggregate,
                     arr_len,
                     points_to_struct: elem.points_to_struct,
@@ -280,16 +281,18 @@ impl<'a> PdbCtx<'a> {
                 }
                 TypeData::VirtualFunctionTablePointer(_) => {
                     has_vtable = true;
-                    fields.push(GtField {
-                        off: "0x0".to_string(),
-                        offset: 0,
-                        sz: self.ptr_bytes,
-                        kind: "vtbl".to_string(),
-                        ty: "void**".to_string(),
-                        ptr_to: None,
-                        arr: 1,
-                        name: "vptr".to_string(),
-                    });
+                    if !fields.iter().any(|f| f.offset == 0 && f.kind == "vtbl") {
+                        fields.push(GtField {
+                            off: "0x0".to_string(),
+                            offset: 0,
+                            sz: self.ptr_bytes,
+                            kind: "vtbl".to_string(),
+                            ty: "void**".to_string(),
+                            ptr_to: None,
+                            arr: 1,
+                            name: "vptr".to_string(),
+                        });
+                    }
                 }
                 TypeData::Member(m) => {
                     let off = m.offset as u64;

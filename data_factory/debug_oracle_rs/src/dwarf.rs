@@ -329,16 +329,18 @@ impl<'a> DwarfCtx<'a> {
                 }
             }
             gimli::DW_TAG_array_type => {
-                let count = array_count(&self.units[unit_idx], offset).unwrap_or(1);
+                let count = array_count(&self.units[unit_idx], offset).unwrap_or(1).max(1);
                 if let Some((t_u, t_off)) = self.attr_ref(unit_idx, offset, gimli::DW_AT_type) {
                     let elem = self.resolve_type(t_u, t_off);
-                    let total_sz = elem.size.saturating_mul(count.max(1));
+                    let total_sz = elem.size.saturating_mul(count);
+                    let total_arr = elem.arr_len.max(1).saturating_mul(count);
                     ResolvedType {
                         c_type: elem.c_type,
                         size: total_sz,
                         is_ptr: elem.is_ptr,
+                        is_float: elem.is_float,
                         is_aggregate: elem.is_aggregate,
-                        arr_len: count.max(1),
+                        arr_len: total_arr,
                         points_to_struct: elem.points_to_struct,
                         struct_name: elem.struct_name,
                         struct_key: elem.struct_key,
@@ -990,7 +992,7 @@ impl<'a> DwarfCtx<'a> {
                     format!("arg{param_idx}")
                 }
             });
-            let is_this = artificial || final_name == "this";
+            let is_this = (artificial && param_idx == 0) || final_name == "this";
             out.push(RawFormalParam {
                 die_key: (unit_idx, e.offset()),
                 name: final_name,

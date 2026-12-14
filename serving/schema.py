@@ -513,18 +513,26 @@ def _extract_decl_lines(code: str) -> str:
     return "\n".join(decl_lines)
 
 
-def parse_ghidra_decl_sizes(code: str, ptr_bytes: int) -> tuple[dict[str, int], set[str]]:
+def parse_ghidra_decl_sizes(
+    code: str,
+    ptr_bytes: int,
+    abi: str = "sysv",
+    bitness: int = 64,
+) -> tuple[dict[str, int], set[str]]:
     """Return `(decl_byte_sizes, float_scalar_vars)` for declared params/locals."""
     sizes: dict[str, int] = {}
     float_vars: set[str] = set()
+    long_sz = 8 if (bitness == 64 and "msvc" not in abi.lower()) else 4
     decls = _extract_decl_lines(code)
     for m in _EVIDENCE_VAR_DECL_SCALAR_RE.finditer(decls):
         base_ty = re.sub(r"\s+", " ", m.group(1).strip().lower())
         var_id = m.group(2)
         if base_ty in {"return", "sizeof", "else", "case", "goto"}:
             continue
-        if base_ty in {"long", "ulong", "unsigned long", "signed long", "size_t", "ssize_t"}:
+        if base_ty in {"size_t", "ssize_t"}:
             sizes[var_id] = ptr_bytes
+        elif base_ty in {"long", "ulong", "unsigned long", "signed long"}:
+            sizes[var_id] = long_sz
         elif base_ty in _DECL_SIZE_MAP:
             sizes[var_id] = _DECL_SIZE_MAP[base_ty]
             if base_ty in _FLOAT_BASE_TYPES:
@@ -654,10 +662,16 @@ def _is_ptr_width_cast(cast_ty: str, ptr_bytes: int) -> bool:
     return not (ptr_bytes >= 8 and base in _SUB32_POINTEE_TYPES)
 
 
-def parse_ghidra_var_types(code: str, ptr_bytes: int) -> tuple[set[str], dict[str, int]]:
+def parse_ghidra_var_types(
+    code: str,
+    ptr_bytes: int,
+    abi: str = "sysv",
+    bitness: int = 64,
+) -> tuple[set[str], dict[str, int]]:
     """Return (ptr_typed_vars, elem_byte_stride) inferred from Ghidra parameter/local decls."""
     ptr_vars: set[str] = set()
     strides: dict[str, int] = {}
+    long_sz = 8 if (bitness == 64 and "msvc" not in abi.lower()) else 4
     stride_map = {
         "u64": 8,
         "i64": 8,
@@ -671,8 +685,8 @@ def parse_ghidra_var_types(code: str, ptr_bytes: int) -> tuple[set[str], dict[st
         "qword": 8,
         "size_t": ptr_bytes,
         "ssize_t": ptr_bytes,
-        "long": ptr_bytes,
-        "ulong": ptr_bytes,
+        "long": long_sz,
+        "ulong": long_sz,
         "u32": 4,
         "i32": 4,
         "int": 4,
@@ -851,8 +865,12 @@ def _iter_body_clauses(code: str) -> list[str]:
 def extract_field_evidence_tags(fn: FunctionInput) -> dict[tuple[str, int], list[str]]:
     """Extract deterministic per-(base, offset) static evidence tags from a function."""
     ptr_bytes = max(1, int(fn.bitness or 64) // 8)
-    ptr_vars, strides = parse_ghidra_var_types(fn.code, ptr_bytes)
-    decl_sizes, float_vars = parse_ghidra_decl_sizes(fn.code, ptr_bytes)
+    ptr_vars, strides = parse_ghidra_var_types(
+        fn.code, ptr_bytes, abi=fn.abi, bitness=fn.bitness
+    )
+    decl_sizes, float_vars = parse_ghidra_decl_sizes(
+        fn.code, ptr_bytes, abi=fn.abi, bitness=fn.bitness
+    )
     accessed_bases = {acc.base for acc in fn.accesses}
     valid_ptr_fields = {
         (acc.base, acc.offset) for acc in fn.accesses if acc.size == ptr_bytes
@@ -973,7 +991,9 @@ def extract_field_evidence_tags(fn: FunctionInput) -> dict[tuple[str, int], list
     } | (ptr_vars & accessed_bases)
     active_vtbl_vars: set[str] = set()
 
-    header = (fn.raw_signature.strip() or fn.code.split("{", 1)[0]).strip()
+    raw_header = fn.raw_signature.strip() or fn.code.split("{", 1)[0]
+    header = re.sub(r"/\*.*?\*/", " ", raw_header, flags=re.DOTALL)
+    header = re.sub(r"//[^\n]*", " ", header).strip()
     fn_returns_ptr = bool(re.match(r"^\s*[^()\n]*\*", header))
 
     def _emit_origin_tag(var_name: str, tag: str) -> None:
@@ -1385,7 +1405,7 @@ def _field_item_schema(
 ) -> dict[str, Any]:
     sz_schema: dict[str, Any] = (
         {"type": "integer", "const": locked_sz}
-        if locked_sz is not None and locked_sz in ALLOWED_FIELD_SIZES
+        if locked_sz is not None and locked_sz > 0
         else {"type": "integer", "enum": [1, 2, 4, 8, 16, 32, 64]}
     )
     if data_only:
@@ -1637,10 +1657,11 @@ def validate_patch(fn: FunctionInput, patch: TypePatchOutput) -> list[str]:
 
         intervals.sort(key=lambda item: (item[0], item[1]))
         obs_spans = obs_max_sz_by_base[sp.base]
-        for idx in range(1, len(intervals)):
-            prev_start, prev_end, prev_off = intervals[idx - 1]
-            cur_start, cur_end, cur_off = intervals[idx]
-            if cur_start < prev_end:
+        active_prev: list[tuple[int, int, str]] = []
+        for cur_start, cur_end, cur_off in intervals:
+            for prev_start, prev_end, prev_off in active_prev:
+                if cur_start >= prev_end:
+                    continue
                 if prev_start == cur_start:
                     errors.append(
                         f"Overlapping fields in struct {sp.base}: "
@@ -1662,6 +1683,8 @@ def validate_patch(fn: FunctionInput, patch: TypePatchOutput) -> list[str]:
                         f"{prev_off} [{prev_start}, {prev_end}) overlaps "
                         f"{cur_off} [{cur_start}, {cur_end})"
                     )
+            active_prev = [item for item in active_prev if item[1] > cur_start]
+            active_prev.append((cur_start, cur_end, cur_off))
 
     allowed_name_ids = {"fn", *allowed_params, *allowed_locals, *all_offsets}
     for entry in patch.names:

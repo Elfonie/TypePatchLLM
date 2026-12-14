@@ -5,9 +5,11 @@ from __future__ import annotations
 import json
 import math
 import re
+import threading
 import time
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any, Protocol
 
 import jsonschema
@@ -355,7 +357,7 @@ def extract_free_choice_logprobs(
     concat = "".join(concat_parts)
     base_offset = concat.find(raw_json)
     if base_offset < 0:
-        base_offset = 0
+        return None, None, {}
 
     tok_spans = [
         (s - base_offset, e - base_offset, lp, mg)
@@ -434,18 +436,67 @@ def make_canary_function() -> FunctionInput:
     )
 
 
-def _truncate_function_for_ctx(fn: FunctionInput, max_code_chars: int) -> FunctionInput:
-    """Trim decompiled function code head+tail while keeping accesses and graph metadata."""
-    if len(fn.code) <= max_code_chars:
-        return fn
-    if max_code_chars <= 0:
-        return fn.model_copy(update={"code": "/* truncated for context budget */"})
-    head_len = int(max_code_chars * 0.65)
-    tail_len = max(0, max_code_chars - head_len)
-    trimmed = fn.code[:head_len] + "\n/* ... truncated middle for context budget ... */\n"
-    if tail_len:
-        trimmed += fn.code[-tail_len:]
-    return fn.model_copy(update={"code": trimmed})
+def _trim_accesses(accesses: list[AccessEntry], max_accesses: int) -> list[AccessEntry]:
+    """Keep up to `max_accesses` entries, preserving at least one entry per unique base first."""
+    if len(accesses) <= max_accesses or max_accesses <= 0:
+        return accesses[: max(0, max_accesses)]
+    chosen: list[AccessEntry] = []
+    chosen_ids: set[int] = set()
+    seen_bases: set[str] = set()
+    sorted_acc = sorted(accesses, key=lambda a: (a.offset, a.base))
+    for idx, acc in enumerate(sorted_acc):
+        if acc.base not in seen_bases:
+            seen_bases.add(acc.base)
+            chosen.append(acc)
+            chosen_ids.add(idx)
+            if len(chosen) >= max_accesses:
+                return chosen
+    for idx, acc in enumerate(sorted_acc):
+        if idx not in chosen_ids:
+            chosen.append(acc)
+            if len(chosen) >= max_accesses:
+                break
+    return chosen
+
+
+def _truncate_function_for_ctx(
+    fn: FunctionInput,
+    max_code_chars: int,
+    max_accesses: int | None = None,
+    max_graph_items: int | None = None,
+) -> FunctionInput:
+    """Trim decompiled code, accesses, and graph context to fit within context budget."""
+    updates: dict[str, Any] = {}
+    if len(fn.code) > max_code_chars:
+        if max_code_chars <= 0:
+            updates["code"] = "/* truncated for context budget */"
+        else:
+            head_len = int(max_code_chars * 0.65)
+            tail_len = max(0, max_code_chars - head_len)
+            trimmed = fn.code[:head_len] + "\n/* ... truncated middle for context budget ... */\n"
+            if tail_len:
+                trimmed += fn.code[-tail_len:]
+            updates["code"] = trimmed
+
+    if max_accesses is not None and len(fn.accesses) > max_accesses:
+        updates["accesses"] = _trim_accesses(fn.accesses, max_accesses)
+
+    if max_graph_items is not None:
+        g = fn.graph
+        if (
+            len(g.callers) > max_graph_items
+            or len(g.callees) > max_graph_items
+            or len(g.strings) > max_graph_items
+            or len(g.caller_bindings) > max_graph_items
+        ):
+            updates["graph"] = GraphContext(
+                callers=g.callers[:max_graph_items],
+                callees=g.callees[:max_graph_items],
+                strings=g.strings[:max_graph_items],
+                caller_bindings=g.caller_bindings[:max_graph_items],
+            )
+
+    return fn.model_copy(update=updates) if updates else fn
 
 
 class LlamaServerBackend:
@@ -478,83 +529,154 @@ class LlamaServerBackend:
             return "v2"
         if self.prompt_version == "v1":
             return "v1"
-        return "v2" if "v2" in self.model.lower() else "v1"
+        return "v1" if "v1" in self.model.lower() else "v2"
+
+    def _build_messages(self, prompt_fn: FunctionInput) -> list[dict[str, str]]:
+        if self._effective_prompt_version() == "v2":
+            return [
+                {"role": "system", "content": SYSTEM_PROMPT_V2},
+                {
+                    "role": "user",
+                    "content": format_function_prompt(prompt_fn, include_hints=True),
+                },
+            ]
+        return [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": ONE_SHOT_USER},
+            {"role": "assistant", "content": ONE_SHOT_ASSISTANT},
+            {"role": "user", "content": format_function_prompt(prompt_fn)},
+        ]
+
+    @staticmethod
+    def _fallback_skipped_result(
+        fn: FunctionInput, reason: str, latency_s: float
+    ) -> InferenceResult:
+        try:
+            fb = HeuristicBaselineBackend().infer_one(fn)
+            patch = fb.patch
+            raw_json = fb.raw_json
+        except Exception:
+            patch = TypePatchOutput(
+                sig=FunctionSignature(
+                    ret="void",
+                    cc=_default_cc(fn.abi, fn.arch, bitness=fn.bitness, has_this=False),
+                    has_this=False,
+                    params=[],
+                ),
+                locals=[],
+                structs=[],
+                names=[],
+            )
+            raw_json = patch.model_dump_json()
+        return InferenceResult(
+            patch=patch,
+            raw_json=raw_json,
+            mean_logprob=None,
+            latency_s=latency_s,
+            validation_errors=[f"Inference skipped ({reason})"],
+        )
 
     def infer_one(self, fn: FunctionInput) -> InferenceResult:
         t0 = time.perf_counter()
-        dynamic_schema = build_dynamic_json_schema(fn)
         est_max_tok = max(self.max_tokens, min(12288, 512 + len(fn.accesses) * 40))
         init_code = min(self.max_code_chars, 4000) if len(fn.accesses) > 80 else self.max_code_chars
         mid_code = min(init_code, 1500)
-        attempts: list[tuple[int, int]] = [(init_code, est_max_tok)]
-        for pair in ((mid_code, max(est_max_tok, 6144)), (0, max(est_max_tok, 10240))):
-            if pair not in attempts:
-                attempts.append(pair)
 
-        use_v2 = self._effective_prompt_version() == "v2"
+        length_fallbacks: list[tuple[int, int, int | None, int | None]] = [
+            (mid_code, max(est_max_tok, 6144), None, None),
+            (0, max(est_max_tok, 10240), None, None),
+        ]
+        ctx_fallbacks: list[tuple[int, int, int | None, int | None]] = [
+            (min(init_code, 1500), min(est_max_tok, 2048), 48, 16),
+            (0, 1024, 24, 8),
+            (0, 512, 8, 4),
+        ]
+
+        budget, req_max_tokens, max_acc, max_graph = (init_code, est_max_tok, None, None)
+        len_idx = 0
+        ctx_idx = 0
         data: dict[str, Any] | None = None
-        for idx, (budget, req_max_tokens) in enumerate(attempts):
-            prompt_fn = _truncate_function_for_ctx(fn, budget)
-            if use_v2:
-                messages = [
-                    {"role": "system", "content": SYSTEM_PROMPT_V2},
-                    {
-                        "role": "user",
-                        "content": format_function_prompt(prompt_fn, include_hints=True),
-                    },
-                ]
-            else:
-                messages = [
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": ONE_SHOT_USER},
-                    {"role": "assistant", "content": ONE_SHOT_ASSISTANT},
-                    {"role": "user", "content": format_function_prompt(prompt_fn)},
-                ]
-            payload = {
-                "model": self.model,
-                "messages": messages,
-                "chat_template_kwargs": {"enable_thinking": False},
-                "response_format": {
-                    "type": "json_schema",
-                    "json_schema": {
-                        "name": "typepatch",
-                        "strict": True,
-                        "schema": dynamic_schema,
-                    },
-                },
-                "cache_prompt": True,
-                "temperature": self.temperature,
-                "max_tokens": req_max_tokens,
-                "logprobs": True,
-                "top_logprobs": 5,
-            }
+        dynamic_schema = build_dynamic_json_schema(fn)
+        last_err = ""
 
-            resp = self.session.post(
-                f"{self.base_url}/v1/chat/completions",
-                json=payload,
-                timeout=self.timeout_s,
+        try:
+            for _step in range(6):
+                prompt_fn = _truncate_function_for_ctx(
+                    fn,
+                    budget,
+                    max_accesses=max_acc,
+                    max_graph_items=max_graph,
+                )
+                dynamic_schema = build_dynamic_json_schema(prompt_fn)
+                payload = {
+                    "model": self.model,
+                    "messages": self._build_messages(prompt_fn),
+                    "chat_template_kwargs": {"enable_thinking": False},
+                    "response_format": {
+                        "type": "json_schema",
+                        "json_schema": {
+                            "name": "typepatch",
+                            "strict": True,
+                            "schema": dynamic_schema,
+                        },
+                    },
+                    "cache_prompt": True,
+                    "temperature": self.temperature,
+                    "max_tokens": req_max_tokens,
+                    "logprobs": True,
+                    "top_logprobs": 5,
+                }
+
+                resp = self.session.post(
+                    f"{self.base_url}/v1/chat/completions",
+                    json=payload,
+                    timeout=self.timeout_s,
+                )
+                body_low = str(getattr(resp, "text", "") or "").lower()
+                if resp.status_code == 400 and any(
+                    k in body_low for k in ("context", "n_ctx", "too large", "exceeds")
+                ):
+                    last_err = f"HTTP 400 context overflow: {(resp.text or '')[:200]}"
+                    if ctx_idx < len(ctx_fallbacks):
+                        budget, req_max_tokens, max_acc, max_graph = ctx_fallbacks[ctx_idx]
+                        ctx_idx += 1
+                        continue
+                    return self._fallback_skipped_result(fn, last_err, time.perf_counter() - t0)
+
+                resp.raise_for_status()
+                cand = resp.json()
+                choices = cand.get("choices") or []
+                if (
+                    choices
+                    and choices[0].get("finish_reason") == "length"
+                    and len_idx < len(length_fallbacks)
+                    and ctx_idx == 0
+                ):
+                    budget, req_max_tokens, max_acc, max_graph = length_fallbacks[len_idx]
+                    len_idx += 1
+                    continue
+                if not choices:
+                    return self._fallback_skipped_result(
+                        fn, f"No choices returned for {fn.addr}", time.perf_counter() - t0
+                    )
+                data = cand
+                raw_content = choices[0].get("message", {}).get("content") or ""
+                if not isinstance(raw_content, str):
+                    raw_content = str(raw_content)
+                break
+        except Exception as exc:
+            return self._fallback_skipped_result(
+                fn, f"{type(exc).__name__}: {exc}", time.perf_counter() - t0
             )
-            if (
-                resp.status_code == 400
-                and idx + 1 < len(attempts)
-                and "context" in resp.text.lower()
-            ):
-                continue
-            resp.raise_for_status()
-            cand = resp.json()
-            choices = cand.get("choices") or []
-            if choices and choices[0].get("finish_reason") == "length" and idx + 1 < len(attempts):
-                continue
-            data = cand
-            break
-        assert data is not None
-        choices = data.get("choices") or []
-        if not choices:
-            raise RuntimeError(f"llama-server returned no choices for {fn.addr}: {data}")
 
+        if data is None:
+            return self._fallback_skipped_result(
+                fn, last_err or "Exhausted retries", time.perf_counter() - t0
+            )
+        choices = data.get("choices") or []
         choice = choices[0]
-        raw_content = choice.get("message", {}).get("content", "")
-        raw_json = _strip_think_prefix(raw_content)
+        raw_content = choice.get("message", {}).get("content") or ""
+        raw_json = _strip_think_prefix(str(raw_content))
         mean_logprob = _extract_mean_logprob(choice)
         logprobs_dict = choice.get("logprobs")
         logprobs_content = (
@@ -588,14 +710,73 @@ class LlamaServerBackend:
             validation_errors=errors,
         )
 
-    def infer_batch(self, fns: list[FunctionInput], max_workers: int = 8) -> list[InferenceResult]:
+    def infer_batch(
+        self,
+        fns: list[FunctionInput],
+        max_workers: int = 8,
+        progress_callback: Callable[[int, int, int], None] | None = None,
+        cancel_event: threading.Event | None = None,
+    ) -> list[InferenceResult]:
+        total = len(fns)
         if not fns:
             return []
-        workers = max(1, min(max_workers, len(fns)))
+        workers = max(1, min(max_workers, total))
+        results: list[InferenceResult | None] = [None] * total
+        completed = 0
+        skipped = 0
+
         if workers == 1:
-            return [self.infer_one(fn) for fn in fns]
+            for idx, fn in enumerate(fns):
+                if cancel_event is not None and cancel_event.is_set():
+                    break
+                try:
+                    res = self.infer_one(fn)
+                except Exception as exc:
+                    res = self._fallback_skipped_result(fn, f"{type(exc).__name__}: {exc}", 0.0)
+                results[idx] = res
+                completed += 1
+                if any("Inference skipped" in err for err in res.validation_errors):
+                    skipped += 1
+                if progress_callback is not None:
+                    progress_callback(completed, total, skipped)
+            return [
+                r
+                if r is not None
+                else self._fallback_skipped_result(fns[i], "Cancelled", 0.0)
+                for i, r in enumerate(results)
+            ]
+
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            return list(pool.map(self.infer_one, fns))
+            future_to_idx = {}
+            for idx, fn in enumerate(fns):
+                if cancel_event is not None and cancel_event.is_set():
+                    break
+                future_to_idx[pool.submit(self.infer_one, fn)] = idx
+            for fut in as_completed(future_to_idx):
+                if fut.cancelled():
+                    continue
+                idx = future_to_idx[fut]
+                fn = fns[idx]
+                try:
+                    res = fut.result()
+                except Exception as exc:
+                    res = self._fallback_skipped_result(fn, f"{type(exc).__name__}: {exc}", 0.0)
+                results[idx] = res
+                completed += 1
+                if any("Inference skipped" in err for err in res.validation_errors):
+                    skipped += 1
+                if progress_callback is not None:
+                    progress_callback(completed, total, skipped)
+                if cancel_event is not None and cancel_event.is_set():
+                    for pending_fut in future_to_idx:
+                        pending_fut.cancel()
+                    break
+        return [
+            r
+            if r is not None
+            else self._fallback_skipped_result(fns[i], "Cancelled", 0.0)
+            for i, r in enumerate(results)
+        ]
 
     def run_canary(self) -> dict[str, Any]:
         canary_fn = make_canary_function()
@@ -615,6 +796,21 @@ class LlamaServerBackend:
             }
 
         has_non_ascii_garbage = any(ord(ch) > 127 for ch in res.raw_json)
+        skipped_err = next(
+            (err for err in res.validation_errors if err.startswith("Inference skipped")), None
+        )
+        if skipped_err is not None:
+            return {
+                "ok": False,
+                "server": self.base_url,
+                "model": self.model,
+                "error": skipped_err,
+                "hint": (
+                    "Ensure llama-server is running with --jinja. On Intel Arc B580 Vulkan, "
+                    "if cooperative matrix causes crashes or garbled JSON, restart with "
+                    "GGML_VK_DISABLE_COOPMAT=1."
+                ),
+            }
         ok = (
             len(res.validation_errors) == 0
             and len(res.patch.structs) > 0
@@ -641,23 +837,29 @@ class LlamaServerBackend:
 
 def _default_cc(abi: str, arch: str, bitness: int = 64, has_this: bool = False) -> str:
     low_abi = abi.lower()
+    low_arch = arch.lower()
+    if "arm64" in low_arch or "aarch64" in low_arch or "aapcs64" in low_abi:
+        return "__aapcs64"
+    if "arm32" in low_arch or "eabi" in low_abi or "aapcs" in low_abi:
+        return "__aapcs"
+    if "mips32" in low_arch or "o32" in low_abi:
+        return "__o32"
+    if "mips64" in low_arch or "n64" in low_abi:
+        return "__n64"
     if "msvc" in low_abi:
         if bitness == 32:
             return "__thiscall" if has_this else "__cdecl"
         return "__fastcall"
-    if "arm64" in arch.lower() or "aarch64" in arch.lower() or "aapcs64" in low_abi:
-        return "__aapcs64"
-    if "arm32" in arch.lower() or "eabi" in low_abi or "aapcs" in low_abi:
-        return "__aapcs"
-    if "mips32" in arch.lower() or "o32" in low_abi:
-        return "__o32"
-    if "mips64" in arch.lower() or "n64" in low_abi:
-        return "__n64"
     return "__sysv"
 
 
-def _map_raw_type(raw_type: str, size: int) -> str:
+def _map_raw_type(raw_type: str, size: int, abi: str = "sysv", bitness: int = 64) -> str:
     low = raw_type.strip().lower()
+    is_64_sysv_long = bitness == 64 and "msvc" not in abi.lower()
+    if low in {"long", "long int", "signed long"}:
+        return "int64_t" if is_64_sysv_long else "int32_t"
+    if low in {"ulong", "unsigned long"}:
+        return "uint64_t" if is_64_sysv_long else "uint32_t"
     if low in RAW_TYPE_TO_C:
         return RAW_TYPE_TO_C[low]
     if "*" in low:
@@ -711,7 +913,7 @@ class HeuristicBaselineBackend:
         for m in ptr_deref_re.finditer(fn.code):
             dst_var, src_base, raw_off = m.group(1), m.group(2), m.group(3)
             off_val = int(raw_off, 16) if raw_off.lower().startswith("0x") else int(raw_off, 10)
-            if dst_var in by_base:
+            if 0 <= off_val <= 0x100000 and dst_var in by_base:
                 target_hint = _infer_struct_hint(fn, dst_var)
                 linked_targets[(src_base, off_val)] = (
                     f"{dst_var}_Target" if target_hint == "unknown" else target_hint
@@ -771,7 +973,7 @@ class HeuristicBaselineBackend:
                         )
                     )
                 else:
-                    c_ty = _map_raw_type(acc.raw_type, acc.size)
+                    c_ty = _map_raw_type(acc.raw_type, acc.size, abi=fn.abi, bitness=fn.bitness)
                     fields.append(
                         StructField(
                             off=acc.hex_offset,
@@ -815,7 +1017,7 @@ class HeuristicBaselineBackend:
                     ty = "char*"
                 else:
                     ty = (
-                        _map_raw_type(raw_p_ty, 4)
+                        _map_raw_type(raw_p_ty, 4, abi=fn.abi, bitness=fn.bitness)
                         if raw_p_ty
                         else ("uint64_t" if fn.bitness == 64 else "uint32_t")
                     )
@@ -839,6 +1041,8 @@ class HeuristicBaselineBackend:
                     names.append(NameEntry(id=loc, name="unknown"))
             seen_offs: set[str] = set()
             for acc in sorted(fn.accesses, key=lambda a: (a.offset, a.base)):
+                if len(names) >= 24:
+                    break
                 hx = acc.hex_offset
                 if hx not in seen_offs:
                     seen_offs.add(hx)
@@ -850,12 +1054,23 @@ class HeuristicBaselineBackend:
                             else "unknown",
                         )
                     )
+        names = names[:24]
 
         ret_match = re.match(
             r"^\s*([A-Za-z_][A-Za-z0-9_\s\*]*?)\s+[A-Za-z_][A-Za-z0-9_]*\s*\(", fn.code
         )
         ret_raw = ret_match.group(1).strip() if ret_match else "void"
-        ret_ty = "void" if ret_raw == "void" else _map_raw_type(ret_raw, 4)
+        ret_raw = re.sub(
+            r"\b(?:__fastcall|__thiscall|__cdecl|__stdcall|__sysv|__aapcs64|__aapcs|__o32)\b",
+            "",
+            ret_raw,
+        )
+        ret_raw = re.sub(r"\s+", " ", ret_raw).strip() or "void"
+        ret_ty = (
+            "void"
+            if ret_raw == "void"
+            else _map_raw_type(ret_raw, 4, abi=fn.abi, bitness=fn.bitness)
+        )
 
         patch = TypePatchOutput(
             sig=FunctionSignature(
@@ -881,8 +1096,22 @@ class HeuristicBaselineBackend:
             validation_errors=errors,
         )
 
-    def infer_batch(self, fns: list[FunctionInput], max_workers: int = 8) -> list[InferenceResult]:
-        return [self.infer_one(fn) for fn in fns]
+    def infer_batch(
+        self,
+        fns: list[FunctionInput],
+        max_workers: int = 8,
+        progress_callback: Callable[[int, int, int], None] | None = None,
+        cancel_event: threading.Event | None = None,
+    ) -> list[InferenceResult]:
+        total = len(fns)
+        out: list[InferenceResult] = []
+        for idx, fn in enumerate(fns, start=1):
+            if cancel_event is not None and cancel_event.is_set():
+                break
+            out.append(self.infer_one(fn))
+            if progress_callback is not None:
+                progress_callback(idx, total, 0)
+        return out
 
     def run_canary(self) -> dict[str, Any]:
         canary_fn = make_canary_function()

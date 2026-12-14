@@ -132,16 +132,20 @@ def _type_node(name: str) -> str:
 
 
 def _layouts_compatible(fields_a: list[StructField], fields_b: list[StructField]) -> bool:
-    """Reject soft name merges when overlapping byte offsets have incompatible sizes."""
-    map_a: dict[int, int] = {}
+    """Reject soft name/link merges when byte intervals conflict or partially overlap."""
+    intervals_a: list[tuple[int, int]] = []
     for fa in fields_a:
         off = parse_hex_offset(fa.off)
         if off is not None:
-            map_a[off] = fa.sz * fa.arr
+            intervals_a.append((off, off + max(1, fa.sz) * max(1, fa.arr)))
     for fb in fields_b:
-        off = parse_hex_offset(fb.off)
-        if off is not None and off in map_a and map_a[off] != fb.sz * fb.arr:
-            return False
+        b_start = parse_hex_offset(fb.off)
+        if b_start is None:
+            continue
+        b_end = b_start + max(1, fb.sz) * max(1, fb.arr)
+        for a_start, a_end in intervals_a:
+            if a_start < b_end and b_start < a_end and (a_start != b_start or a_end != b_end):
+                return False
     return True
 
 
@@ -158,7 +162,8 @@ def _extract_ptr_var_links(fn: FunctionInput) -> dict[tuple[str, int], str]:
             if not raw_off
             else (int(raw_off, 16) if raw_off.lower().startswith("0x") else int(raw_off, 10))
         )
-        links[(base, off)] = dst
+        if 0 <= off <= 0x100000:
+            links[(base, off)] = dst
     return links
 
 
@@ -220,6 +225,7 @@ def stitch_binary(
     merge_by_name: bool = False,
     extra_bindings: list[Any] | None = None,
     extra_ptr_links: dict[tuple[str, str, int], str] | None = None,
+    addr_scoped_anon_names: bool = False,
 ) -> BinaryPatchPlan:
     """Stitch per-function struct patches into global consistent binary structs.
 
@@ -290,6 +296,32 @@ def stitch_binary(
             rec is not None and (rec.confidence < confidence_threshold or rec.validation_errors)
         )
 
+    # 1. Inter-procedural caller_bindings edges (fixed-point var propagation, then field_load).
+    var_bindings = [
+        b
+        for b in all_bindings
+        if _rec_eligible(b.caller)
+        and _rec_eligible(b.callee)
+        and (getattr(b, "kind", "var") or "var") == "var"
+        and b.src_var
+    ]
+    progressed = True
+    while progressed:
+        progressed = False
+        for b in var_bindings:
+            n_src = _var_node(b.caller, b.src_var)
+            n_dst = _var_node(b.callee, b.dst_param)
+            if (
+                n_src in obs_by_var_node
+                or n_dst in obs_by_var_node
+                or n_src in uf.parent
+                or n_dst in uf.parent
+            ):
+                _, merged = uf.union(n_src, n_dst)
+                if merged:
+                    cross_function_merges += 1
+                    progressed = True
+
     pcode_field_ptr_links: dict[tuple[str, str, int], str] = {}
     for b in all_bindings:
         caller_addr = b.caller
@@ -304,15 +336,6 @@ def stitch_binary(
                 n_callee = _var_node(callee_addr, b.dst_param)
                 if n_callee in obs_by_var_node or n_callee in uf.parent:
                     pcode_field_ptr_links[(caller_addr, src_base, int(src_off))] = n_callee
-            continue
-        if b_kind != "var" or not b.src_var:
-            continue
-        n_src = _var_node(caller_addr, b.src_var)
-        n_dst = _var_node(callee_addr, b.dst_param)
-        if n_src in obs_by_var_node or n_dst in obs_by_var_node:
-            _, merged = uf.union(n_src, n_dst)
-            if merged:
-                cross_function_merges += 1
 
     # 2. Track named struct observations; only bind unambiguous singleton names to `_type_node`
     #    unless explicit `merge_by_name=True` is requested.
@@ -331,14 +354,16 @@ def stitch_binary(
             unique_type_names.add(sname)
             anchor = group[0]
             uf.union(_var_node(anchor.fn_addr, anchor.base), _type_node(sname))
+            merged_fields = list(anchor.fields)
             for other in group[1:]:
-                if _layouts_compatible(anchor.fields, other.fields):
+                if _layouts_compatible(merged_fields, other.fields):
                     _, merged = uf.union(
                         _var_node(anchor.fn_addr, anchor.base),
                         _var_node(other.fn_addr, other.base),
                     )
                     if merged:
                         cross_function_merges += 1
+                        merged_fields.extend(other.fields)
 
     # 2b. Vtable-symbol merging across constructors, destructors, and virtual methods.
     obs_by_vtbl_sym: dict[str, list[_StructObs]] = defaultdict(list)
@@ -415,7 +440,12 @@ def stitch_binary(
                 raw_ptr_edges[vnode][off_int] = target_node
 
     # 4. Stack-Driven Transitive LinkDref Propagation (RecStruct-style).
-    # Collect ptr edges per root and push pairs of distinct target roots onto worklist.
+    # Collect ptr edges per root and push pairs of distinct target roots onto worklist,
+    # guarding against merging incompatible non-overlapping/conflicting struct layouts.
+    root_fields_map: dict[str, list[StructField]] = defaultdict(list)
+    for obs in all_struct_obs:
+        root_fields_map[uf.find(_var_node(obs.fn_addr, obs.base))].extend(obs.fields)
+
     worklist: list[str] = list({uf.find(n) for n in uf.parent})
     in_worklist: set[str] = set(worklist)
 
@@ -439,8 +469,16 @@ def stitch_binary(
                 r1 = uf.find(first)
                 r2 = uf.find(other)
                 if r1 != r2:
+                    f1 = root_fields_map.get(r1, [])
+                    f2 = root_fields_map.get(r2, [])
+                    if f1 and f2 and not _layouts_compatible(f1, f2):
+                        continue
                     new_root, merged = uf.union(r1, r2)
                     if merged:
+                        if new_root != r1:
+                            root_fields_map[new_root] = f2 + f1
+                        else:
+                            root_fields_map[new_root] = f1 + f2
                         cross_function_merges += 1
                         if new_root not in in_worklist:
                             worklist.append(new_root)
@@ -475,7 +513,12 @@ def stitch_binary(
                 key=lambda kv: (kv[1], -len(kv[0]), kv[0]),
             )[0]
         else:
-            chosen = f"AutoStruct_{auto_idx:03d}"
+            if addr_scoped_anon_names:
+                raw_addr = min(o.fn_addr for o in obs_by_root[root]).removeprefix("0x")
+                clean_addr = re.sub(r"[^0-9a-fA-F]", "", raw_addr) or "0"
+                chosen = f"AutoStruct_{clean_addr}_{auto_idx:03d}"
+            else:
+                chosen = f"AutoStruct_{auto_idx:03d}"
             auto_idx += 1
 
         candidate = chosen
@@ -625,11 +668,11 @@ def stitch_binary(
                 sp.name = canon_name
                 stitched_by_off = {f.off: f for f in root_to_stitched[root].fields}
                 updated_fields: list[StructField] = []
+                seen_upd_offs: set[str] = set()
                 for fld in sp.fields:
-                    if fld.off in stitched_by_off:
+                    if fld.off in stitched_by_off and fld.off not in seen_upd_offs:
                         updated_fields.append(stitched_by_off[fld.off].model_copy())
-                    else:
-                        updated_fields.append(fld)
+                        seen_upd_offs.add(fld.off)
                 sp.fields = updated_fields
 
         for param in patch.sig.params:

@@ -44,7 +44,8 @@ public final class GoBinaryDetector {
     public static boolean isGoProgram(Program program) {
         List<String> hits = detectIndicators(program);
         for (String h : hits) {
-            if (h.contains("gopclntab") || h.contains("go.buildinfo")) {
+            String low = h.toLowerCase();
+            if (low.contains("gopclntab") || low.contains("go.buildinfo")) {
                 return true;
             }
         }

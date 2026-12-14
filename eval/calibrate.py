@@ -20,7 +20,7 @@ FIELD_PROBE_FEATURES = (
     "is_float_with_evidence",
     "has_interproc_support",
 )
-CALIBRATION_BUCKETS = ("x64", "x86_32", "arm32", "arm64", "rust")
+CALIBRATION_BUCKETS = ("x64", "x86_32", "arm32", "arm64", "mips32", "ppc32", "riscv", "rust")
 
 
 def _sigmoid(z: float) -> float:
@@ -278,9 +278,9 @@ def predict_field_prob(row: dict[str, Any], probe: dict[str, Any]) -> float:
     """Predict calibrated field correctness probability using a fitted probe dict."""
     feats = extract_field_probe_features(row)
     weights = probe.get("weights") or [0.0] * len(feats)
-    dim = min(len(feats), len(weights))
-    means = probe.get("feat_mean") or [0.0] * dim
-    stds = probe.get("feat_std") or [1.0] * dim
+    means = probe.get("feat_mean") or [0.0] * len(feats)
+    stds = probe.get("feat_std") or [1.0] * len(feats)
+    dim = min(len(feats), len(weights), len(means), len(stds))
     bias = float(probe.get("bias", 0.0))
     z = bias
     for xj, mj, sj, wj in zip(
@@ -375,7 +375,7 @@ def solve_conformal_tau_apply(
             best_empirical is None or n_acc > best_empirical["val_n_accepted"]
         ):
             best_empirical = rec
-        if best_fallback is None or (prec, n_acc) > (
+        if best_fallback is None or (round(prec, 4), n_acc) > (
             best_fallback["val_precision"],
             best_fallback["val_n_accepted"],
         ):
@@ -390,7 +390,7 @@ def solve_conformal_tau_apply(
 
 
 def classify_calibration_bucket(split_name: str, meta: dict[str, Any] | None = None) -> str:
-    """Map a split name or metadata dict into one of 5 architecture/language regimes."""
+    """Map a split name or metadata dict into an architecture/language calibration regime."""
     nm = split_name.lower()
     arch = str((meta or {}).get("arch") or "").lower()
     lang = str((meta or {}).get("lang") or "").lower()
@@ -399,9 +399,20 @@ def classify_calibration_bucket(split_name: str, meta: dict[str, Any] | None = N
         return "rust"
     if "arm64" in nm or "aarch64" in nm or "arm64" in arch or "aarch64" in arch:
         return "arm64"
-    if "arm32" in nm or arch == "arm32" or ("arm" in arch and bitness == 32):
+    if "arm32" in nm or "thumb" in nm or arch == "arm32" or ("arm" in arch and bitness == 32):
         return "arm32"
-    if "x86_32" in nm or "_x86_" in nm or bitness == 32 or arch in {"x86", "i386", "x86_32"}:
+    if "mips" in nm or "mips" in arch:
+        return "mips32"
+    if "ppc" in nm or "powerpc" in nm or "ppc" in arch or "powerpc" in arch:
+        return "ppc32"
+    if "riscv" in nm or "riscv" in arch:
+        return "riscv"
+    if (
+        "x86_32" in nm
+        or "_x86_" in nm
+        or arch in {"x86", "i386", "x86_32"}
+        or (bitness == 32 and arch in {"", "x86", "i386", "x86_32"})
+    ):
         return "x86_32"
     return "x64"
 

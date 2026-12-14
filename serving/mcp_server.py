@@ -144,7 +144,7 @@ class McpHandler:
                 result = {
                     "protocolVersion": MCP_PROTOCOL_VERSION,
                     "capabilities": {"tools": {"listChanged": False}},
-                    "serverInfo": {"name": "typepatch", "version": "1.0.0"},
+                    "serverInfo": {"name": "typepatch", "version": "2.1.0"},
                 }
             elif method == "ping":
                 result = {}
@@ -216,6 +216,10 @@ class McpHandler:
 
         if ext_arg:
             ext_path = Path(str(ext_arg))
+            if not ext_path.is_file():
+                return self._ok_text(
+                    {"error": f"Extracted JSON not found: {ext_path}"}, is_error=True
+                )
             payload = json.loads(ext_path.read_text(encoding="utf-8"))
             go_chk = detect_go_in_payload(payload)
             if go_chk.is_go:
@@ -288,11 +292,15 @@ class McpHandler:
         if fn_obj is None:
             addr = str(args.get("func_addr") or "").strip().lower()
             ext_path = args.get("extracted_json")
-            payload = (
-                json.loads(Path(str(ext_path)).read_text(encoding="utf-8"))
-                if ext_path
-                else self.last_extracted
-            )
+            if ext_path:
+                ep = Path(str(ext_path))
+                if not ep.is_file():
+                    return self._ok_text(
+                        {"error": f"Extracted JSON not found: {ep}"}, is_error=True
+                    )
+                payload = json.loads(ep.read_text(encoding="utf-8"))
+            else:
+                payload = self.last_extracted
             if not payload or not addr:
                 return self._ok_text(
                     {
@@ -342,9 +350,10 @@ class McpHandler:
         plan_path = args.get("plan_path")
         plan: BinaryPatchPlan | None = None
         if plan_path:
-            plan = BinaryPatchPlan.model_validate_json(
-                Path(str(plan_path)).read_text(encoding="utf-8")
-            )
+            pp = Path(str(plan_path))
+            if not pp.is_file():
+                return self._ok_text({"error": f"Plan JSON not found: {pp}"}, is_error=True)
+            plan = BinaryPatchPlan.model_validate_json(pp.read_text(encoding="utf-8"))
         elif self.last_plan is not None:
             plan = self.last_plan
         elif self.last_plan_path and self.last_plan_path.is_file():
@@ -423,6 +432,16 @@ def serve_mcp_stdio(handler: McpHandler) -> int:
             sys.stdout.flush()
             continue
 
+        if not isinstance(msg, dict):
+            err = {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {"code": -32600, "message": "Invalid Request: expected JSON object"},
+            }
+            sys.stdout.write(json.dumps(err) + "\n")
+            sys.stdout.flush()
+            continue
+
         resp = handler.handle_request(msg)
         if resp is not None:
             sys.stdout.write(json.dumps(resp) + "\n")
@@ -474,18 +493,51 @@ def make_mcp_http_server(host: str, port: int, handler: McpHandler) -> Threading
                 sessions.discard(sid)
             self._send_json(HTTPStatus.NO_CONTENT, None)
 
+        def _read_request_body(self) -> bytes:
+            te = (self.headers.get("Transfer-Encoding") or "").lower()
+            if "chunked" in te:
+                chunks: list[bytes] = []
+                while True:
+                    size_line = self.rfile.readline().split(b";", 1)[0].strip()
+                    chunk_sz = int(size_line, 16) if size_line else 0
+                    if chunk_sz == 0:
+                        while True:
+                            trailer = self.rfile.readline()
+                            if trailer in (b"", b"\r\n", b"\n"):
+                                break
+                        break
+                    chunks.append(self.rfile.read(chunk_sz))
+                    self.rfile.readline()
+                return b"".join(chunks)
+            content_len = int(self.headers.get("Content-Length", "0"))
+            return self.rfile.read(content_len)
+
         def do_POST(self) -> None:  # noqa: N802
             path = self.path.split("?", 1)[0].rstrip("/")
             if path != "/mcp":
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown path {self.path}"})
                 return
             try:
-                content_len = int(self.headers.get("Content-Length", "0"))
-                msg = json.loads(self.rfile.read(content_len).decode("utf-8"))
+                raw_body = self._read_request_body()
+                msg = json.loads(raw_body.decode("utf-8"))
             except Exception as exc:
                 self._send_json(
                     HTTPStatus.BAD_REQUEST,
                     {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(exc)}},
+                )
+                return
+
+            if not isinstance(msg, dict):
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {
+                        "jsonrpc": "2.0",
+                        "id": None,
+                        "error": {
+                            "code": -32600,
+                            "message": "Invalid Request: expected JSON object",
+                        },
+                    },
                 )
                 return
 

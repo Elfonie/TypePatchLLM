@@ -20,6 +20,7 @@ import ghidra.program.model.data.DoubleDataType;
 import ghidra.program.model.data.FloatDataType;
 import ghidra.program.model.data.IntegerDataType;
 import ghidra.program.model.data.LongLongDataType;
+import ghidra.program.model.data.Pointer;
 import ghidra.program.model.data.PointerDataType;
 import ghidra.program.model.data.ShortDataType;
 import ghidra.program.model.data.SignedByteDataType;
@@ -90,6 +91,9 @@ public final class TypePatchApplier {
     ) {
         DataTypeManager dtm = program.getDataTypeManager();
         int ptrSize = program.getDefaultPointerSize();
+        String fmt = program.getExecutableFormat();
+        boolean isMsvc = fmt != null && fmt.toLowerCase().contains("pe");
+        int longSize = (ptrSize == 8 && !isMsvc) ? 8 : 4;
 
         boolean diagRust = false;
         if (plan.has("diagnostics") && plan.get("diagnostics").isJsonObject()) {
@@ -117,7 +121,8 @@ public final class TypePatchApplier {
                 for (JsonElement el : structsArr) {
                     JsonObject stObj = el.getAsJsonObject();
                     String stName = stObj.get("name").getAsString();
-                    int stSize = Math.max(1, stObj.has("size") ? stObj.get("size").getAsInt() : ptrSize);
+                    int rawSize = stObj.has("size") ? stObj.get("size").getAsInt() : ptrSize;
+                    int stSize = Math.min(0x100000, Math.max(1, rawSize));
                     StructureDataType sdt = new StructureDataType(TYPEPATCH_CAT, stName, stSize, dtm);
                     dtm.addDataType(sdt, DataTypeConflictHandler.REPLACE_HANDLER);
                 }
@@ -136,8 +141,9 @@ public final class TypePatchApplier {
                     for (JsonElement fel : fieldsArr) {
                         JsonObject fObj = fel.getAsJsonObject();
                         String offHex = fObj.get("off").getAsString();
-                        long offLong = Long.decode(offHex);
-                        if (offLong < 0L || offLong > 0x100000L) {
+                        long offLong = parseOffsetSafe(offHex);
+                        if (offLong < 0L) {
+                            errors.add(stName + "+" + offHex + ": out-of-range or invalid offset skipped");
                             continue;
                         }
                         int off = (int) offLong;
@@ -149,15 +155,19 @@ public final class TypePatchApplier {
                             : null;
                         int arr = fObj.has("arr") ? Math.max(1, fObj.get("arr").getAsInt()) : 1;
 
-                        DataType elemDt = resolveFieldDataType(dtm, kind, ty, ptrTo, sz, ptrSize);
-                        DataType fieldDt = arr > 1
-                            ? new ArrayDataType(elemDt, arr, elemDt.getLength(), dtm)
-                            : elemDt;
-                        int neededLen = off + Math.max(1, fieldDt.getLength());
-                        if (neededLen > struct.getLength()) {
-                            struct.growStructure(neededLen - struct.getLength());
-                        }
                         try {
+                            DataType elemDt = resolveFieldDataType(dtm, kind, ty, ptrTo, sz, ptrSize, longSize);
+                            DataType fieldDt = arr > 1
+                                ? new ArrayDataType(elemDt, arr, Math.max(1, elemDt.getLength()), dtm)
+                                : elemDt;
+                            long neededLen = (long) off + Math.max(1, fieldDt.getLength());
+                            if (neededLen > 0x100000L || neededLen > Integer.MAX_VALUE) {
+                                errors.add(stName + "+" + offHex + ": field span exceeds max struct bounds");
+                                continue;
+                            }
+                            if ((int) neededLen > struct.getLength()) {
+                                struct.growStructure((int) neededLen - struct.getLength());
+                            }
                             struct.replaceAtOffset(off, fieldDt, fieldDt.getLength(), "field_" + offHex, "TypePatch");
                             appliedFields++;
                         } catch (Exception ex) {
@@ -189,6 +199,10 @@ public final class TypePatchApplier {
                     monitor.incrementProgress(1);
                     String addrStr = entry.getKey();
                     JsonObject rec = entry.getValue().getAsJsonObject();
+                    if (rec.has("validation_errors") && rec.get("validation_errors").isJsonArray()
+                        && rec.getAsJsonArray("validation_errors").size() > 0) {
+                        continue;
+                    }
                     double conf = rec.has("confidence") ? rec.get("confidence").getAsDouble() : 1.0;
                     if (conf < tauApply && conf < tauComment) {
                         continue;
@@ -211,7 +225,7 @@ public final class TypePatchApplier {
                         String rustNote = buildRustAnnotationComment(patch, conf);
                         if (!rustNote.isEmpty()) {
                             String prevEol = program.getListing().getComment(CommentType.EOL, addr);
-                            if (prevEol == null || !prevEol.contains("[TypePatch Rust]")) {
+                            if (prevEol == null || !prevEol.contains("[TypePatch Rust")) {
                                 program.getListing().setComment(
                                     addr,
                                     CommentType.EOL,
@@ -259,22 +273,38 @@ public final class TypePatchApplier {
                     }
 
                     if (!fieldNames.isEmpty() && patch.has("structs") && patch.get("structs").isJsonArray()) {
+                        Map<String, List<String>> offToStructNames = new HashMap<>();
                         for (JsonElement se : patch.getAsJsonArray("structs")) {
-                            String stName = se.getAsJsonObject().get("name").getAsString();
-                            DataType stDt = dtm.getDataType(TYPEPATCH_CAT, stName);
+                            JsonObject so = se.getAsJsonObject();
+                            String stName = so.get("name").getAsString();
+                            if (so.has("fields") && so.get("fields").isJsonArray()) {
+                                for (JsonElement fe : so.getAsJsonArray("fields")) {
+                                    String fOff = fe.getAsJsonObject().get("off").getAsString().toLowerCase();
+                                    offToStructNames.computeIfAbsent(fOff, k -> new ArrayList<>()).add(stName);
+                                }
+                            }
+                        }
+                        for (Map.Entry<String, String> fne : fieldNames.entrySet()) {
+                            List<String> owners = offToStructNames.get(fne.getKey().toLowerCase());
+                            if (owners == null || owners.size() != 1) {
+                                continue;
+                            }
+                            DataType stDt = dtm.getDataType(TYPEPATCH_CAT, owners.get(0));
                             if (stDt instanceof Structure struct) {
-                                for (Map.Entry<String, String> fne : fieldNames.entrySet()) {
-                                    try {
-                                        int off = Integer.decode(fne.getKey());
-                                        var comp = struct.getComponentAt(off);
-                                        if (comp != null && comp.getOffset() == off) {
-                                            String cur = comp.getFieldName();
-                                            if (cur == null || cur.startsWith("field_")) {
-                                                comp.setFieldName(fne.getValue());
-                                            }
+                                long offLong = parseOffsetSafe(fne.getKey());
+                                if (offLong < 0L) {
+                                    continue;
+                                }
+                                try {
+                                    int off = (int) offLong;
+                                    var comp = struct.getComponentAt(off);
+                                    if (comp != null && comp.getOffset() == off) {
+                                        String cur = comp.getFieldName();
+                                        if (cur == null || cur.startsWith("field_")) {
+                                            comp.setFieldName(fne.getValue());
                                         }
-                                    } catch (Exception ignored) {
                                     }
+                                } catch (Exception ignored) {
                                 }
                             }
                         }
@@ -295,6 +325,7 @@ public final class TypePatchApplier {
                         }
                     }
 
+                    boolean userSig = func.getSignatureSource() == SourceType.USER_DEFINED;
                     if (func.getParameterCount() < lsm.getNumParams()) {
                         try {
                             HighFunctionDBUtil.commitParamsToDatabase(
@@ -317,8 +348,12 @@ public final class TypePatchApplier {
                             if (hs == null) {
                                 continue;
                             }
-                            DataType dt = resolveCType(dtm, po.get("ty").getAsString(), ptrSize);
-                            if (applyHighSymbolUpdate(hs, nameOverrides.get(cid), dt, addrStr, cid, errors)) {
+                            DataType dt = resolveCType(dtm, po.get("ty").getAsString(), ptrSize, longSize);
+                            String pName = nameOverrides.get(cid);
+                            if (dt == null && pName == null) {
+                                continue;
+                            }
+                            if (applyHighSymbolUpdate(hs, pName, dt, addrStr, cid, errors)) {
                                 appliedVars++;
                                 funcTouched = true;
                             }
@@ -333,23 +368,38 @@ public final class TypePatchApplier {
                             if (hs == null) {
                                 continue;
                             }
-                            DataType dt = resolveCType(dtm, lo.get("ty").getAsString(), ptrSize);
-                            if (applyHighSymbolUpdate(hs, nameOverrides.get(cid), dt, addrStr, cid, errors)) {
+                            DataType dt = resolveCType(dtm, lo.get("ty").getAsString(), ptrSize, longSize);
+                            String lName = nameOverrides.get(cid);
+                            if (dt == null && lName == null) {
+                                continue;
+                            }
+                            if (applyHighSymbolUpdate(hs, lName, dt, addrStr, cid, errors)) {
                                 appliedVars++;
                                 funcTouched = true;
                             }
                         }
                     }
 
-                    boolean userSig = func.getSignatureSource() == SourceType.USER_DEFINED;
+                    if (!userSig && sig != null && sig.has("cc") && !sig.get("cc").isJsonNull()) {
+                        String cc = sig.get("cc").getAsString().trim();
+                        if (!cc.isEmpty() && program.getCompilerSpec().getCallingConvention(cc) != null) {
+                            try {
+                                func.setCallingConvention(cc);
+                                funcTouched = true;
+                            } catch (Exception ignored) {
+                            }
+                        }
+                    }
+
                     if (!userSig && sig != null && sig.has("ret")) {
-                        DataType retDt = resolveCType(dtm, sig.get("ret").getAsString(), ptrSize);
+                        DataType retDt = resolveCType(dtm, sig.get("ret").getAsString(), ptrSize, longSize);
                         boolean bothVoid = (retDt instanceof VoidDataType)
                             && (func.getReturnType() instanceof VoidDataType);
                         boolean isNonVoid = retDt != null && !(retDt instanceof VoidDataType);
                         if (retDt != null && !bothVoid && (funcTouched || isNonVoid)) {
                             try {
                                 func.setReturnType(retDt, SourceType.USER_DEFINED);
+                                funcTouched = true;
                             } catch (Exception ignored) {
                             }
                         }
@@ -373,7 +423,7 @@ public final class TypePatchApplier {
                 decomp.dispose();
             }
 
-            committed = true;
+            committed = !monitor.isCancelled();
         } finally {
             program.endTransaction(txId, committed);
         }
@@ -472,7 +522,8 @@ public final class TypePatchApplier {
         String ty,
         String ptrTo,
         int size,
-        int ptrSize
+        int ptrSize,
+        int longSize
     ) {
         if ("vtbl".equals(kind)) {
             DataType voidPtr = new PointerDataType(VoidDataType.dataType, ptrSize, dtm);
@@ -481,54 +532,112 @@ public final class TypePatchApplier {
         if ("ptr".equals(kind) && ptrTo != null && !ptrTo.isEmpty()) {
             DataType target = dtm.getDataType(TYPEPATCH_CAT, ptrTo);
             if (target != null) {
-                return new PointerDataType(target, ptrSize, dtm);
+                int depth = 0;
+                if (ty != null) {
+                    for (int i = 0; i < ty.length(); i++) {
+                        if (ty.charAt(i) == '*') {
+                            depth++;
+                        }
+                    }
+                }
+                DataType cur = target;
+                for (int i = 0; i < Math.max(1, depth); i++) {
+                    cur = new PointerDataType(cur, ptrSize, dtm);
+                }
+                return cur;
+            }
+            DataType fallbackPtr = resolveCType(dtm, ty, ptrSize, longSize);
+            if (fallbackPtr instanceof Pointer) {
+                return fallbackPtr;
             }
             return new PointerDataType(VoidDataType.dataType, ptrSize, dtm);
         }
-        DataType dt = resolveCType(dtm, ty, ptrSize);
+        DataType dt = resolveCType(dtm, ty, ptrSize, longSize);
         if (dt == null || dt instanceof VoidDataType || dt.getLength() <= 0) {
             return defaultScalarForSize(size, dtm);
         }
         return dt;
     }
 
-    private static DataType resolveCType(DataTypeManager dtm, String rawType, int ptrSize) {
+    private static DataType resolveCType(DataTypeManager dtm, String rawType, int ptrSize, int longSize) {
         if (rawType == null) {
             return null;
         }
-        String s = rawType.trim();
+        String s = rawType.trim().replaceAll("\\s+", " ");
         if (s.isEmpty()) {
             return null;
         }
+        if (s.matches(".*\\(\\*[^)]*\\).*")) {
+            return new PointerDataType(VoidDataType.dataType, ptrSize, dtm);
+        }
+        int arrLen = 1;
+        if (s.endsWith("]") && s.contains("[")) {
+            int lb = s.lastIndexOf('[');
+            String inside = s.substring(lb + 1, s.length() - 1).trim();
+            try {
+                int parsed = Integer.parseInt(inside);
+                if (parsed > 1 && parsed <= 4096) {
+                    arrLen = parsed;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+            s = s.substring(0, lb).trim();
+        }
         int ptrDepth = 0;
-        while (s.endsWith("*")) {
-            ptrDepth++;
-            s = s.substring(0, s.length() - 1).trim();
+        while (true) {
+            if (s.endsWith(" const")) {
+                s = s.substring(0, s.length() - 6).trim();
+                continue;
+            }
+            if (s.endsWith(" volatile")) {
+                s = s.substring(0, s.length() - 9).trim();
+                continue;
+            }
+            if (s.endsWith(" restrict")) {
+                s = s.substring(0, s.length() - 9).trim();
+                continue;
+            }
+            if (s.endsWith("*")) {
+                ptrDepth++;
+                s = s.substring(0, s.length() - 1).trim();
+                continue;
+            }
+            break;
         }
-        if (s.startsWith("const ")) {
-            s = s.substring(6).trim();
+        boolean stripped = true;
+        while (stripped) {
+            stripped = false;
+            for (String kw : new String[] { "const ", "volatile ", "restrict ", "struct ", "class ", "union ", "enum " }) {
+                if (s.startsWith(kw)) {
+                    s = s.substring(kw.length()).trim();
+                    stripped = true;
+                }
+            }
         }
-        if (s.startsWith("struct ")) {
-            s = s.substring(7).trim();
+        DataType stitched = dtm.getDataType(TYPEPATCH_CAT, s);
+        DataType cur;
+        if (stitched != null) {
+            cur = stitched;
+        } else {
+            DataType prim = mapPrimitiveType(s, ptrSize, longSize);
+            if (prim == null && ptrDepth > 0) {
+                prim = VoidDataType.dataType;
+            }
+            if (prim == null) {
+                return null;
+            }
+            cur = prim.clone(dtm);
         }
-        DataType base = dtm.getDataType(TYPEPATCH_CAT, s);
-        if (base == null) {
-            base = mapPrimitiveType(s);
-        }
-        if (base == null && ptrDepth > 0) {
-            base = VoidDataType.dataType;
-        }
-        if (base == null) {
-            return null;
-        }
-        DataType cur = base.clone(dtm);
         for (int i = 0; i < ptrDepth; i++) {
             cur = new PointerDataType(cur, ptrSize, dtm);
+        }
+        if (arrLen > 1 && cur.getLength() > 0) {
+            cur = new ArrayDataType(cur, arrLen, cur.getLength(), dtm);
         }
         return cur;
     }
 
-    private static DataType mapPrimitiveType(String s) {
+    private static DataType mapPrimitiveType(String s, int ptrSize, int longSize) {
         String low = s.toLowerCase();
         return switch (low) {
             case "void" -> VoidDataType.dataType;
@@ -538,26 +647,32 @@ public final class TypePatchApplier {
             case "double", "f64" -> DoubleDataType.dataType;
             case "int8_t", "i8", "signed char" -> SignedByteDataType.dataType;
             case "uint8_t", "u8", "unsigned char", "byte" -> ByteDataType.dataType;
-            case "int16_t", "i16", "short" -> ShortDataType.dataType;
+            case "int16_t", "i16", "short", "short int", "signed short" -> ShortDataType.dataType;
             case "uint16_t", "u16", "unsigned short", "ushort" -> UnsignedShortDataType.dataType;
-            case "int32_t", "i32", "int" -> IntegerDataType.dataType;
-            case "uint32_t", "u32", "unsigned int", "uint" -> UnsignedIntegerDataType.dataType;
-            case "int64_t", "i64", "long", "long long" -> LongLongDataType.dataType;
-            case "uint64_t", "u64", "size_t", "unsigned long", "unsigned long long", "ulong" ->
-                UnsignedLongLongDataType.dataType;
+            case "int32_t", "i32", "int", "signed int" -> IntegerDataType.dataType;
+            case "uint32_t", "u32", "unsigned int", "uint", "unsigned" -> UnsignedIntegerDataType.dataType;
+            case "int64_t", "i64", "long long", "signed long long", "longlong" -> LongLongDataType.dataType;
+            case "uint64_t", "u64", "unsigned long long", "ulonglong" -> UnsignedLongLongDataType.dataType;
+            case "long", "long int", "signed long" ->
+                longSize == 8 ? LongLongDataType.dataType : IntegerDataType.dataType;
+            case "unsigned long", "ulong" ->
+                longSize == 8 ? UnsignedLongLongDataType.dataType : UnsignedIntegerDataType.dataType;
+            case "size_t", "uintptr_t" ->
+                ptrSize == 8 ? UnsignedLongLongDataType.dataType : UnsignedIntegerDataType.dataType;
+            case "ssize_t", "intptr_t", "ptrdiff_t" ->
+                ptrSize == 8 ? LongLongDataType.dataType : IntegerDataType.dataType;
             default -> null;
         };
     }
 
     private static DataType defaultScalarForSize(int size, DataTypeManager dtm) {
-        DataType dt = switch (size) {
-            case 1 -> ByteDataType.dataType;
-            case 2 -> UnsignedShortDataType.dataType;
-            case 4 -> UnsignedIntegerDataType.dataType;
-            case 8 -> UnsignedLongLongDataType.dataType;
-            default -> ByteDataType.dataType;
+        return switch (size) {
+            case 1 -> ByteDataType.dataType.clone(dtm);
+            case 2 -> UnsignedShortDataType.dataType.clone(dtm);
+            case 4 -> UnsignedIntegerDataType.dataType.clone(dtm);
+            case 8 -> UnsignedLongLongDataType.dataType.clone(dtm);
+            default -> new ArrayDataType(ByteDataType.dataType.clone(dtm), Math.max(1, size), 1, dtm);
         };
-        return dt.clone(dtm);
     }
 
     private static String buildMediumConfidenceComment(JsonObject patch, double conf) {
@@ -577,9 +692,19 @@ public final class TypePatchApplier {
                 return true;
             }
         }
-        SymbolIterator it = program.getSymbolTable().getAllSymbols(true);
+        var symTable = program.getSymbolTable();
+        for (String marker : new String[] {
+            "rust_eh_personality", "_rust_eh_personality",
+            "rust_begin_unwind", "_rust_begin_unwind",
+            "__rust_alloc", "___rust_alloc"
+        }) {
+            if (symTable.getSymbols(marker).hasNext()) {
+                return true;
+            }
+        }
+        SymbolIterator it = symTable.getAllSymbols(true);
         int checked = 0;
-        while (it.hasNext() && checked < 4000) {
+        while (it.hasNext() && checked < 20000) {
             Symbol sym = it.next();
             checked++;
             String nm = sym.getName();
@@ -651,6 +776,30 @@ public final class TypePatchApplier {
         String low = name.toLowerCase();
         return low.equals("unknown") || low.equals("none") || low.equals("null")
             || low.startsWith("autostruct_") || low.startsWith("fun_") || low.startsWith("fn_");
+    }
+
+    private static long parseOffsetSafe(String rawOff) {
+        if (rawOff == null) {
+            return -1L;
+        }
+        String s = rawOff.trim();
+        if (s.isEmpty()) {
+            return -1L;
+        }
+        long val;
+        try {
+            if (s.startsWith("0x") || s.startsWith("0X")) {
+                val = Long.parseUnsignedLong(s.substring(2), 16);
+            } else {
+                val = Long.parseLong(s, 10);
+            }
+        } catch (NumberFormatException ex) {
+            return -1L;
+        }
+        if (Long.compareUnsigned(val, 0x100000L) > 0) {
+            return -1L;
+        }
+        return val;
     }
 
     private static boolean isDefaultFunctionName(String cur) {
