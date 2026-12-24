@@ -57,7 +57,7 @@ public class TypePatchExtract extends GhidraScript {
     );
 
     private static final Pattern DEREF_OFFSET_RE = Pattern.compile(
-        "\\*\\(\\s*([A-Za-z_][A-Za-z0-9_\\s\\*]*)\\*\\s*\\)\\(\\s*(?:\\([A-Za-z_][A-Za-z0-9_\\s\\*]*\\)\\s*)?(p\\d+|v\\d+)\\s*(?:([+-])\\s*(0x[0-9a-fA-F]+|\\d+))?\\s*\\)"
+        "\\*\\(\\s*([A-Za-z_][A-Za-z0-9_\\s\\*]*)\\*\\s*\\)\\(\\s*(?:\\([A-Za-z_][A-Za-z0-9_\\s\\*]*\\)\\s*)?(p\\d+|v\\d+)\\s*(?:([+-])\\s*(-?(?:0x[0-9a-fA-F]+|\\d+)))?\\s*\\)"
     );
 
     private static final class AccessAgg {
@@ -572,20 +572,24 @@ public class TypePatchExtract extends GhidraScript {
         if (offStr == null) {
             return 0L;
         }
+        // The literal itself may carry a sign (PPC SDA decompiler output: "v0 + -0x5e12").
+        boolean literalNegative = offStr.startsWith("-");
+        String magnitude = literalNegative ? offStr.substring(1) : offStr;
         long off;
         try {
-            if (offStr.toLowerCase().startsWith("0x")) {
-                off = Long.parseUnsignedLong(offStr.substring(2), 16);
+            if (magnitude.toLowerCase().startsWith("0x")) {
+                off = Long.parseUnsignedLong(magnitude.substring(2), 16);
                 if (bitness == 32 && (off & 0x80000000L) != 0L && (off >>> 32) == 0L) {
                     off = (int) off;
                 }
             } else {
-                off = Long.parseLong(offStr, 10);
+                off = Long.parseLong(magnitude, 10);
             }
         } catch (NumberFormatException ex) {
             return Long.MIN_VALUE;
         }
-        if ("-".equals(sign)) {
+        // A "-" operator on an already-negative literal cancels ("v0 - -0x10" == v0 + 0x10).
+        if (literalNegative ^ "-".equals(sign)) {
             if (off == Long.MIN_VALUE) {
                 return Long.MIN_VALUE;
             }
