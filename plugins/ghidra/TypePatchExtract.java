@@ -44,6 +44,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -498,8 +499,11 @@ public class TypePatchExtract extends GhidraScript {
         }
 
         JsonObject graphObj = new JsonObject();
-        graphObj.add("callers", toJsonArray(callers));
-        graphObj.add("callees", toJsonArray(callees));
+        // Sorted at emit so extractions are byte-comparable across runs; Ghidra's
+        // reference iteration order (getCallingFunctions/getCalledFunctions) is
+        // set-backed and unstable between JVM runs.
+        graphObj.add("callers", toJsonArray(new TreeSet<>(callers)));
+        graphObj.add("callees", toJsonArray(new TreeSet<>(callees)));
         graphObj.add("strings", toJsonArray(stringClues));
         JsonArray bindArr = new JsonArray();
         for (JsonObject bo : callerBindings) {
